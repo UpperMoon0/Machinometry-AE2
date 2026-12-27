@@ -10,7 +10,7 @@ Read an ME grid from the factory floor. Watch channels on a cable, compare energ
 
 ## Installation
 
-This is a development preview. The [compatibility table](docs/compatibility.md) separates available upstream artifacts from tested combinations. Install matching builds of [Machinometry](https://github.com/UpperMoon0/Machinometry), [Applied Energistics 2](https://modrinth.com/mod/ae2) and this add-on on the server and every client. The two legacy Forge builds include [18 instruments](docs/compatibility.md#legacy-forge-catalogue). Include GuideME on Forge 1.20.1 and NeoForge 1.21.1, or Fabric API and the dependencies of Machinometry on Fabric. Use the same Minecraft version and loader for all files.
+This is a development preview. The [compatibility table](docs/compatibility.md) separates available upstream artifacts from tested combinations. Install matching builds of [Machinometry](https://github.com/UpperMoon0/Machinometry), [Applied Energistics 2](https://modrinth.com/mod/ae2) and this add-on on the server and every client. The legacy Forge builds include [30 instruments on both 1.12.2 and 1.16.5](docs/compatibility.md#legacy-forge-catalogue). Include GuideME on Forge 1.20.1 and NeoForge 1.21.1, or Fabric API and the dependencies of Machinometry on Fabric. Use the same Minecraft version and loader for all files.
 
 Other Machinometry integrations are optional. A second factory can use [Refined Storage instruments](https://github.com/UpperMoon0/Machinometry-Refined-Storage) without changing your ME grid.
 

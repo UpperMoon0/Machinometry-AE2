@@ -6,6 +6,6 @@ The instruments are passive observers and use no ME channels. Inspect a dial for
 
 Install the matching versions of **Machinometry**, **Applied Energistics 2** and their dependencies on both client and server. Other Machinometry integrations are optional.
 
-The Forge editions for Minecraft 1.12.2 and 1.16.5 include 18 instruments for grid status, drives and crafting CPUs. Transfer-rate and crafting-completion meters require a later edition.
+The Forge editions for Minecraft 1.12.2 and 1.16.5 include all 30 instruments, including committed item and fluid transfers and crafting completion rates.
 
 [Instrument guide](https://github.com/UpperMoon0/Machinometry-AE2/blob/main/docs/instruments.md) · [NsTut Discord](https://discord.gg/4vD9WuT2As)

@@ -63,3 +63,13 @@ if (providers.gradleProperty('smoke').isPresent()) {
     }
     tasks.withType(Jar).configureEach { exclude '**/MeterSmoke*', '**/ClientSmoke*' }
 }
+
+sourceSets.main.java.srcDir '../../shared/legacy/java'
+// Share the exact 20-tick window with current loaders, without their AE2-specific classes.
+compileJava {
+    source file('../../shared/src/main/java/com/nstut/machinometry/ae2/FlowWindow.java')
+    options.compilerArgs += ['-proc:none']
+}
+sourcesJar { from('../../shared/src/main/java') { include '**/FlowWindow.java' } }
+jar { manifest.attributes('MixinConfigs': 'machinometry_ae2.mixins.json') }
+minecraft.runs.configureEach { args '--mixin', 'machinometry_ae2.mixins.json' }

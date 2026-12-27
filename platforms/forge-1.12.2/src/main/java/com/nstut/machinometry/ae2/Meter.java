@@ -6,6 +6,18 @@ import java.math.BigDecimal;
 import java.util.Locale;
 
 enum Meter {
+    NETWORK_UPTIME("Network Uptime Meter", "s", 3600),
+    P2P_CHANNELS("P2P Channel Gauge", "channels", 32),
+    STOCK("Stock Gauge", "units", 4096),
+    EXHAUSTION("Estimated Byte Runway", "s (est.)", 3600),
+    CRAFTING_PROGRESS("Crafting Progress Gauge", "steps", 100),
+    PATTERN("Pattern Indicator", "patterns", 1),
+    BACKLOG("Crafting Backlog Gauge", "steps", 1000),
+    INSERTION("Item Insertion Meter", "items/s", 256),
+    EXTRACTION("Item Extraction Meter", "items/s", 256),
+    FLUID_INSERTION("Fluid Insertion Meter", "fluid units/s", 10000),
+    FLUID_EXTRACTION("Fluid Extraction Meter", "fluid units/s", 10000),
+    COMPLETION("Crafting Completion Meter", "jobs/s", 4),
     NETWORK_STATUS("Network Status Indicator", "active", 1),
     CHANNEL_USAGE("Channel Usage Gauge", "channels", 8),
     CHANNEL_CAPACITY("Channel Capacity Gauge", "channels", 32),

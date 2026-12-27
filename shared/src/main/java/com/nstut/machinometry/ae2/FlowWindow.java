@@ -16,7 +16,7 @@ final class FlowWindow {
 
     void record(long tick, long amount) {
         if (amount <= 0 || tick <= start) return;
-        int i = Math.floorMod(tick, times.length);
+        int i = Math.toIntExact(Math.floorMod(tick, (long) times.length));
         BigInteger previous = times[i] == tick ? amounts[i] : BigInteger.ZERO;
         amounts[i] = previous.add(BigInteger.valueOf(amount));
         times[i] = tick;

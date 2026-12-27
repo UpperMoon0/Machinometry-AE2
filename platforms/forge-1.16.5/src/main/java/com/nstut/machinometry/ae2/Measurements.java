@@ -1,5 +1,11 @@
 package com.nstut.machinometry.ae2;
 
+import appeng.api.implementations.parts.IStorageMonitorPart;
+import appeng.api.parts.IPart;
+import appeng.api.parts.IPartHost;
+import appeng.api.storage.data.IAEItemStack;
+import appeng.me.cluster.implementations.CraftingCPUCluster;
+import appeng.parts.p2p.MEP2PTunnelPart;
 import appeng.api.networking.*;
 import appeng.api.networking.crafting.ICraftingCPU;
 import appeng.api.networking.crafting.ICraftingGrid;
@@ -25,6 +31,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
 
 final class Measurements {
+    private static final java.util.WeakHashMap<IGrid, LegacyStats.Uptime> UPTIME = new java.util.WeakHashMap<>();
+    private static final java.util.WeakHashMap<DriveTileEntity, LegacyStats.Runway> RUNWAY = new java.util.WeakHashMap<>();
     private static final NetworkSamples<IGrid, EnumMap<Meter, Reading>> GRID =
             new NetworkSamples<>(10, Measurements::network);
     private static final NetworkSamples<DriveTileEntity, EnumMap<Meter, Reading>> DRIVES =
@@ -34,7 +42,22 @@ final class Measurements {
         if (!level.hasChunkAt(pos)) return Reading.unavailable();
         Object target = level.getBlockEntity(pos);
         if (!(target instanceof IGridHost)) return Reading.unavailable();
-        IGridNode node = ((IGridHost) target).getGridNode(AEPartLocation.fromFacing(side));
+        IGridNode node;
+        IStorageMonitorPart monitor = null;
+        if (meter == Meter.STOCK || meter == Meter.PATTERN || meter == Meter.P2P_CHANNELS) {
+            if (!(target instanceof IPartHost)) return Reading.unavailable();
+            IPart part = ((IPartHost) target).getPart(side);
+            if (meter == Meter.P2P_CHANNELS) {
+                if (!(part instanceof MEP2PTunnelPart)) return Reading.unavailable();
+                node = part.getExternalFacingNode();
+            } else {
+                if (!(part instanceof IStorageMonitorPart)) return Reading.unavailable();
+                monitor = (IStorageMonitorPart) part;
+                node = monitor.getGridNode();
+            }
+        } else {
+            node = ((IGridHost) target).getGridNode(AEPartLocation.fromFacing(side));
+        }
         if (node == null || node.getGrid() == null) return Reading.unavailable();
         IGrid grid = node.getGrid();
         ISecurityGrid security = grid.getCache(ISecurityGrid.class);
@@ -49,14 +72,36 @@ final class Measurements {
                 default: return Reading.unavailable();
             }
         }
+        long tick = level.getGameTime();
+        if (meter == Meter.NETWORK_UPTIME) {
+            IEnergyGrid energy = grid.getCache(IEnergyGrid.class);
+            return UPTIME.computeIfAbsent(grid, ignored -> new LegacyStats.Uptime())
+                    .sample(tick, grid.getNodes().size(), !pathing.isNetworkBooting() && energy.isNetworkPowered());
+        }
         if (pathing.isNetworkBooting()) return Reading.unavailable();
-        if (meter == Meter.CHANNEL_CAPACITY || meter == Meter.CHANNEL_USAGE) {
+        if (monitor != null) {
+            if (!node.isActive()) return Reading.unavailable();
+            Object displayed = monitor.getDisplayed();
+            if (!(displayed instanceof IAEItemStack)) return Reading.unavailable();
+            IAEItemStack key = (IAEItemStack) displayed;
+            if (meter == Meter.STOCK) return Reading.of(key.getStackSize());
+            ICraftingGrid crafting = grid.getCache(ICraftingGrid.class);
+            return Reading.of(crafting.getCraftingFor(key, null, 0, level).size());
+        }
+        if (meter == Meter.CHANNEL_CAPACITY || meter == Meter.CHANNEL_USAGE || meter == Meter.P2P_CHANNELS) {
             if (!(node instanceof GridNode) || node.hasFlag(GridFlags.CANNOT_CARRY)) return Reading.unavailable();
             int capacity = node.hasFlag(GridFlags.DENSE_CAPACITY) ? 32 : 8;
             return meter == Meter.CHANNEL_CAPACITY ? Reading.of(capacity) :
                     Reading.of(((GridNode) node).usedChannels(), capacity);
         }
         switch (meter) {
+            case INSERTION: case EXTRACTION: case FLUID_INSERTION: case FLUID_EXTRACTION: case COMPLETION:
+                return LegacyActivity.watch(grid, level, meter);
+            case EXHAUSTION:
+                if (!(target instanceof DriveTileEntity) || !node.isActive()) return Reading.unavailable();
+                DriveTileEntity drive = (DriveTileEntity) target;
+                return RUNWAY.computeIfAbsent(drive, ignored -> new LegacyStats.Runway())
+                        .sample(tick, DRIVES.read(drive, tick).get(Meter.STORAGE_BYTES));
             case ITEM_CAPACITY: case FLUID_CAPACITY: case STORAGE_BYTES:
             case STORAGE_TYPES: case SATURATION: case CELL_OCCUPANCY:
                 if (!(target instanceof DriveTileEntity) || !node.isActive()) return Reading.unavailable();
@@ -77,14 +122,25 @@ final class Measurements {
         for (IGridNode node : grid.getMachines(WirelessTileEntity.class)) if (node.isActive()) wireless++;
         values.put(Meter.WIRELESS_ACCESS, Reading.of(wireless));
         ICraftingGrid crafting = grid.getCache(ICraftingGrid.class);
+        LegacyStats.Work work = new LegacyStats.Work();
         int busy = 0;
         BigInteger memory = BigInteger.ZERO;
         java.util.Set<ICraftingCPU> cpus = crafting.getCpus();
         for (ICraftingCPU cpu : cpus) {
-            if (cpu.isBusy()) busy++;
+            if (cpu.isBusy()) {
+                busy++;
+                if (cpu instanceof CraftingCPUCluster) {
+                    CraftingCPUCluster cluster = (CraftingCPUCluster) cpu;
+                    work.add(cluster.getStartItemCount(), cluster.getRemainingItemCount());
+                } else {
+                    work.add(0, 0); // The generic CPU interface has no work counters.
+                }
+            }
             memory = memory.add(BigInteger.valueOf(cpu.getAvailableStorage()));
         }
         if (!cpus.isEmpty()) values.put(Meter.CPU_USAGE, Reading.of(busy, cpus.size()));
+        values.put(Meter.CRAFTING_PROGRESS, work.progress());
+        values.put(Meter.BACKLOG, work.backlog());
         values.put(Meter.ACTIVE_JOBS, Reading.of(busy));
         values.put(Meter.CRAFTING_MEMORY, Reading.of(memory));
         return values;

@@ -41,3 +41,28 @@ for version in ['1.20.1', '1.21.1']:
         drop = json.loads((data / ('loot_table' if modern else 'loot_tables') / 'blocks' / (key+'.json')).read_text())
         assert drop['pools'][0]['entries'][0]['name'] == mod+':'+key
 print('Checked 360 display states, 60 recipes and 60 drops.')
+
+for version, count in [('1.12.2', 30), ('1.16.5', 30)]:
+    source = root.parent / 'platforms' / ('forge-' + version) / 'src/main'
+    legacy = source / 'java/com/nstut/machinometry/ae2/Meter.java'
+    meters = re.findall(r'([A-Z0-9_]+)\("', legacy.read_text())
+    keys = {name.lower() for name in meters}
+    assert len(keys) == len(meters) == count and keys <= set(ids)
+    old = version == '1.12.2'
+    data = source / 'resources' / ('assets' if old else 'data') / mod
+    assert {p.stem for p in (data / 'recipes').glob('*.json')} == keys
+    seen = set()
+    for key in keys:
+        recipe = json.loads((data / 'recipes' / (key + '.json')).read_text())
+        assert recipe['result']['item'] == mod + ':' + key
+        shape = tuple(tuple(json.dumps(recipe['key'][c], sort_keys=True) for c in row)
+                      for row in recipe['pattern'])
+        assert shape not in seen, (version, key)
+        seen.update((shape, tuple(row[::-1] for row in shape)))
+        if old:
+            assert (data / 'blockstates' / (key + '.json')).exists()
+            assert f'tile.{mod}.{key}.name=' in (data / 'lang/en_us.lang').read_text()
+        else:
+            drop = json.loads((data / 'loot_tables/blocks' / (key + '.json')).read_text())
+            assert drop['pools'][0]['entries'][0]['name'] == mod + ':' + key
+    print(f'Checked {count} instruments for Forge {version}.')

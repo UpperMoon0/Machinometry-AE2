@@ -19,7 +19,11 @@ Each target also requires its corresponding Machinometry binary. The default dev
 
 ## Legacy Forge catalogue
 
-Both legacy versions provide 18 instruments. The network set covers status, channel use and capacity, nodes, energy consumption, supply and buffer, controllers and wireless access points. Connect a drive for item or fluid capacity, bytes, types, occupancy and full cells. CPU usage, crafting memory and active jobs come from the crafting grid. The modern transfer and completion hooks do not apply to these grid implementations. The legacy builds omit those counters. A change in occupied bytes cannot distinguish insertion from extraction.
+Forge 1.12.2 and 1.16.5 share 30 instruments. The network set covers status, channel use and capacity, nodes, energy consumption, supply and buffer, controllers, wireless access points, observed uptime and the external node of an ME P2P tunnel. Point the stock and pattern gauges at a Storage Monitor showing the desired item. They read the grid's matching stored count and whether the crafting grid has a pattern for that item.
+
+Connect a drive for item or fluid capacity, bytes, types, occupancy and full cells. The exhaustion estimate projects time to byte capacity from net growth over at least ten seconds. It cannot predict a type limit or filter restriction. CPU usage, crafting memory and active jobs come from the crafting grid. Progress and backlog use the work counts reported by busy crafting clusters.
+
+In both AE2 rv6.stable.7 and 8.4.7 the network monitor reports the outer committed transaction to `monitorDifference`. Insertion counts the request minus the remainder. Extraction counts the returned stack. A successful `CraftingCPUCluster.completeJob` counts one job. Rates use the preceding 20 complete ticks. Forge 1.12.2 uses a transformer for these two methods. Rates are unavailable if the corresponding hook is missing. Forge 1.16.5 uses the bundled Mixin runtime.
 
 ## API and hook audit for 1.20.1 and 1.21.1
 
@@ -31,7 +35,9 @@ Both legacy versions provide 18 instruments. The network set covers status, chan
 
 ## Verification scope
 
-All three candidate JARs built and passed the six automated arithmetic, history and resource checks per target. On NeoForge 1.21.1 the client loaded the four Machinometry integrations together. An ME Drive with one 1K item cell accepted 4,000 iron ingots. The panel displayed one occupied bay out of ten, 508 of 1,024 bytes used and an idle crafting CPU. The byte count includes eight bytes of type overhead. The software-rendered panel inspection covered south-facing gauges. It did not verify every mounting direction, remote multiplayer or either 1.20.1 client.
+The Forge 1.12.2 and 1.16.5 client checks run with `-Psmoke runClient` from their platform directories. Each creates a fresh integrated world, powers a real ME Drive, inserts a 1K cell and checks readings before and after drive removal. The item monitor receives simulated operations and committed insertion of nine iron ingots followed by extraction of four. The expected readings are nine in and four out. Idle fluid and completion rates must stay zero. This fixture does not exercise actual fluid movement or a busy legacy crafting cluster.
+
+The three 1.20.1 and 1.21.1 candidate JARs built and passed the six automated arithmetic, history and resource checks per target. On NeoForge 1.21.1 the client loaded the four Machinometry integrations together. An ME Drive with one 1K item cell accepted 4,000 iron ingots. The panel displayed one occupied bay out of ten, 508 of 1,024 bytes used and an idle crafting CPU. The byte count includes eight bytes of type overhead. The software-rendered panel inspection covered south-facing gauges. It did not verify every mounting direction, remote multiplayer or either 1.20.1 client.
 
 The two dedicated GameTests passed on NeoForge 1.21.1, Forge 1.20.1 and Fabric 1.20.1. The Fabric GameTest server ran on JDK 21 with Java 17 compilation. All three runs exercised actual drive, provider, assembler and CPU blocks.
 
