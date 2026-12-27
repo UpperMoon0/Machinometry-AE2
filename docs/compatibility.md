@@ -4,6 +4,8 @@ The following pins identify upstream releases checked against [AE2's release met
 
 | Minecraft | Loader | AE2 source | Artifact | Additional dependency |
 | --- | --- | --- | --- | --- |
+| 1.12.2 | Forge 14.23.5.2864 | [rv6.stable.7](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/rv6.stable.7) | [2747063](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/2747063) | Java 8 |
+| 1.16.5 | Forge 36.2.42 | [8.4.7](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/v8.4.7) | [8.4.7](https://modmaven.dev/appeng/appliedenergistics2/8.4.7/) | Java 8 |
 | 1.20.1 | Fabric 0.16.10, Fabric API 0.92.6 | [15.4.12](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/fabric/v15.4.12) | [hRMIJ07u](https://modrinth.com/mod/ae2/version/hRMIJ07u) | Team Reborn Energy 3.0.0 |
 | 1.20.1 | Forge 47.3.12 | [15.4.12](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/forge/v15.4.12) | [QRpVsqDI](https://modrinth.com/mod/ae2/version/QRpVsqDI) | GuideME 20.1.7 |
 | 1.21.1 | NeoForge 21.1.240 | [19.2.20](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/neoforge/v19.2.20) | [7Ac6mXbf](https://modrinth.com/mod/ae2/version/7Ac6mXbf) | GuideME 21.1.1 |
@@ -12,11 +14,14 @@ Each target also requires its corresponding Machinometry binary. The default dev
 
 | Other requested target | Reason for exclusion |
 | --- | --- |
-| Forge 1.12.2 and 1.16.5 | AE2 [rv6.stable.7](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/rv6.stable.7) and [8.4.7](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/v8.4.7) use the earlier grid cache and storage APIs. There is no corresponding Machinometry probe binary. |
 | Fabric 1.21.1, 26.1.2 and 26.2 | No official Fabric release appears in the upstream artifact list. A search for Fabric ports on Modrinth found no verified equivalent. |
 | NeoForge 26.1.2 and 26.2 | [26.1.16-beta](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/v26.1.16-beta) and [26.2.1-alpha](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/v26.2.1-alpha) are prereleases. No stable AE2 pin was found. |
 
-## API and hook audit
+## Legacy Forge catalogue
+
+Both legacy versions provide 18 instruments. The network set covers status, channel use and capacity, nodes, energy consumption, supply and buffer, controllers and wireless access points. Connect a drive for item or fluid capacity, bytes, types, occupancy and full cells. CPU usage, crafting memory and active jobs come from the crafting grid. The modern transfer and completion hooks do not apply to these grid implementations. The legacy builds omit those counters. A change in occupied bytes cannot distinguish insertion from extraction.
+
+## API and hook audit for 1.20.1 and 1.21.1
 
 - The side-specific node comes from `GridHelper.getExposedNode`. Its owner and grid are never retained by a reading. Probe blocks do not register nodes. The two targeted parts use their existing external node or displayed key.
 - `DriveBlockEntity.getOriginalCellInventory` exposes the cell behind AE2's drive wrapper. `BasicCellInventory.getUsedBytes` includes type overhead and rounding. The implementation reads those counters directly.
