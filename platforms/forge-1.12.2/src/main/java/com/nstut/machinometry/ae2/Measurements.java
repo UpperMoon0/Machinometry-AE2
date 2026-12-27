@@ -12,6 +12,8 @@ import appeng.api.storage.channels.IFluidStorageChannel;
 import appeng.api.storage.channels.IItemStorageChannel;
 import appeng.api.util.AEPartLocation;
 import appeng.api.AEApi;
+import appeng.core.AEConfig;
+import appeng.core.features.AEFeature;
 import appeng.me.GridNode;
 import appeng.me.storage.DriveWatcher;
 import appeng.tile.networking.TileWireless;
@@ -52,9 +54,10 @@ final class Measurements {
         if (pathing.isNetworkBooting()) return Reading.unavailable();
         if (meter == Meter.CHANNEL_CAPACITY || meter == Meter.CHANNEL_USAGE) {
             if (!(node instanceof GridNode) || node.hasFlag(GridFlags.CANNOT_CARRY)) return Reading.unavailable();
-            int capacity = node.hasFlag(GridFlags.DENSE_CAPACITY) ? 32 : 8;
-            return meter == Meter.CHANNEL_CAPACITY ? Reading.of(capacity) :
-                    Reading.of(((GridNode) node).usedChannels(), capacity);
+            // rv6 PathGridCache bypasses both channel limits when the feature is disabled.
+            return ChannelReading.sample(AEConfig.instance().isFeatureEnabled(AEFeature.CHANNELS),
+                    node.hasFlag(GridFlags.DENSE_CAPACITY), ((GridNode) node).usedChannels(),
+                    meter == Meter.CHANNEL_CAPACITY);
         }
         switch (meter) {
             case ITEM_CAPACITY: case FLUID_CAPACITY: case STORAGE_BYTES:
