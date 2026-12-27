@@ -11,7 +11,7 @@ ASSETS = ROOT / 'shared/src/main/resources/assets' / MOD
 TEX = ASSETS / 'textures/block'
 TEX.mkdir(parents=True, exist_ok=True)
 SOURCE = ROOT / 'shared/src/main/java/com/nstut/machinometry/ae2/Meter.java'
-catalog = re.findall(r'([A-Z_]+)\("([^"]+)", "([^"]+)", (\d+)\)', SOURCE.read_text())
+catalog = re.findall(r'([A-Z0-9_]+)\("([^"]+)", "([^"]+)", (\d+)\)', SOURCE.read_text())
 labels = ('LINK CH CHMAX NODE AE- AE+ AE CTRL SEC P2P AP '
           'ITEM FLUID BYTE TYPE CELL STOCK IN OUT IN-F OUT-F FULL ETA '
           'CPU RAM JOB WORK DONE PLAN LEFT').split()

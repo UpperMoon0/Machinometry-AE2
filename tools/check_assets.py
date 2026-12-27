@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parents[1] / 'shared'
 mod = 'machinometry_ae2'
 assets = root / 'src/main/resources/assets' / mod
 registry = root / 'src/main/java/com/nstut/machinometry/ae2/Meter.java'
-ids = [x.lower() for x in re.findall(r'([A-Z_]+)\("', registry.read_text())]
+ids = [x.lower() for x in re.findall(r'([A-Z0-9_]+)\("', registry.read_text())]
 lang = json.loads((assets / 'lang/en_us.json').read_text())
 assert len(set(ids)) == len(ids) == 30
 for key in ids:

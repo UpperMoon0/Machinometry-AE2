@@ -88,11 +88,11 @@ public final class DriveTest {
         test.setBlock(drive.west(), AEBlocks.CREATIVE_ENERGY_CELL.block());
         test.setBlock(drive, AEBlocks.DRIVE.block());
         test.setBlock(drive.east(), AEBlocks.CRAFTING_STORAGE_1K.block());
-        test.setBlock(drive.south(), AEBlocks.PATTERN_PROVIDER.block());
-        test.setBlock(drive.south(2), AEBlocks.MOLECULAR_ASSEMBLER.block());
+        test.setBlock(drive.west().south(), AEBlocks.PATTERN_PROVIDER.block());
+        test.setBlock(drive.west().south(2), AEBlocks.MOLECULAR_ASSEMBLER.block());
         DriveBlockEntity entity = test.getBlockEntity(drive);
         entity.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
-        PatternProviderBlockEntity provider = test.getBlockEntity(drive.south());
+        PatternProviderBlockEntity provider = test.getBlockEntity(drive.west().south());
         var recipe = level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream()
                 .filter(r -> r.id().equals(ResourceLocation.withDefaultNamespace("oak_planks")))
                 .findFirst().orElseThrow();
@@ -112,9 +112,17 @@ public final class DriveTest {
             long accepted = grid.getStorageService().getInventory().insert(AEItemKey.of(Items.OAK_LOG),
                     16, Actionable.MODULATE, IActionSource.empty());
             test.assertTrue(accepted == 16, "Drive rejected crafting inputs");
-            var future = grid.getCraftingService().beginCraftingCalculation(level, IActionSource::empty,
-                    AEItemKey.of(Items.OAK_PLANKS), 64, CalculationStrategy.REPORT_MISSING_ITEMS);
-            submit(test, grid, future, jobs, completed);
+            // AE2 takes the cached inventory for a non-player requester. Advance past the end-tick refresh.
+            test.runAfterDelay(5, () -> {
+                var planks = AEItemKey.of(Items.OAK_PLANKS);
+                test.assertTrue(!grid.getCraftingService().getCraftingFor(planks).isEmpty(),
+                        "Pattern provider did not expose the oak plank pattern");
+                test.assertTrue(grid.getStorageService().getCachedInventory().get(AEItemKey.of(Items.OAK_LOG)) == 16,
+                        "Planning snapshot does not contain the crafting inputs");
+                var future = grid.getCraftingService().beginCraftingCalculation(level, IActionSource::empty,
+                        planks, 64, CalculationStrategy.REPORT_MISSING_ITEMS);
+                submit(test, grid, future, jobs, completed);
+            });
         });
     }
 

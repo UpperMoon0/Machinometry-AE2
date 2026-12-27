@@ -7,6 +7,23 @@ import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 final class MeasurementTest {
+    @Test void registeredIdsResolveToPhysicalAssetsAndData() {
+        for (Meter meter : Meter.values()) {
+            String id = meter.id;
+            String assets = "/assets/" + Meter.MOD + "/";
+            String data = "/data/" + Meter.MOD + "/";
+            for (String path : new String[]{"blockstates/" + id + ".json", "models/item/" + id + ".json",
+                    "models/block/" + id + ".json", "models/block/" + id + "_alarm.json",
+                    "textures/block/" + id + ".png"}) {
+                assertNotNull(getClass().getResource(assets + path), path);
+            }
+            boolean modern = getClass().getResource(data + "recipe/" + id + ".json") != null;
+            assertNotNull(getClass().getResource(data + (modern ? "recipe/" : "recipes/") + id + ".json"), id);
+            assertNotNull(getClass().getResource(data + (modern ? "loot_table/" : "loot_tables/")
+                    + "blocks/" + id + ".json"), id);
+        }
+    }
+
     @Test void warmupRejectsPartialTicksAndNoFlowIsEventuallyZero() {
         FlowWindow w = new FlowWindow(100);
         w.record(100, 999);
