@@ -33,6 +33,18 @@ if (providers.gradleProperty('gameTests').isPresent()) {
     tasks.matching { it.name == 'prepareGameTestServerRun' }.configureEach {
         assetProperties.fileValue(project.file('src/gameTest/server-assets.properties'))
     }
+    // A mod-loading crash can exit with status zero before the test runner starts.
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+        def log = project.file('run/logs/latest.log')
+        long started
+        doFirst { started = System.currentTimeMillis() }
+        doLast {
+            if (!log.exists() || log.lastModified() < started ||
+                    !log.getText('UTF-8').contains('All 2 required tests passed')) {
+                throw new GradleException('Missing successful AE2 GameTest report in run/logs/latest.log')
+            }
+        }
+    }
     jar {
         exclude '**/DriveTest*.class', 'data/machinometry_ae2/structure/empty.nbt'
     }

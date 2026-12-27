@@ -2,29 +2,29 @@ package com.nstut.machinometry.ae2;
 
 import appeng.api.config.Actionable;
 import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.networking.GridHelper;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.crafting.CalculationStrategy;
 import appeng.api.networking.crafting.ICraftingPlan;
-import appeng.blockentity.crafting.PatternProviderBlockEntity;
-import java.util.Arrays;
-import java.util.concurrent.Future;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
-import appeng.api.networking.GridHelper;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
+import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import com.nstut.machinometry.api.ProbeBlock;
 import com.nstut.machinometry.api.ProbeBlockEntity;
+import java.util.Arrays;
+import java.util.concurrent.Future;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -119,8 +119,8 @@ public final class DriveTest {
                         "Pattern provider did not expose the oak plank pattern");
                 test.assertTrue(grid.getStorageService().getCachedInventory().get(AEItemKey.of(Items.OAK_LOG)) == 16,
                         "Planning snapshot does not contain the crafting inputs");
-                var future = grid.getCraftingService().beginCraftingCalculation(level, IActionSource::empty,
-                        planks, 64, CalculationStrategy.REPORT_MISSING_ITEMS);
+                var future = grid.getCraftingService().beginCraftingCalculation(level,
+                        () -> IActionSource.ofMachine(grid::getPivot), planks, 64, CalculationStrategy.REPORT_MISSING_ITEMS);
                 submit(test, grid, future, jobs, completed);
             });
         });
@@ -140,7 +140,7 @@ public final class DriveTest {
             return;
         }
         test.assertTrue(!plan.simulation(), "Plan could not be executed");
-        var result = grid.getCraftingService().submitJob(plan, null, null, true, IActionSource.empty());
+        var result = grid.getCraftingService().submitJob(plan, null, null, true, IActionSource.ofMachine(grid::getPivot));
         test.assertTrue(result.successful(), "Submit failed " + result.errorCode());
         test.runAfterDelay(20, () -> {
             check(test, jobs, 1);

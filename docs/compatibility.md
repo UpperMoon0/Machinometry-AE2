@@ -24,6 +24,10 @@ Each target also requires its corresponding Machinometry binary. The default dev
 - `CraftingCpuLogic.finishJob(boolean)` calls the completion path only for success. Cancellations pass false. A return hook records the successful event against the cluster's current grid. Polling CPU occupancy alone cannot detect quick jobs or distinguish cancellation.
 - The hooks target AE2 internals and require verification against any new release. A missing injection fails startup to avoid silent false readings.
 
+## Verification scope
+
+All three candidate JARs built and passed the six automated arithmetic, history and resource checks per target. On NeoForge 1.21.1 the client loaded the four Machinometry integrations together. An ME Drive with one 1K item cell accepted 4,000 iron ingots. The panel displayed one occupied bay out of ten, 508 of 1,024 bytes used and an idle crafting CPU. The byte count includes eight bytes of type overhead. The software-rendered panel inspection covered south-facing gauges. It did not verify every mounting direction, remote multiplayer or the older loaders.
+
 ## Reproducing checks
 
 Use JDK 17 for 1.20.1 and JDK 21 for 1.21.1, with the matching Machinometry binary in Maven local. Supply `-PmachinometryRepository=URL -PmachinometryVersion=VERSION` to select a different binary.
