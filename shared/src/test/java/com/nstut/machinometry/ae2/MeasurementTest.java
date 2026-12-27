@@ -1,0 +1,67 @@
+package com.nstut.machinometry.ae2;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.math.BigInteger;
+import java.util.Random;
+import org.junit.jupiter.api.Test;
+
+final class MeasurementTest {
+    @Test void warmupRejectsPartialTicksAndNoFlowIsEventuallyZero() {
+        FlowWindow w = new FlowWindow(100);
+        w.record(100, 999);
+        assertNull(w.sum(120));
+        assertEquals(BigInteger.ZERO, w.sum(121));
+    }
+
+    @Test void acceptedAmountsRemainExactAcrossTicksAndDirections() {
+        FlowWindow input = new FlowWindow(0), output = new FlowWindow(0);
+        input.record(1, 0);
+        input.record(1, -1);
+        input.record(1, Long.MAX_VALUE);
+        input.record(1, Long.MAX_VALUE);
+        output.record(1, 17);
+        input.record(21, 50);
+        assertEquals(BigInteger.valueOf(Long.MAX_VALUE).shiftLeft(1), input.sum(21));
+        assertEquals(BigInteger.valueOf(17), output.sum(21));
+        assertEquals(BigInteger.valueOf(50), input.sum(22));
+        assertEquals(BigInteger.ZERO, output.sum(22));
+        assertEquals(BigInteger.ZERO, input.sum(42));
+    }
+
+    @Test void manyWindowsMatchAnUnboundedReference() {
+        Random random = new Random(0x41E2);
+        FlowWindow w = new FlowWindow(0);
+        long[] accepted = new long[10_000];
+        for (int i = 1; i < accepted.length; i++) {
+            accepted[i] = random.nextInt(1000);
+            w.record(i, accepted[i]);
+            if (i <= 20) continue;
+            long expected = 0;
+            for (int j = i - 20; j < i; j++) expected += accepted[j];
+            assertEquals(BigInteger.valueOf(expected), w.sum(i));
+        }
+    }
+
+    @Test void estimateNeedsStableCapacityAndPositiveTrend() {
+        Forecast f = new Forecast();
+        for (int t = 0; t < 200; t += 10) assertFalse(f.sample(t, t, 1000).available());
+        assertEquals(40, f.sample(200, 200, 1000).value().longValueExact());
+        assertFalse(f.sample(210, 200, 2000).available());
+        assertFalse(f.sample(250, 500, 2000).available());
+        assertFalse(f.sample(260, 500, 0).available());
+        assertEquals(0, f.sample(270, 100, 100).value().longValueExact());
+        f.reset();
+        assertFalse(f.sample(280, 50, 100).available());
+    }
+
+    @Test void projectionDoesNotOverflowOrInventConsumption() {
+        Forecast f = new Forecast();
+        for (int i = 0; i <= 200; i += 10)
+            assertFalse(f.sample(i, 1, Long.MAX_VALUE).available());
+        var estimate = f.sample(220, 2, Long.MAX_VALUE);
+        assertEquals(BigInteger.valueOf(Long.MAX_VALUE - 2).multiply(BigInteger.valueOf(11)),
+                estimate.value().toBigIntegerExact());
+        assertFalse(f.sample(230, 0, Long.MAX_VALUE).available());
+    }
+}

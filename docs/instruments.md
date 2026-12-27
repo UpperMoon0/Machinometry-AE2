@@ -1,0 +1,65 @@
+# ME instrument guide
+
+All dials sample the block immediately behind them. Inspect with an empty hand. The mean covers up to 60 consecutive samples, taken every ten game ticks. A missing reading starts a new history. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The inspection reading retains the actual value above that scale.
+
+## Power and channels
+
+| Instrument | What the dial measures |
+| --- | --- |
+| Network Status Indicator | 1 for an active target node with power, boot complete and required channels, 0 otherwise |
+| Channel Usage Gauge | Channels carried by this node over its local capacity |
+| Channel Capacity Gauge | This node's maximum channels, with 32 at full scale |
+| Grid Node Counter | Grid nodes, including cable nodes, with 128 at full scale |
+| Energy Consumption Meter | AE2's moving average drain in AE/t, scale 256 |
+| Energy Supply Meter | AE2's moving average injection in AE/t, scale 256 |
+| Energy Buffer Gauge | Stored AE over the energy service's current maximum |
+| Controller Indicator | 0 for an ad hoc grid, 1 for an online controller, 2 for a controller conflict |
+| Network Uptime Meter | Seconds observed powered and booted, scale 3,600 |
+| P2P Channel Gauge | Channels on the external node of the ME P2P tunnel facing the dial |
+| Wireless Access Indicator | Active wireless access points on this grid, scale 4 |
+
+A grid may contain several nodes per device. A wireless access point count cannot guarantee that a particular terminal is in range. Local channel readings are unavailable during boot, on nodes that cannot carry channels or in infinite channel mode. Uptime starts over after a sampling gap over one second, an observed outage, a change in node count or a server restart. Brief interruptions between samples can go undetected.
+
+## Drives and flow
+
+| Instrument | What the dial measures |
+| --- | --- |
+| Item Cell Gauge | Item units stored over stored units plus remaining item space |
+| Fluid Cell Gauge | Fluid units stored over stored units plus remaining fluid space |
+| Cell Byte Gauge | Used bytes including type overhead over total installed bytes |
+| Cell Type Gauge | Used type slots over total slots, counted separately per cell |
+| Drive Occupancy Gauge | Occupied drive bays over all bays |
+| Stock Gauge | Raw units reported by a configured ME Storage Monitor |
+| Item Insertion Meter / Item Extraction Meter | Accepted item units per game second, scale 256 each |
+| Fluid Insertion Meter / Fluid Extraction Meter | Accepted native fluid units per game second, scale 10,000 each |
+| Full Cell Warning | Cells reporting FULL, alarm at one full cell |
+| Estimated Byte Runway | Estimated seconds until measured drive bytes fill, scale 3,600 |
+
+Drive totals cover active standard ME Drives on this grid. They exclude external storage, ME Chests and other storage providers. A creative or unsupported cell makes the corresponding grid capacity readings unavailable. Occupancy still counts installed cells. Item and fluid space uses AE2's remaining amount at the **current** type overhead. A new type can need additional bytes. Filters, partitions and per-type restrictions can prevent insertion sooner. A full type list alone does not mean every stored type has run out of space.
+
+One bucket equals 1,000 units on Forge and NeoForge or 81,000 droplets on Fabric. Insertion and extraction count successful operations at the grid inventory boundary, including internal users of that inventory. Voided material accepted by a cell counts as accepted. The meters do not describe production, consumption or net changes. A transfer routed through two distinct grids is visible at each boundary. Each window covers 20 complete game ticks, excluding the current tick. No lifetime count is displayed.
+
+Runway uses net byte growth over at least ten seconds at stable capacity. This estimate goes blank when growth is absent or the observation is interrupted. An emptying drive, replacement of a cell with another of equal capacity, and changes to the mix of stored types can make forecasts inaccurate.
+
+## Crafting
+
+| Instrument | What the dial measures |
+| --- | --- |
+| Crafting CPU Gauge | Busy CPUs over total CPUs exposed by AE2 |
+| Crafting Storage Meter | Sum of installed CPU storage in bytes, scale 16,384 |
+| Crafting Job Counter | Busy CPUs, one current job per CPU, scale 8 |
+| Crafting Progress Gauge | Sum of reported progress over total tracked work in active jobs |
+| Crafting Completion Meter | Successfully finished jobs in the previous 20 complete ticks, scale 4 |
+| Pattern Indicator | Number of available patterns for the selected output, alarm at one |
+| Crafting Backlog Gauge | Remaining tracked work in active jobs, scale 1,000 |
+
+For stock and patterns, configure an ME Storage Monitor using AE2's controls first. Mount the instrument against the monitor's display side. It follows the monitor's selected key. The existing monitor needs its normal channel. The dial adds none. A missing key or inactive monitor gives no reading.
+
+AE2 tracks work across ingredients and intermediate steps. Progress can change when jobs start or finish. Idle CPUs have no progress percentage. The backlog excludes requests that have yet to become active jobs. Slow processing cannot reliably be distinguished from missing inputs, so the dials make no stalled-job prediction.
+
+## Troubleshooting
+
+- **No reading on a drive.** Attach to a side or back face that accepts an ME cable. Allow the grid to reboot. Check whether the requested cell family is installed.
+- **Unexpectedly high channel use.** Inspect the same cable segment, especially close to controllers or a P2P endpoint. A subnet reports its own grid only.
+- **Redstone stays on.** Check the configured threshold and the dial's full scale. On status dials a high output can mean healthy operation.
+- **Missing recipes.** Check the loader and Minecraft version of every dependency. Recipes use vanilla shaped crafting and are visible to standard recipe viewers.

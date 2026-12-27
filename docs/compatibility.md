@@ -1,0 +1,39 @@
+# Compatibility and measurement boundaries
+
+The following pins identify upstream releases checked against [AE2's release metadata](https://api.modrinth.com/v2/project/ae2/version), downloaded binaries and matching source tags. They are development targets. No loader combination has passed full in-game acceptance yet.
+
+| Minecraft | Loader | AE2 source | Artifact | Additional dependency |
+| --- | --- | --- | --- | --- |
+| 1.20.1 | Fabric 0.16.10, Fabric API 0.92.6 | [15.4.12](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/fabric/v15.4.12) | [hRMIJ07u](https://modrinth.com/mod/ae2/version/hRMIJ07u) | Team Reborn Energy 3.0.0 |
+| 1.20.1 | Forge 47.3.12 | [15.4.12](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/forge/v15.4.12) | [QRpVsqDI](https://modrinth.com/mod/ae2/version/QRpVsqDI) | GuideME 20.1.7 |
+| 1.21.1 | NeoForge 21.1.240 | [19.2.20](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/neoforge/v19.2.20) | [7Ac6mXbf](https://modrinth.com/mod/ae2/version/7Ac6mXbf) | GuideME 21.1.1 |
+
+Each target also requires its corresponding Machinometry binary. The default development dependency is 0.1.0.
+
+| Other requested target | Reason for exclusion |
+| --- | --- |
+| Forge 1.12.2 and 1.16.5 | AE2 [rv6.stable.7](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/rv6.stable.7) and [8.4.7](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/v8.4.7) use the earlier grid cache and storage APIs. There is no corresponding Machinometry probe binary. |
+| Fabric 1.21.1, 26.1.2 and 26.2 | No official Fabric release appears in the upstream artifact list. A search for Fabric ports on Modrinth found no verified equivalent. |
+| NeoForge 26.1.2 and 26.2 | [26.1.16-beta](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/v26.1.16-beta) and [26.2.1-alpha](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/v26.2.1-alpha) are prereleases. No stable AE2 pin was found. |
+
+## API and hook audit
+
+- The side-specific node comes from `GridHelper.getExposedNode`. Its owner and grid are never retained by a reading. Probe blocks do not register nodes. The two targeted parts use their existing external node or displayed key.
+- `DriveBlockEntity.getOriginalCellInventory` exposes the cell behind AE2's drive wrapper. `BasicCellInventory.getUsedBytes` includes type overhead and rounding. The implementation reads those counters directly.
+- `StorageService.getInventory` returns the grid's `NetworkStorage`. In the linked releases the insertion and extraction methods return the accepted amount, including partial success and zero for reentrant calls. The return hooks count only positive MODULATE results. They never hook individual mounted inventories.
+- `CraftingCpuLogic.finishJob(boolean)` calls the completion path only for success. Cancellations pass false. A return hook records the successful event against the cluster's current grid. Polling CPU occupancy alone cannot detect quick jobs or distinguish cancellation.
+- The hooks target AE2 internals and require verification against any new release. A missing injection fails startup to avoid silent false readings.
+
+## Reproducing checks
+
+Use JDK 17 for 1.20.1 and JDK 21 for 1.21.1, with the matching Machinometry binary in Maven local. Supply `-PmachinometryRepository=URL -PmachinometryVersion=VERSION` to select a different binary.
+
+```sh
+./gradlew -p platforms/fabric-1.20.1 build
+./gradlew -p platforms/forge-1.20.1 build
+./gradlew -p platforms/neoforge-1.21.1 build
+./gradlew -p platforms/neoforge-1.21.1 -PgameTests runGameTestServer
+python3 tools/check_assets.py
+```
+
+The optional GameTest constructs a powered grid with an ME Drive, item cell, crafting storage and two physical probes. It checks simulated, rejected, partial and simultaneous operations plus byte accounting and drive removal. A full crafting job, graphical inspection and large factory benchmarks remain separate acceptance requirements.

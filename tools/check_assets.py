@@ -1,0 +1,41 @@
+"""Check every variant, model, drop and recipe, including mirrored crafting collisions."""
+import json
+import re
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1] / 'shared'
+mod = 'machinometry_ae2'
+assets = root / 'src/main/resources/assets' / mod
+registry = root / 'src/main/java/com/nstut/machinometry/ae2/Meter.java'
+ids = [x.lower() for x in re.findall(r'([A-Z_]+)\("', registry.read_text())]
+lang = json.loads((assets / 'lang/en_us.json').read_text())
+assert len(set(ids)) == len(ids) == 30
+for key in ids:
+    assert 'block.' + mod + '.' + key in lang
+    assert (assets / 'textures/block' / (key+'.png')).is_file()
+    variants = json.loads((assets / 'blockstates' / (key+'.json')).read_text())['variants']
+    assert set(variants) == {f'facing={d},powered={p}' for d in 'north south east west up down'.split()
+                             for p in ('true', 'false')}
+    for entry in variants.values():
+        path = entry['model'].split(':')[1]
+        model = json.loads((assets / 'models' / (path+'.json')).read_text())
+        parent = model['parent'].split(':')[1]
+        body = json.loads((assets / 'models' / (parent+'.json')).read_text())
+        for elem in body['elements']:
+            assert all(low <= a < b <= high for a, b, low, high in
+                       zip(elem['from'], elem['to'], (1,1,2), (15,15,16)))
+            for face in elem['faces'].values():
+                assert face['texture'][1:] in body['textures'] | model['textures']
+for version in ['1.20.1', '1.21.1']:
+    data = root / version / 'data' / mod
+    modern = version == '1.21.1'
+    seen = set()
+    for key in ids:
+        recipe = json.loads((data / ('recipe' if modern else 'recipes') / (key+'.json')).read_text())
+        assert recipe['result']['id' if modern else 'item'] == mod+':'+key
+        shape = tuple(tuple(recipe['key'][c]['item'] for c in row) for row in recipe['pattern'])
+        assert shape not in seen
+        seen.update((shape, tuple(row[::-1] for row in shape)))
+        drop = json.loads((data / ('loot_table' if modern else 'loot_tables') / 'blocks' / (key+'.json')).read_text())
+        assert drop['pools'][0]['entries'][0]['name'] == mod+':'+key
+print('Checked 360 display states, 60 recipes and 60 drops.')
