@@ -16,6 +16,7 @@ repositories {
         }
     } else {
         mavenLocal { content { includeGroup 'com.nstut' } }
+        maven { url = 'https://nstut.cloud/maven'; content { includeGroup 'com.nstut' } }
     }
     mavenCentral()
     maven {
@@ -34,6 +35,15 @@ jar {
 }
 publishing {
     publications {
-        mod(MavenPublication) { from components.java }
+        mod(MavenPublication) {
+            // Only publish distributable files. Development mappings are local to a loader workspace.
+            if (project.plugins.hasPlugin('fabric-loom')) {
+                artifact(tasks.named('remapJar'))
+                artifact(tasks.named('remapSourcesJar'))
+            } else {
+                artifact(tasks.named('jar'))
+                artifact(tasks.named('sourcesJar'))
+            }
+        }
     }
 }

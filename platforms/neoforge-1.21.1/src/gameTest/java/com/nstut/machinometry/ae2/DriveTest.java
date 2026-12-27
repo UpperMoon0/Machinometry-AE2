@@ -1,6 +1,15 @@
 package com.nstut.machinometry.ae2;
 
 import appeng.api.config.Actionable;
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.networking.IGrid;
+import appeng.api.networking.crafting.CalculationStrategy;
+import appeng.api.networking.crafting.ICraftingPlan;
+import appeng.blockentity.crafting.PatternProviderBlockEntity;
+import java.util.Arrays;
+import java.util.concurrent.Future;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
 import appeng.api.networking.GridHelper;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
@@ -66,6 +75,71 @@ public final class DriveTest {
                     test.assertTrue(!probe.reading().available(), "Stale reading after drive removal");
                     test.succeed();
                 });
+            });
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 1000)
+    public static void autocrafting(GameTestHelper test) {
+        var drive = new BlockPos(4, 2, 4);
+        var level = test.getLevel();
+        var jobs = drive.above();
+        var completed = drive.below();
+        test.setBlock(drive.west(), AEBlocks.CREATIVE_ENERGY_CELL.block());
+        test.setBlock(drive, AEBlocks.DRIVE.block());
+        test.setBlock(drive.east(), AEBlocks.CRAFTING_STORAGE_1K.block());
+        test.setBlock(drive.south(), AEBlocks.PATTERN_PROVIDER.block());
+        test.setBlock(drive.south(2), AEBlocks.MOLECULAR_ASSEMBLER.block());
+        DriveBlockEntity entity = test.getBlockEntity(drive);
+        entity.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
+        PatternProviderBlockEntity provider = test.getBlockEntity(drive.south());
+        var recipe = level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream()
+                .filter(r -> r.id().equals(ResourceLocation.withDefaultNamespace("oak_planks")))
+                .findFirst().orElseThrow();
+        ItemStack[] pattern = new ItemStack[9];
+        Arrays.fill(pattern, ItemStack.EMPTY);
+        pattern[0] = new ItemStack(Items.OAK_LOG);
+        var encoded = PatternDetailsHelper.encodeCraftingPattern(recipe, pattern,
+                new ItemStack(Items.OAK_PLANKS, 4), false, false);
+        provider.getLogic().getPatternInv().setItemDirect(0, encoded);
+        place(test, jobs, Meter.ACTIVE_JOBS, Direction.UP);
+        place(test, completed, Meter.COMPLETION, Direction.DOWN);
+
+        test.runAfterDelay(100, () -> {
+            var node = GridHelper.getExposedNode(level, test.absolutePos(drive), Direction.UP);
+            test.assertTrue(node != null && node.isActive(), "Crafting grid did not boot");
+            var grid = node.getGrid();
+            long accepted = grid.getStorageService().getInventory().insert(AEItemKey.of(Items.OAK_LOG),
+                    16, Actionable.MODULATE, IActionSource.empty());
+            test.assertTrue(accepted == 16, "Drive rejected crafting inputs");
+            var future = grid.getCraftingService().beginCraftingCalculation(level, IActionSource::empty,
+                    AEItemKey.of(Items.OAK_PLANKS), 64, CalculationStrategy.REPORT_MISSING_ITEMS);
+            submit(test, grid, future, jobs, completed);
+        });
+    }
+
+    private static void submit(GameTestHelper test, IGrid grid, Future<ICraftingPlan> future,
+                               BlockPos jobs, BlockPos completed) {
+        if (!future.isDone()) {
+            test.runAfterDelay(1, () -> submit(test, grid, future, jobs, completed));
+            return;
+        }
+        ICraftingPlan plan;
+        try {
+            plan = future.get();
+        } catch (Exception e) {
+            test.fail("Planning failed " + e);
+            return;
+        }
+        test.assertTrue(!plan.simulation(), "Plan could not be executed");
+        var result = grid.getCraftingService().submitJob(plan, null, null, true, IActionSource.empty());
+        test.assertTrue(result.successful(), "Submit failed " + result.errorCode());
+        test.runAfterDelay(20, () -> {
+            check(test, jobs, 1);
+            test.succeedWhen(() -> {
+                check(test, completed, 1);
+                var stored = grid.getStorageService().getCachedInventory().get(AEItemKey.of(Items.OAK_PLANKS));
+                test.assertTrue(stored == 64, "Expected 64 planks in drive");
             });
         });
     }

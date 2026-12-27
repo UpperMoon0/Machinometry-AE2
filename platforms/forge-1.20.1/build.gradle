@@ -19,7 +19,7 @@ minecraft {
 }
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.12'
-    implementation fg.deobf("com.nstut:machinometry-forge-1.20.1:${foundationVersion}")
+    implementation fg.deobf("com.nstut:machinometry-forge-1.20.1:${foundationVersion}") { transitive = false }
     implementation fg.deobf('maven.modrinth:ae2:QRpVsqDI') // 15.4.12
     runtimeOnly fg.deobf('org.appliedenergistics:guideme:20.1.7')
 }
@@ -28,3 +28,4 @@ jar {
     finalizedBy 'reobfJar'
 }
 sourceSets.main.resources.srcDir '../../shared/1.20.1'
+tasks.withType(AbstractPublishToMaven).configureEach { dependsOn 'reobfJar' }

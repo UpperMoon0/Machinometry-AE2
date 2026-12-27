@@ -36,4 +36,4 @@ Use JDK 17 for 1.20.1 and JDK 21 for 1.21.1, with the matching Machinometry bina
 python3 tools/check_assets.py
 ```
 
-The optional GameTest constructs a powered grid with an ME Drive, item cell, crafting storage and two physical probes. It checks simulated, rejected, partial and simultaneous operations plus byte accounting and drive removal. A full crafting job, graphical inspection and large factory benchmarks remain separate acceptance requirements.
+The optional GameTest constructs a powered grid with an ME Drive, item cell, crafting storage and two physical probes. It checks simulated, rejected, partial and simultaneous operations plus byte accounting and drive removal. The second GameTest encodes an oak plank pattern for a real pattern provider and molecular assembler, submits a 64-plank job, then checks the active job and completion dials against stored outputs. Graphical inspection and large factory benchmarks remain separate acceptance requirements.
