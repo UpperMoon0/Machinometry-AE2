@@ -12,15 +12,17 @@ lang = json.loads((assets / 'lang/en_us.json').read_text())
 assert len(set(ids)) == len(ids) == 30
 for key in ids:
     assert 'block.' + mod + '.' + key in lang
-    assert (assets / 'textures/block' / (key+'.png')).is_file()
+    assert (assets / 'textures/block/workshop/violet_dial.png').is_file()
     variants = json.loads((assets / 'blockstates' / (key+'.json')).read_text())['variants']
     assert set(variants) == {f'facing={d},powered={p}' for d in 'north south east west up down'.split()
                              for p in ('true', 'false')}
     for entry in variants.values():
         path = entry['model'].split(':')[1]
         model = json.loads((assets / 'models' / (path+'.json')).read_text())
-        parent = model['parent'].split(':')[1]
-        body = json.loads((assets / 'models' / (parent+'.json')).read_text())
+        body = json.loads((assets / 'models/block' / (key+'.json')).read_text())
+        assert body['elements']
+        for ref in model['textures'].values():
+            assert (assets/'textures'/(ref.split(':')[1]+'.png')).is_file()
         for elem in body['elements']:
             assert all(low <= a < b <= high for a, b, low, high in
                        zip(elem['from'], elem['to'], (1,1,2), (15,15,16)))

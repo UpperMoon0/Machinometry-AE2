@@ -1,1 +1,1 @@
-{"parent":"machinometry_ae2:block/body_4","textures":{"dial":"machinometry_ae2:block/exhaustion","lamp":"minecraft:block/redstone_block"}}
+{"parent":"machinometry_ae2:block/exhaustion","textures":{"lamp":"machinometry_ae2:block/workshop/alert"}}
