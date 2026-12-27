@@ -32,7 +32,7 @@ Use JDK 17 for 1.20.1 and JDK 21 for 1.21.1, with the matching Machinometry bina
 ./gradlew -p platforms/fabric-1.20.1 build
 ./gradlew -p platforms/forge-1.20.1 build
 ./gradlew -p platforms/neoforge-1.21.1 build
-./gradlew -p platforms/neoforge-1.21.1 -PgameTests runGameTestServer
+./gradlew -p platforms/neoforge-1.21.1 -PgameTests runGameTestServer -x downloadAssets
 python3 tools/check_assets.py
 ```
 

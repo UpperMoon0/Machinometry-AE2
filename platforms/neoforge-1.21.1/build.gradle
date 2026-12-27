@@ -30,6 +30,9 @@ if (providers.gradleProperty('gameTests').isPresent()) {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'machinometry_ae2'
         }
     }
+    tasks.matching { it.name == 'prepareGameTestServerRun' }.configureEach {
+        assetProperties.fileValue(project.file('src/gameTest/server-assets.properties'))
+    }
     jar {
         exclude '**/DriveTest*.class', 'data/machinometry_ae2/structure/empty.nbt'
     }
