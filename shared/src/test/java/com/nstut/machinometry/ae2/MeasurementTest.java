@@ -2,20 +2,41 @@ package com.nstut.machinometry.ae2;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 final class MeasurementTest {
-    @Test void registeredIdsResolveToPhysicalAssetsAndData() {
+    @Test void registeredIdsResolveToPhysicalAssetsAndData() throws IOException {
         for (Meter meter : Meter.values()) {
             String id = meter.id;
             String assets = "/assets/" + Meter.MOD + "/";
             String data = "/data/" + Meter.MOD + "/";
             for (String path : new String[]{"blockstates/" + id + ".json", "models/item/" + id + ".json",
-                    "models/block/" + id + ".json", "models/block/" + id + "_alarm.json",
-                    "textures/block/" + id + ".png"}) {
+                    "models/block/" + id + ".json", "models/block/" + id + "_alarm.json"}) {
                 assertNotNull(getClass().getResource(assets + path), path);
+                if (!path.startsWith("models/block/")) continue;
+                try (var reader = new InputStreamReader(getClass().getResourceAsStream(assets + path),
+                        StandardCharsets.UTF_8)) {
+                    var model = JsonParser.parseReader(reader).getAsJsonObject();
+                    var textures = model.getAsJsonObject("textures");
+                    assertTrue(textures.has("lamp"), path);
+                    if (path.endsWith("_alarm.json")) {
+                        assertEquals(Meter.MOD + ":block/" + id, model.get("parent").getAsString(), path);
+                    } else {
+                        assertTrue(textures.has("face"), path);
+                    }
+                    for (var entry : textures.entrySet()) {
+                        String ref = entry.getValue().getAsString();
+                        assertTrue(ref.startsWith(Meter.MOD + ":"), ref);
+                        String file = "textures/" + ref.substring(Meter.MOD.length() + 1) + ".png";
+                        assertNotNull(getClass().getResource(assets + file), path + " references " + file);
+                    }
+                }
             }
             boolean modern = getClass().getResource(data + "recipe/" + id + ".json") != null;
             assertNotNull(getClass().getResource(data + (modern ? "recipe/" : "recipes/") + id + ".json"), id);
