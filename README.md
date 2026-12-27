@@ -4,6 +4,10 @@ Read an ME grid from the factory floor. Watch channels on a cable, compare energ
 
 [Instrument guide](docs/instruments.md) · [Compatibility](docs/compatibility.md) · [Changelog](CHANGELOG.md) · [NsTut Discord](https://discord.gg/4vD9WuT2As)
 
+![Six working gauges for shaft speed, ME cell occupancy, bytes, crafting CPUs, chemical volume and storage network activity](docs/workshop.png)
+
+*Create, Applied Energistics 2, Mekanism and Refined Storage instruments running together on NeoForge 1.21.1.*
+
 ## Installation
 
 This is a development preview. The [compatibility table](docs/compatibility.md) separates available upstream artifacts from tested combinations. Install matching builds of [Machinometry](https://github.com/UpperMoon0/Machinometry), [Applied Energistics 2](https://modrinth.com/mod/ae2) and this add-on on the server and every client. Include GuideME on Forge and NeoForge, or Fabric API and the dependencies of Machinometry on Fabric. Use the same Minecraft version and loader for all files.
