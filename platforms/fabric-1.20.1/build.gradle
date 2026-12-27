@@ -19,3 +19,21 @@ processResources {
     filesMatching('fabric.mod.json') { expand version: project.version }
 }
 sourceSets.main.resources.srcDir '../../shared/1.20.1'
+
+if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDirs 'src/gameTest/java', '../../shared/gameTest-1.20.1'
+    processResources {
+        inputs.property 'gameTests', true
+        filesMatching('fabric.mod.json') {
+            filter { line -> line.replace('"entrypoints": {', '"entrypoints": { "fabric-gametest": ["com.nstut.machinometry.ae2.DriveTest"],') }
+        }
+    }
+    loom.runs {
+        gameTestServer {
+            server()
+            vmArg '-Dfabric-api.gametest'
+            vmArg '-Dfabric-api.gametest.report-file=reports/gametest.xml'
+        }
+    }
+    jar { doFirst { throw new GradleException('Build release files without -PgameTests') } }
+}

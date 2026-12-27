@@ -26,7 +26,9 @@ Each target also requires its corresponding Machinometry binary. The default dev
 
 ## Verification scope
 
-All three candidate JARs built and passed the six automated arithmetic, history and resource checks per target. On NeoForge 1.21.1 the client loaded the four Machinometry integrations together. An ME Drive with one 1K item cell accepted 4,000 iron ingots. The panel displayed one occupied bay out of ten, 508 of 1,024 bytes used and an idle crafting CPU. The byte count includes eight bytes of type overhead. The software-rendered panel inspection covered south-facing gauges. It did not verify every mounting direction, remote multiplayer or the older loaders.
+All three candidate JARs built and passed the six automated arithmetic, history and resource checks per target. On NeoForge 1.21.1 the client loaded the four Machinometry integrations together. An ME Drive with one 1K item cell accepted 4,000 iron ingots. The panel displayed one occupied bay out of ten, 508 of 1,024 bytes used and an idle crafting CPU. The byte count includes eight bytes of type overhead. The software-rendered panel inspection covered south-facing gauges. It did not verify every mounting direction, remote multiplayer or either 1.20.1 client.
+
+The two dedicated GameTests passed on NeoForge 1.21.1 and Fabric 1.20.1. The Fabric GameTest server ran on JDK 21 with Java 17 compilation. Both runs exercised actual drive, provider, assembler and CPU blocks.
 
 ## Reproducing checks
 
@@ -36,8 +38,11 @@ Use JDK 17 for 1.20.1 and JDK 21 for 1.21.1, with the matching Machinometry bina
 ./gradlew -p platforms/fabric-1.20.1 build
 ./gradlew -p platforms/forge-1.20.1 build
 ./gradlew -p platforms/neoforge-1.21.1 build
+./gradlew -p platforms/fabric-1.20.1 -PgameTests runGameTestServer
 ./gradlew -p platforms/neoforge-1.21.1 -PgameTests runGameTestServer -x downloadAssets
 python3 tools/check_assets.py
 ```
 
-The optional GameTest constructs a powered grid with an ME Drive, item cell, crafting storage and two physical probes. It checks simulated, rejected, partial and simultaneous operations plus byte accounting and drive removal. The second GameTest encodes an oak plank pattern for a real pattern provider and molecular assembler, submits a 64-plank job, then checks the active job and completion dials against stored outputs. Graphical inspection and large factory benchmarks remain separate acceptance requirements.
+Run these checks sequentially within each platform. The loader runs use a separate test world. Verify the log contains `All 2 required tests passed` and inspect `run/reports/gametest.xml` on Fabric.
+
+The first GameTest constructs a powered grid with an ME Drive, item cell, crafting storage and two physical probes. It checks simulated, rejected, partial and simultaneous operations plus byte accounting and drive removal. The second GameTest encodes an oak plank pattern for a real pattern provider and molecular assembler, submits a 64-plank job, then checks the active job and completion dials against stored outputs. Graphical inspection and large factory benchmarks remain separate acceptance requirements.
