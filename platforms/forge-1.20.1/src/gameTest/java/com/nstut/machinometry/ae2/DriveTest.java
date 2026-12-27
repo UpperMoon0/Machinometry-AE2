@@ -13,6 +13,11 @@ public final class DriveTest {
         DriveSuite.driveAndCounters(test);
     }
 
+    @GameTest(template = "empty", timeoutTicks = 360)
+    public static void splitAndReconnect(GameTestHelper test) {
+        DriveSuite.splitAndReconnect(test);
+    }
+
     @GameTest(template = "empty", timeoutTicks = 1000)
     public static void autocrafting(GameTestHelper test) {
         DriveSuite.autocrafting(test);

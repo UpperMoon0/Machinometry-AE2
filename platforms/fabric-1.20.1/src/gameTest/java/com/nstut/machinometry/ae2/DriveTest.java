@@ -10,6 +10,11 @@ public final class DriveTest implements FabricGameTest {
         DriveSuite.driveAndCounters(test);
     }
 
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 360)
+    public void splitAndReconnect(GameTestHelper test) {
+        DriveSuite.splitAndReconnect(test);
+    }
+
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 1000)
     public void autocrafting(GameTestHelper test) {
         DriveSuite.autocrafting(test);

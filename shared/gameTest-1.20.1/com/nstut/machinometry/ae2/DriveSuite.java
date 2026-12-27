@@ -138,12 +138,62 @@ final class DriveSuite {
         test.assertTrue(result.successful(), "Submit failed " + result.errorCode());
         test.runAfterDelay(20, () -> {
             check(test, jobs, 1);
+            var position = test.absolutePos(jobs.below());
+            var progress = Measurements.read(Meter.CRAFTING_PROGRESS, test.getLevel(), position, Direction.UP);
+            var backlog = Measurements.read(Meter.BACKLOG, test.getLevel(), position, Direction.UP);
+            test.assertTrue(progress.available() && backlog.available() && backlog.value().signum() > 0
+                    && progress.value().add(backlog.value()).compareTo(progress.capacity()) == 0,
+                    "Crafting work does not balance");
             test.succeedWhen(() -> {
                 check(test, completed, 1);
                 var stored = grid.getStorageService().getCachedInventory().get(AEItemKey.of(Items.OAK_PLANKS));
                 test.assertTrue(stored == 64, "Expected 64 planks in drive");
             });
         });
+    }
+
+    public static void splitAndReconnect(GameTestHelper test) {
+        var bridge = new BlockPos(4, 2, 4);
+        var left = bridge.west();
+        var right = bridge.east();
+        test.setBlock(left.west(), AEBlocks.CREATIVE_ENERGY_CELL.block());
+        test.setBlock(right.east(), AEBlocks.CREATIVE_ENERGY_CELL.block());
+        test.setBlock(bridge, AEBlocks.DRIVE.block());
+        for (var drive : java.util.List.of(left, right)) {
+            test.setBlock(drive, AEBlocks.DRIVE.block());
+            place(test, drive.above(), Meter.GRID_NODES, Direction.UP);
+            place(test, drive.below(), Meter.INSERTION, Direction.DOWN);
+        }
+        DriveBlockEntity entity = (DriveBlockEntity) test.getBlockEntity(left);
+        entity.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
+        test.startSequence().thenExecuteAfter(80, () -> {
+            check(test, left.above(), 5);
+            check(test, right.above(), 5);
+            test.setBlock(bridge, Blocks.AIR);
+        }).thenExecuteAfter(80, () -> {
+            check(test, left.above(), 2);
+            check(test, right.above(), 2);
+            var grid = GridHelper.getExposedNode(test.getLevel(), test.absolutePos(left), Direction.UP).getGrid();
+            var amount = grid.getStorageService().getInventory().insert(
+                    AEItemKey.of(Items.IRON_INGOT), 27, Actionable.MODULATE, IActionSource.empty());
+            test.assertTrue(amount == 27, "Detached drive could not accept items");
+        }).thenExecuteAfter(15, () -> {
+            check(test, left.below(), 27);
+            check(test, right.below(), 0);
+            test.setBlock(bridge, AEBlocks.DRIVE.block());
+        }).thenExecuteAfter(80, () -> {
+            check(test, left.above(), 5);
+            check(test, right.above(), 5);
+            check(test, left.below(), 0);
+            check(test, right.below(), 0);
+            var grid = GridHelper.getExposedNode(test.getLevel(), test.absolutePos(right), Direction.UP).getGrid();
+            var amount = grid.getStorageService().getInventory().insert(
+                    AEItemKey.of(Items.IRON_INGOT), 13, Actionable.MODULATE, IActionSource.empty());
+            test.assertTrue(amount == 13, "Rejoined grid could not reach left cell");
+        }).thenExecuteAfter(15, () -> {
+            check(test, left.below(), 13);
+            check(test, right.below(), 13);
+        }).thenSucceed();
     }
 
     private static void check(GameTestHelper test, BlockPos pos, int expected) {
