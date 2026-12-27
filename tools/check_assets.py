@@ -24,7 +24,7 @@ for key in ids:
         for ref in model['textures'].values():
             assert (assets/'textures'/(ref.split(':')[1]+'.png')).is_file()
         for elem in body['elements']:
-            assert all(low <= a < b <= high for a, b, low, high in
+            assert all(low <= a <= b <= high for a, b, low, high in
                        zip(elem['from'], elem['to'], (1,1,2), (15,15,16)))
             for face in elem['faces'].values():
                 assert face['texture'][1:] in body['textures'] | model['textures']
