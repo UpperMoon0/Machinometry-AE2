@@ -43,6 +43,10 @@ Drive totals cover active standard ME Drives on this grid. They exclude external
 
 Read the ivory band on the fluid meter. A wide crown marks insertion into the network. A wide foot marks extraction. Both attach to the side of a network device. Neither moves fluid.
 
+![ME fluid meters on the left and Refined Storage meters on the right, each pair measuring 8,000 mB/s in and 4,000 mB/s out](fluid-meters.png)
+
+*On both networks, 400 mB enters and 200 mB leaves each tick. The needles differ because the default scales differ. Each pair works independently.*
+
 The ME and Refined Storage meters keep their original automatic scales so existing percentage alarms and comparators stay calibrated. ME uses 256 items/s and 10,000 native fluid units/s. Refined Storage uses 128 items/s and 16 buckets/s. To compare traffic on the same scale, set **Full scale** on both networks to 128 for items or 16,000 mB for fluids (1,296,000 droplets on Fabric). This calibrates the comparator and percentage alarm. The physical dial keeps its native scale.
 
 One bucket equals 1,000 mB on Forge and NeoForge or 81,000 droplets on Fabric. Insertion and extraction count successful operations at the grid inventory boundary, including internal users of that inventory. Voided material accepted by a cell counts as accepted. The meters do not describe production, consumption or net changes. A transfer routed through two distinct grids is visible at each boundary. Each window covers 20 complete game ticks, excluding the current tick. No lifetime count is displayed.
