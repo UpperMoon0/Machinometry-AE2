@@ -2,6 +2,8 @@
 
 ## 0.0.1 — Unreleased
 
+- Updated the recessed panel emblems with shaded enamel and steel edges.
+- Added read-only Lua access through the optional Machinometry computer interface.
 - Replaced cropped mechanism symbols with full-size markings on the mounting plates.
 - Added separate housings for drive bays, channel usage, jobs and stock. Insertion and extraction keys sit on opposite sides.
 - Reworked ME dials with quartz sockets and fluix bridges. Added seven pages to the AE2 guide on 1.20.1 and 1.21.1.

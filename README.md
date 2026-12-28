@@ -28,3 +28,7 @@ Other Machinometry integrations are optional. A second factory can use [Refined 
 If the needle disappears, check the connected face, grid power and the instrument's prerequisites. Flow meters need a complete second of observation. A missing reading differs from an observed zero.
 
 MIT licensed. This independent add-on is maintained by UpperMoon0.
+
+## Computers
+
+Read these instruments from Lua with the optional [Machinometry computer interface](https://github.com/UpperMoon0/Machinometry/blob/feat/integration-api/docs/computers.md). The computer reads the same server sample as the dial.
