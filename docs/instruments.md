@@ -1,5 +1,9 @@
 # ME instrument guide
 
+On Minecraft 1.20.1 and 1.21.1, open the AE2 guide and look for **Machinometry**. Start with a Cell Byte Gauge and a powered ME Drive. You can also hover over an instrument in your inventory and use the guide shortcut shown in its tooltip. On 1.12.2 and 1.16.5, use this page as your reference.
+
+![The Cell Byte Gauge and ME Drive in the AE2 guide](first-reading.png)
+
 All dials sample the block immediately behind them. Inspect with an empty hand. The mean covers up to 60 consecutive samples, taken every ten game ticks. A missing reading starts a new history. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The inspection reading retains the actual value above that scale.
 
 ## Power and channels

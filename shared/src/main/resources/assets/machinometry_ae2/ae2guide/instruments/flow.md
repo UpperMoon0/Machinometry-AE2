@@ -1,0 +1,39 @@
+---
+navigation:
+  parent: machinometry_ae2:instruments/first-reading.md
+  title: Insertion and extraction
+  icon: machinometry_ae2:insertion
+  position: 30
+item_ids:
+- machinometry_ae2:insertion
+- machinometry_ae2:extraction
+- machinometry_ae2:fluid_insertion
+- machinometry_ae2:fluid_extraction
+---
+
+# See both directions
+
+Place **Item Insertion** and **Item Extraction** meters on two exposed connections of the same grid. Import and export cobblestone at the same time. Give both meters a full game second to collect a reading.
+
+<GameScene zoom="5" interactive={true}>
+  <Block id="ae2:drive" />
+  <Block id="ae2:drive" z="1" />
+  <Block id="machinometry_ae2:insertion" x="1" p:facing="east" />
+  <Block id="machinometry_ae2:extraction" x="1" z="1" p:facing="east" />
+</GameScene>
+
+If 64 items enter while 64 leave in the same window, each meter reads 64 items per second. A stock gauge might show no change at all.
+
+<Recipe id="machinometry_ae2:insertion" />
+
+<Recipe id="machinometry_ae2:extraction" />
+
+## What counts?
+
+Each meter covers the previous 20 complete game ticks. A simulated operation contributes nothing. If storage accepts only 12 items from a stack, the meter counts 12.
+
+AE2 reports accepted operations at the grid inventory, including internal users. A voiding cell can accept resources without keeping them. A transfer across two grids can appear on both. Avoid summing them as factory production.
+
+**Fluid Insertion** and **Fluid Extraction** work the same way. A bucket is 1,000 units on Forge and NeoForge or 81,000 droplets on Fabric.
+
+[Read a specific resource](selection.md)

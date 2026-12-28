@@ -8,6 +8,10 @@ Read an ME grid from the factory floor. Watch channels on a cable, compare energ
 
 *Create, Applied Energistics 2, Mekanism and Refined Storage instruments running together on NeoForge 1.21.1.*
 
+## Learning the dials
+
+On 1.20.1 and 1.21.1, open **Machinometry** in the AE2 guide. Rotate the ME Drive example to see where the Cell Byte Gauge attaches. On older versions, start with the [instrument guide](docs/instruments.md).
+
 ## Installation
 
 This is a development preview. The [compatibility table](docs/compatibility.md) separates available upstream artifacts from tested combinations. Install matching builds of [Machinometry](https://github.com/UpperMoon0/Machinometry), [Applied Energistics 2](https://modrinth.com/mod/ae2) and this add-on on the server and every client. The legacy Forge builds include [31 instruments on both 1.12.2 and 1.16.5](docs/compatibility.md#legacy-forge-catalogue). Include GuideME on Forge 1.20.1 and NeoForge 1.21.1, or Fabric API and the dependencies of Machinometry on Fabric. Use the same Minecraft version and loader for all files.

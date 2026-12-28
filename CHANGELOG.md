@@ -2,6 +2,7 @@
 
 ## 0.0.1 — Unreleased
 
+- Reworked ME dials with quartz sockets and fluix bridges. Added seven pages to the AE2 guide on 1.20.1 and 1.21.1.
 - Added 31 passive instruments for Forge 1.12.2 and 1.16.5, including stock, patterns, P2P channels and crafting work.
 
 - Added passive ME grid, energy, wireless and channel instruments.
