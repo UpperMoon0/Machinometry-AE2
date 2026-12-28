@@ -15,6 +15,11 @@ public final class DriveTest implements FabricGameTest {
         DriveSuite.splitAndReconnect(test);
     }
 
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 360)
+    public void replacementAndOverflow(GameTestHelper test) {
+        DriveSuite.replacementAndOverflow(test);
+    }
+
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 1000)
     public void autocrafting(GameTestHelper test) {
         DriveSuite.autocrafting(test);

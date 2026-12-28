@@ -3,6 +3,8 @@ package com.nstut.machinometry.ae2;
 import com.nstut.machinometry.api.Reading;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -10,6 +12,28 @@ import java.util.TreeMap;
 final class Forecast {
     private final TreeMap<Long, BigDecimal> history = new TreeMap<>();
     private BigDecimal capacity;
+
+    // A fresh cell can have the same byte capacity and a completely different fill.
+    // Keep no strong references from the grid cache back to its cells or drives.
+    private final ArrayList<WeakReference<Object>> media = new ArrayList<>();
+
+    boolean observe(int index, Object cell) {
+        if (index == media.size()) {
+            media.add(new WeakReference<>(cell));
+        } else {
+            if (media.get(index).get() == cell) return false;
+            media.set(index, new WeakReference<>(cell));
+        }
+        reset();
+        return true;
+    }
+
+    void finish(int count) {
+        if (count < media.size()) {
+            media.subList(count, media.size()).clear();
+            reset();
+        }
+    }
 
     void reset() {
         history.clear();

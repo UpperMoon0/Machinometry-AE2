@@ -110,6 +110,19 @@ final class MeasurementTest {
         assertFalse(f.sample(280, 50, 100).available());
     }
 
+    @Test void swappingAnEqualCapacityCellIsNotGrowth() {
+        Forecast f = new Forecast();
+        Object cell = new Object();
+        for (int tick = 0; tick <= 200; tick += 10) {
+            f.observe(0, cell);
+            f.finish(1);
+            assertEquals(tick == 200, f.sample(tick, tick, 1000).available());
+        }
+        f.observe(0, new Object());
+        f.finish(1);
+        assertFalse(f.sample(210, 950, 1000).available());
+    }
+
     @Test void projectionDoesNotOverflowOrInventConsumption() {
         Forecast f = new Forecast();
         for (int i = 0; i <= 200; i += 10)

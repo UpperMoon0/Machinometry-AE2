@@ -2,6 +2,8 @@
 
 ## 0.0.1 — Unreleased
 
+- Added a broad ivory crown to fluid insertion meters and a matching foot to extraction meters.
+- Restarted byte runway estimates after a cell swap, including replacements of the same size.
 - Marked network-wide transfer meters, labeled fluid readings in mB or droplets and retained existing alarm scales.
 - Added distinct channel, relay, cell, crafting memory and time estimate housings.
 - Updated the recessed panel emblems with shaded enamel and steel edges.

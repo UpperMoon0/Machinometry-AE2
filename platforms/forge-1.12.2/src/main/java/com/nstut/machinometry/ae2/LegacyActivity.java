@@ -31,6 +31,15 @@ public final class LegacyActivity {
         clock = new WeakReference<>(level);
     }
 
+    static synchronized void invalidate(IGrid grid) {
+        if (WATCHES.isEmpty()) return;
+        WATCHES.remove(grid);
+        IStorageGrid cache = grid.getCache(IStorageGrid.class);
+        if (cache == null) return;
+        WATCHES.remove(cache.getInventory(AEApi.instance().storage().getStorageChannel(IItemStorageChannel.class)));
+        WATCHES.remove(cache.getInventory(AEApi.instance().storage().getStorageChannel(IFluidStorageChannel.class)));
+    }
+
     static synchronized Reading watch(IGrid grid, WorldServer level, Meter meter) {
         IStorageGrid cache = grid.getCache(IStorageGrid.class);
         Object key;

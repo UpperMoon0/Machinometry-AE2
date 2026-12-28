@@ -46,7 +46,7 @@ final class LegacyStats {
 
     /** Net used-byte growth on a single drive. Never infer transfers from it. */
     static final class Runway {
-        private final Forecast forecast = new Forecast();
+        final Forecast forecast = new Forecast();
 
         Reading sample(long tick, Reading bytes) {
             if (bytes == null || !bytes.available()) {

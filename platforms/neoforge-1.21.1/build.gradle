@@ -22,6 +22,7 @@ sourceSets.main.resources.srcDir '../../shared/1.21.1'
 
 // Test-only world and classes must stay out of release JARs.
 if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDir '../../shared/gameTest'
     sourceSets.main.java.srcDir 'src/gameTest/java'
     sourceSets.main.resources.srcDir 'src/gameTest/resources'
     neoForge.runs {
@@ -40,7 +41,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
         doFirst { started = System.currentTimeMillis() }
         doLast {
             if (!log.exists() || log.lastModified() < started ||
-                    !log.getText('UTF-8').contains('All 3 required tests passed')) {
+                    !log.getText('UTF-8').contains('All 4 required tests passed')) {
                 throw new GradleException('Missing successful AE2 GameTest report in run/logs/latest.log')
             }
         }

@@ -63,6 +63,13 @@ final class Measurements {
         ISecurityGrid security = grid.getCache(ISecurityGrid.class);
         if (security == null || security.isAvailable()
                 || LegacySecurity.hasProvider(grid.getMachinesClasses(), type -> !grid.getMachines(type).isEmpty())) {
+            LegacyActivity.invalidate(grid);
+            GRID.invalidate(grid);
+            UPTIME.remove(grid);
+            if (target instanceof DriveTileEntity) {
+                DRIVES.invalidate((DriveTileEntity) target);
+                RUNWAY.remove(target);
+            }
             return Reading.unavailable();
         }
         if (meter == Meter.NETWORK_STATUS) return Reading.of(node.isActive() ? 1 : 0, 1);
@@ -103,8 +110,13 @@ final class Measurements {
             case EXHAUSTION:
                 if (!(target instanceof DriveTileEntity) || !node.isActive()) return Reading.unavailable();
                 DriveTileEntity drive = (DriveTileEntity) target;
-                return RUNWAY.computeIfAbsent(drive, ignored -> new LegacyStats.Runway())
-                        .sample(tick, DRIVES.read(drive, tick).get(Meter.STORAGE_BYTES));
+                LegacyStats.Runway runway = RUNWAY.computeIfAbsent(drive, ignored -> new LegacyStats.Runway());
+                boolean changed = runway.forecast.observe(0, grid);
+                for (int i = 0; i < drive.getCellCount(); i++)
+                    changed |= runway.forecast.observe(i + 1, drive.getInternalInventory().getStackInSlot(i));
+                runway.forecast.finish(drive.getCellCount() + 1);
+                if (changed) DRIVES.invalidate(drive);
+                return runway.sample(tick, DRIVES.read(drive, tick).get(Meter.STORAGE_BYTES));
             case ITEM_CAPACITY: case FLUID_CAPACITY: case STORAGE_BYTES:
             case STORAGE_TYPES: case SATURATION: case CELL_OCCUPANCY:
                 if (!(target instanceof DriveTileEntity) || !node.isActive()) return Reading.unavailable();

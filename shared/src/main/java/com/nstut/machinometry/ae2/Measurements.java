@@ -179,6 +179,7 @@ final class Measurements {
         long slots = 0, occupied = 0, full = 0, bytes = 0, used = 0, types = 0, usedTypes = 0;
         long items = 0, itemFree = 0, fluids = 0, fluidFree = 0;
         boolean supported = true;
+        int cellIndex = 0;
         for (var drive : grid.getActiveMachines(DriveBlockEntity.class)) {
             slots = Math.addExact(slots, drive.getCellCount());
             for (int i = 0; i < drive.getCellCount(); i++) {
@@ -190,6 +191,7 @@ final class Measurements {
                     supported = false;
                     continue;
                 }
+                forecast.observe(cellIndex++, cell);
                 if (cell.getStatus() == CellState.FULL) full++;
                 bytes = Math.addExact(bytes, cell.getTotalBytes());
                 used = Math.addExact(used, cell.getUsedBytes());
@@ -204,6 +206,7 @@ final class Measurements {
                 }
             }
         }
+        forecast.finish(cellIndex);
         readings.put(Meter.CELL_OCCUPANCY, ratio(occupied, slots));
         readings.put(Meter.ITEM_CAPACITY, supported ? ratio(items, Math.addExact(items, itemFree)) : Reading.unavailable());
         readings.put(Meter.FLUID_CAPACITY, supported ? ratio(fluids, Math.addExact(fluids, fluidFree)) : Reading.unavailable());
