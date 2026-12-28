@@ -64,7 +64,16 @@ For stock and patterns, configure an ME Storage Monitor using AE2's controls fir
 
 AE2 tracks work across ingredients and intermediate steps. Progress can change when jobs start or finish. Idle CPUs have no progress percentage. The backlog excludes requests that have yet to become active jobs. On 1.12.2 and 1.16.5 the CPU warning counts completed CPUs with items still in their internal inventory. This can include a brief wait before AE2 returns those items. On 1.20.1 and 1.21.1 it counts active idle CPUs that AE2 could not empty into storage. On 1.21.1 it includes jobs explicitly suspended in AE2. Each affected CPU counts once. A slow job alone never raises the warning.
 
-Use a compass on a local dial, then on a matching panel dial within 64 blocks, to mirror its readings. Use the compass on the receiver again to unlink it.
+## Display Boards
+
+With Machinometry: Create and Create 6 on Minecraft 1.20.1 or 1.21.1, you can show a reading from any Machinometry instrument on a Display Board.
+
+1. Mount the gauge on its machine and check the reading with an empty hand.
+2. Assemble a Display Board and drive it with a spinning cogwheel.
+3. Hold a Display Link and right-click the board to select the destination.
+4. Without sneaking, place the link on a free face of the gauge. Open the link, choose **Instrument Reading**, select a row and confirm.
+
+The link refreshes once per second. Two dashes mean the reading is unavailable. Keep the gauge, machine and display loaded and within Create’s link range. For a warning lamp, use the alarm output at the gauge.
 
 ## Troubleshooting
 

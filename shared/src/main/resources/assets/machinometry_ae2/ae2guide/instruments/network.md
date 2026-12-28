@@ -42,4 +42,4 @@ The **Controller Indicator** reads zero on a controllerless network, one for an 
 
 The **Grid Node Counter** includes cables. A device can contribute more than one node. The **Wireless Access Indicator** counts active access points on the grid. A player can still be out of range.
 
-[Set up a remote panel](panels.md)
+[Show a reading on a Create Display Board](panels.md)
