@@ -34,14 +34,16 @@ A grid may contain several nodes per device. A wireless access point count canno
 | Cell Type Gauge | Used type slots over total slots, counted separately per cell |
 | Drive Occupancy Gauge | Occupied drive bays over all bays |
 | Stock Gauge | Raw units reported by a configured ME Storage Monitor |
-| Item Insertion Meter / Item Extraction Meter | Accepted item units per game second, scale 256 each |
-| Fluid Insertion Meter / Fluid Extraction Meter | Accepted native fluid units per game second, scale 10,000 each |
+| Network Item Insertion Meter / Network Item Extraction Meter | Accepted item units per game second, scale 256 each |
+| Network Fluid Insertion Meter / Network Fluid Extraction Meter | Accepted native fluid units per game second, scale 10,000 each |
 | Full Cell Warning | Cells reporting FULL, alarm at one full cell |
 | Estimated Byte Runway | Estimated seconds until measured drive bytes fill, scale 3,600 |
 
 Drive totals cover active standard ME Drives on this grid. They exclude external storage, ME Chests and other storage providers. A creative or unsupported cell makes the corresponding grid capacity readings unavailable. Occupancy still counts installed cells. Item and fluid space uses AE2's remaining amount at the **current** type overhead. A new type can need additional bytes. Filters, partitions and per-type restrictions can prevent insertion sooner. A full type list alone does not mean every stored type has run out of space.
 
-One bucket equals 1,000 units on Forge and NeoForge or 81,000 droplets on Fabric. Insertion and extraction count successful operations at the grid inventory boundary, including internal users of that inventory. Voided material accepted by a cell counts as accepted. The meters do not describe production, consumption or net changes. A transfer routed through two distinct grids is visible at each boundary. Each window covers 20 complete game ticks, excluding the current tick. No lifetime count is displayed.
+The ME and Refined Storage meters keep their original automatic scales so existing percentage alarms and comparators stay calibrated. ME uses 256 items/s and 10,000 native fluid units/s. Refined Storage uses 128 items/s and 16 buckets/s. To compare traffic on the same scale, set **Full scale** on both networks to 128 for items or 16,000 mB for fluids (1,296,000 droplets on Fabric). This calibrates the comparator and percentage alarm. The physical dial keeps its native scale.
+
+One bucket equals 1,000 mB on Forge and NeoForge or 81,000 droplets on Fabric. Insertion and extraction count successful operations at the grid inventory boundary, including internal users of that inventory. Voided material accepted by a cell counts as accepted. The meters do not describe production, consumption or net changes. A transfer routed through two distinct grids is visible at each boundary. Each window covers 20 complete game ticks, excluding the current tick. No lifetime count is displayed.
 
 Runway uses net byte growth over at least ten seconds at stable capacity. This estimate goes blank when growth is absent or the observation is interrupted. An emptying drive, replacement of a cell with another of equal capacity, and changes to the mix of stored types can make forecasts inaccurate.
 

@@ -11,6 +11,21 @@ import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 final class MeasurementTest {
+    @Test void transferScalesRetainExistingCalibrationsInNativeUnits() {
+        int bucket = appeng.api.stacks.AEFluidKey.AMOUNT_BUCKET;
+        assertTrue(bucket == 1_000 || bucket == 81_000);
+        String fluid = bucket == 81_000 ? "droplets" : "mB";
+        assertEquals(fluid, Meter.FLUID_CAPACITY.instrument.unit());
+        for (Meter meter : new Meter[]{Meter.FLUID_INSERTION, Meter.FLUID_EXTRACTION}) {
+            assertEquals(fluid + "/s", meter.instrument.unit());
+            assertEquals(10_000, meter.instrument.fullScale().intValueExact());
+        }
+        for (Meter meter : new Meter[]{Meter.INSERTION, Meter.EXTRACTION}) {
+            assertEquals("items/s", meter.instrument.unit());
+            assertEquals(256, meter.instrument.fullScale().intValueExact());
+        }
+    }
+
     @Test void registeredIdsResolveToPhysicalAssetsAndData() throws IOException {
         for (Meter meter : Meter.values()) {
             String id = meter.id;

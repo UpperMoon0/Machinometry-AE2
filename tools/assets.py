@@ -51,3 +51,6 @@ for idx, (enum, title, unit, scale) in enumerate(catalog):
           'display': {'gui': {'rotation': [18, 205, 0], 'scale': [0.82]*3}}})
     recipes(key, idx)
 write(ASSETS / 'lang/en_us.json', language)
+
+legacy = ROOT / 'platforms/forge-1.12.2/src/main/resources/assets' / MOD / 'lang/en_us.lang'
+legacy.write_text(''.join(f"tile.{key[6:]}.name={name}\n" for key, name in language.items()))

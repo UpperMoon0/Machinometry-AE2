@@ -66,3 +66,24 @@ for version, count in [('1.12.2', 31), ('1.16.5', 31)]:
             drop = json.loads((data / 'loot_tables/blocks' / (key + '.json')).read_text())
             assert drop['pools'][0]['entries'][0]['name'] == mod + ':' + key
     print(f'Checked {count} instruments for Forge {version}.')
+
+# Match the workshop review from front and side. The idle body must be
+# distinguishable even with the dial, alarm colour and registry label hidden.
+silhouettes = {}
+for path in sorted((assets/'blockstates').glob('*.json')):
+    elements = json.loads((assets/'models/block'/path.name).read_text())['elements']
+    views = tuple(frozenset((x, y) for box in elements
+                            for x in range(box['from'][a], box['to'][a])
+                            for y in range(box['from'][b], box['to'][b]))
+                  for a, b in [(0, 1), (2, 1), (0, 2)])
+    assert views not in silhouettes, (path.stem, silhouettes.get(views))
+    silhouettes[views] = path.stem
+
+titles = (root.parent/'platforms/forge-1.12.2/src/main/resources/assets'/mod/'lang/en_us.lang').read_text().splitlines()
+flow = (assets/'ae2guide/instruments/flow.md').read_text()
+for key in ids:
+    title = lang[f'block.{mod}.{key}']
+    assert f'tile.{mod}.{key}.name={title}' in titles
+    if key.endswith(('insertion', 'extraction')):
+        assert title.startswith('ME Network ') and title in flow
+        assert f'<Recipe id="{mod}:{key}"' in flow

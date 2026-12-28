@@ -18,15 +18,15 @@ enum Meter {
     P2P_CHANNELS("P2P Channel Gauge", "channels", 32),
     WIRELESS_ACCESS("Wireless Access Indicator", "APs", 4),
     ITEM_CAPACITY("Item Cell Gauge", "items", 8192),
-    FLUID_CAPACITY("Fluid Cell Gauge", "fluid units", 8192000),
+    FLUID_CAPACITY("Fluid Cell Gauge", "mB", 8192000),
     STORAGE_BYTES("Cell Byte Gauge", "bytes", 1024),
     STORAGE_TYPES("Cell Type Gauge", "types", 63),
     CELL_OCCUPANCY("Drive Occupancy Gauge", "cells", 10),
     STOCK("Stock Gauge", "units", 4096),
-    INSERTION("Item Insertion Meter", "items/s", 256),
-    EXTRACTION("Item Extraction Meter", "items/s", 256),
-    FLUID_INSERTION("Fluid Insertion Meter", "fluid units/s", 10000),
-    FLUID_EXTRACTION("Fluid Extraction Meter", "fluid units/s", 10000),
+    INSERTION("Network Item Insertion Meter", "items/s", 256),
+    EXTRACTION("Network Item Extraction Meter", "items/s", 256),
+    FLUID_INSERTION("Network Fluid Insertion Meter", "mB/s", 10000),
+    FLUID_EXTRACTION("Network Fluid Extraction Meter", "mB/s", 10000),
     SATURATION("Full Cell Warning", "full cells", 1),
     EXHAUSTION("Estimated Byte Runway", "s (est.)", 3600),
     CPU_USAGE("Crafting CPU Gauge", "CPUs", 4),
@@ -44,6 +44,11 @@ enum Meter {
 
     Meter(String name, String unit, int scale) {
         id = name().toLowerCase(Locale.ROOT);
+        // AE2 counts native fluid units, including every Fabric droplet.
+        // Keep the original numeric scale so existing percentage alarms do not move.
+        if (unit.startsWith("mB") && appeng.api.stacks.AEFluidKey.AMOUNT_BUCKET == 81_000) {
+            unit = "droplets" + unit.substring(2);
+        }
         instrument = new Instrument(MOD + ":" + id, unit, BigDecimal.valueOf(scale));
     }
 

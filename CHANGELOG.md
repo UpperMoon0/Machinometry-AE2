@@ -2,6 +2,8 @@
 
 ## 0.0.1 — Unreleased
 
+- Marked network-wide transfer meters, labeled fluid readings in mB or droplets and retained existing alarm scales.
+- Added distinct channel, relay, cell, crafting memory and time estimate housings.
 - Updated the recessed panel emblems with shaded enamel and steel edges.
 - Added read-only Lua access through the optional Machinometry computer interface.
 - Replaced cropped mechanism symbols with full-size markings on the mounting plates.
