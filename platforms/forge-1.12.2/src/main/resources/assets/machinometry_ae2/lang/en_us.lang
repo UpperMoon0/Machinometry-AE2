@@ -28,3 +28,5 @@ tile.machinometry_ae2.extraction.name=ME Item Extraction Meter
 tile.machinometry_ae2.fluid_insertion.name=ME Fluid Insertion Meter
 tile.machinometry_ae2.fluid_extraction.name=ME Fluid Extraction Meter
 tile.machinometry_ae2.completion.name=ME Crafting Completion Meter
+
+tile.machinometry_ae2.cpu_alarm.name=ME Crafting CPU Warning

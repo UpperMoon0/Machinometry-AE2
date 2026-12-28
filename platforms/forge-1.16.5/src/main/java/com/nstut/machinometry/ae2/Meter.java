@@ -12,6 +12,7 @@ enum Meter {
     EXHAUSTION("Estimated Byte Runway", "s (est.)", 3600),
     CRAFTING_PROGRESS("Crafting Progress Gauge", "steps", 100),
     PATTERN("Pattern Indicator", "patterns", 1),
+    CPU_ALARM("Crafting CPU Warning", "CPUs", 1),
     BACKLOG("Crafting Backlog Gauge", "steps", 1000),
     INSERTION("Item Insertion Meter", "items/s", 256),
     EXTRACTION("Item Extraction Meter", "items/s", 256),

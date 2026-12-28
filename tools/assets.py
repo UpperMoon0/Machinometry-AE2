@@ -12,12 +12,12 @@ SOURCE = ROOT / 'shared/src/main/java/com/nstut/machinometry/ae2/Meter.java'
 catalog = re.findall(r'([A-Z0-9_]+)\("([^"]+)", "([^"]+)", (\d+)\)', SOURCE.read_text())
 labels = ('LINK CH CHMAX NODE AE- AE+ AE CTRL SEC P2P AP '
           'ITEM FLUID BYTE TYPE CELL STOCK IN OUT IN-F OUT-F FULL ETA '
-          'CPU RAM JOB WORK DONE PLAN LEFT').split()
+          'CPU RAM JOB WORK DONE PLAN LEFT WARN').split()
 accent = ['#7edbf2', '#ffc685', '#aa90ff', '#95e4dc', '#ff9c8e', '#99ceff']
 processors = ['logic_processor', 'calculation_processor', 'engineering_processor']
 parts = ['fluix_crystal', 'certus_quartz_crystal', 'formation_core', 'annihilation_core',
          'printed_silicon', 'fluix_glass_cable', 'quartz_glass', *processors]
-assert len(catalog) == len(labels) == len(parts)*len(processors)
+assert len(catalog) == len(labels) == len(parts)*len(processors)+1
 
 
 def write(file, obj):
@@ -30,10 +30,10 @@ def recipes(key, idx):
     for version, modern in [('1.20.1', False), ('1.21.1', True)]:
         dest = ROOT / 'shared' / version / 'data' / MOD
         recipe = {'type': 'minecraft:crafting_shaped', 'category': 'redstone',
-                  'pattern': ['IGI', 'CPA', 'IRI'], 'key': {
+                  'pattern': ['IRI', 'CPA', 'IGI'] if key == 'cpu_alarm' else ['IGI', 'CPA', 'IRI'], 'key': {
                       'I': {'item': 'minecraft:iron_ingot'}, 'G': {'item': 'minecraft:glass_pane'},
-                      'C': {'item': 'ae2:fluix_glass_cable'}, 'P': {'item': 'ae2:' + processors[idx // 10]},
-                      'A': {'item': 'ae2:' + parts[idx % 10]}, 'R': {'item': 'minecraft:comparator'}},
+                      'C': {'item': 'ae2:fluix_glass_cable'}, 'P': {'item': 'ae2:' + processors[min(idx // 10, 2)]},
+                      'A': {'item': 'ae2:' + parts[9 if key == 'cpu_alarm' else idx % 10]}, 'R': {'item': 'minecraft:comparator'}},
                   'result': {'id' if modern else 'item': name, 'count': 1}}
         write(dest / ('recipe' if modern else 'recipes') / (key+'.json'), recipe)
         loot = {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [

@@ -10,7 +10,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = CraftingCPUCluster.class, remap = false)
-abstract class ClusterMixin {
+abstract class ClusterMixin implements LegacyActivity.CpuState {
+    @Shadow private boolean isComplete;
+
+    @Override public boolean machinometry$complete() { return isComplete; }
+
     @Shadow private IGrid getGrid() { throw new AssertionError(); }
 
     // Both MODULATE branches finish here when finalOutput reaches zero. Cancellation does not.

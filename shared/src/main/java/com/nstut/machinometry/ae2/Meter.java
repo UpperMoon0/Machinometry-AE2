@@ -35,7 +35,8 @@ enum Meter {
     CRAFTING_PROGRESS("Crafting Progress Gauge", "steps", 100),
     COMPLETION("Crafting Completion Meter", "jobs/s", 4),
     PATTERN("Pattern Indicator", "patterns", 1),
-    BACKLOG("Crafting Backlog Gauge", "steps", 1000);
+    BACKLOG("Crafting Backlog Gauge", "steps", 1000),
+    CPU_ALARM("Crafting CPU Warning", "CPUs", 1);
 
     static final String MOD = "machinometry_ae2";
     final String id;

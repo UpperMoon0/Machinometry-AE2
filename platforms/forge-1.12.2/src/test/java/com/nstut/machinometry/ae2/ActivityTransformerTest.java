@@ -32,9 +32,20 @@ public class ActivityTransformerTest {
         assertSame(result, hook.transform(name, name, result));
         ClassNode node = new ClassNode();
         new ClassReader(result).accept(node, 0);
+        boolean cluster = name.endsWith("CraftingCPUCluster");
+        assertEquals(cluster, node.interfaces.contains("com/nstut/machinometry/ae2/LegacyActivity$CpuState"));
+        int getters = 0;
         int calls = 0;
         for (Object entry : node.methods) {
             MethodNode m = (MethodNode) entry;
+            if ("machinometry$complete".equals(m.name)) {
+                assertEquals("()Z", m.desc);
+                assertEquals(3, m.instructions.size());
+                FieldInsnNode flag = (FieldInsnNode) m.instructions.get(1);
+                assertEquals(org.objectweb.asm.Opcodes.GETFIELD, flag.getOpcode());
+                assertEquals("isComplete", flag.name);
+                getters++;
+            }
             for (AbstractInsnNode insn : m.instructions.toArray()) {
                 if (!(insn instanceof MethodInsnNode)) continue;
                 MethodInsnNode call = (MethodInsnNode) insn;
@@ -45,6 +56,7 @@ public class ActivityTransformerTest {
                 }
             }
         }
+        assertEquals(cluster ? 1 : 0, getters);
         assertEquals(1, calls);
     }
 }

@@ -45,6 +45,7 @@ Runway uses net byte growth over at least ten seconds at stable capacity. This e
 
 | Instrument | What the dial measures |
 | --- | --- |
+| Crafting CPU Warning | Number of CPUs reporting a problem, alarm at one |
 | Crafting CPU Gauge | Busy CPUs over total CPUs exposed by AE2 |
 | Crafting Storage Meter | Sum of installed CPU storage in bytes, scale 16,384 |
 | Crafting Job Counter | Busy CPUs, one current job per CPU, scale 8 |
@@ -55,7 +56,9 @@ Runway uses net byte growth over at least ten seconds at stable capacity. This e
 
 For stock and patterns, configure an ME Storage Monitor using AE2's controls first. Mount the instrument against the monitor's display side. It follows the monitor's selected key. The existing monitor needs its normal channel. The dial adds none. A missing key or inactive monitor gives no reading.
 
-AE2 tracks work across ingredients and intermediate steps. Progress can change when jobs start or finish. Idle CPUs have no progress percentage. The backlog excludes requests that have yet to become active jobs. Slow processing cannot reliably be distinguished from missing inputs, so the dials make no stalled-job prediction.
+AE2 tracks work across ingredients and intermediate steps. Progress can change when jobs start or finish. Idle CPUs have no progress percentage. The backlog excludes requests that have yet to become active jobs. On 1.12.2 and 1.16.5 the CPU warning counts completed CPUs with items still in their internal inventory. This can include a brief wait before AE2 returns those items. On 1.20.1 and 1.21.1 it counts active idle CPUs that AE2 could not empty into storage. On 1.21.1 it includes jobs explicitly suspended in AE2. Each affected CPU counts once. A slow job alone never raises the warning.
+
+Use a compass on a local dial, then on a matching panel dial within 64 blocks, to mirror its readings. Use the compass on the receiver again to unlink it.
 
 ## Troubleshooting
 

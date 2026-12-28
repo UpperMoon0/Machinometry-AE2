@@ -9,7 +9,7 @@ assets = root / 'src/main/resources/assets' / mod
 registry = root / 'src/main/java/com/nstut/machinometry/ae2/Meter.java'
 ids = [x.lower() for x in re.findall(r'([A-Z0-9_]+)\("', registry.read_text())]
 lang = json.loads((assets / 'lang/en_us.json').read_text())
-assert len(set(ids)) == len(ids) == 30
+assert len(set(ids)) == len(ids) == 31
 for key in ids:
     assert 'block.' + mod + '.' + key in lang
     assert (assets / 'textures/block/workshop/violet_dial.png').is_file()
@@ -40,9 +40,9 @@ for version in ['1.20.1', '1.21.1']:
         seen.update((shape, tuple(row[::-1] for row in shape)))
         drop = json.loads((data / ('loot_table' if modern else 'loot_tables') / 'blocks' / (key+'.json')).read_text())
         assert drop['pools'][0]['entries'][0]['name'] == mod+':'+key
-print('Checked 360 display states, 60 recipes and 60 drops.')
+print('Checked 372 display states, 62 recipes and 62 drops.')
 
-for version, count in [('1.12.2', 30), ('1.16.5', 30)]:
+for version, count in [('1.12.2', 31), ('1.16.5', 31)]:
     source = root.parent / 'platforms' / ('forge-' + version) / 'src/main'
     legacy = source / 'java/com/nstut/machinometry/ae2/Meter.java'
     meters = re.findall(r'([A-Z0-9_]+)\("', legacy.read_text())

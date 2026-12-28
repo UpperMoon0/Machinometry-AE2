@@ -142,8 +142,14 @@ public final class DriveTest {
         test.assertTrue(!plan.simulation(), "Plan could not be executed");
         var result = grid.getCraftingService().submitJob(plan, null, null, true, IActionSource.ofMachine(grid::getPivot));
         test.assertTrue(result.successful(), "Submit failed " + result.errorCode());
+        var cpu = (appeng.me.cluster.implementations.CraftingCPUCluster)
+                grid.getCraftingService().getCpus().iterator().next();
+        cpu.craftingLogic.setJobSuspended(true);
         test.runAfterDelay(20, () -> {
             check(test, jobs, 1);
+            var alarm = Measurements.read(Meter.CPU_ALARM, test.getLevel(), test.absolutePos(jobs.below()), Direction.UP);
+            test.assertTrue(alarm.available() && alarm.value().intValueExact() == 1, "Suspended job not reported");
+            cpu.craftingLogic.setJobSuspended(false);
             var position = test.absolutePos(jobs.below());
             var progress = Measurements.read(Meter.CRAFTING_PROGRESS, test.getLevel(), position, Direction.UP);
             var backlog = Measurements.read(Meter.BACKLOG, test.getLevel(), position, Direction.UP);
@@ -152,6 +158,8 @@ public final class DriveTest {
                     "Crafting work does not balance");
             test.succeedWhen(() -> {
                 check(test, completed, 1);
+                var cleared = Measurements.read(Meter.CPU_ALARM, test.getLevel(), position, Direction.UP);
+                test.assertTrue(cleared.available() && cleared.value().signum() == 0, "Job warning stuck");
                 var stored = grid.getStorageService().getCachedInventory().get(AEItemKey.of(Items.OAK_PLANKS));
                 test.assertTrue(stored == 64, "Expected 64 planks in drive");
             });

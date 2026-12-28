@@ -67,6 +67,12 @@ public final class ActivityTransformer implements IClassTransformer {
             after.add(new MethodInsnNode(INVOKESPECIAL, node.name, "getGrid", "()" + GRID, false));
             after.add(new MethodInsnNode(INVOKESTATIC, OBSERVER, "completed", "(Z" + GRID + ")V", false));
             target.instructions.insert(commit, after);
+            node.interfaces.add(OBSERVER + "$CpuState");
+            MethodNode getter = new MethodNode(ACC_PUBLIC | ACC_SYNTHETIC, "machinometry$complete", "()Z", null, null);
+            getter.instructions.add(new VarInsnNode(ALOAD, 0));
+            getter.instructions.add(new FieldInsnNode(GETFIELD, node.name, "isComplete", "Z"));
+            getter.instructions.add(new InsnNode(IRETURN));
+            node.methods.add(getter);
         }
         node.interfaces.add(OBSERVER + "$Observed");
         ClassWriter out = new ClassWriter(ClassWriter.COMPUTE_MAXS);

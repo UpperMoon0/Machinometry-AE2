@@ -18,6 +18,10 @@ import net.minecraft.world.WorldServer;
 
 /** Monitor instances belong to one grid and one storage channel. */
 public final class LegacyActivity {
+    public interface CpuState {
+        boolean machinometry$complete();
+    }
+
     private static final WeakHashMap<Object, LegacyActivity> WATCHES = new WeakHashMap<>();
     private final WeakReference<WorldServer> clock;
     private final EnumMap<Meter, FlowWindow> windows = new EnumMap<>(Meter.class);

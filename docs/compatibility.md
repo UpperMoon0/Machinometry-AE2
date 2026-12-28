@@ -19,7 +19,7 @@ Each target also requires its corresponding Machinometry binary. The default dev
 
 ## Legacy Forge catalogue
 
-Forge 1.12.2 and 1.16.5 share 30 instruments. The network set covers status, channel use and capacity, nodes, energy consumption, supply and buffer, controllers, wireless access points, observed uptime and the external node of an ME P2P tunnel. Point the stock and pattern gauges at a Storage Monitor showing the desired item. They read the grid's matching stored count and whether the crafting grid has a pattern for that item.
+Forge 1.12.2 and 1.16.5 share 31 instruments. The network set covers status, channel use and capacity, nodes, energy consumption, supply and buffer, controllers, wireless access points, observed uptime and the external node of an ME P2P tunnel. Point the stock and pattern gauges at a Storage Monitor showing the desired item. They read the grid's matching stored count and whether the crafting grid has a pattern for that item.
 
 Connect a drive for item or fluid capacity, bytes, types, occupancy and full cells. The exhaustion estimate projects time to byte capacity from net growth over at least ten seconds. It cannot predict a type limit or filter restriction. CPU usage, crafting memory and active jobs come from the crafting grid. Progress and backlog use the work counts reported by busy crafting clusters.
 
@@ -58,3 +58,14 @@ python3 tools/check_assets.py
 Run these checks sequentially within each platform. The loader runs use a separate test world. Verify the log contains `All 3 required tests passed` and inspect `run/reports/gametest.xml` on Fabric.
 
 The first GameTest constructs a powered grid with an ME Drive, item cell, crafting storage and two physical probes. It checks simulated, rejected, partial and simultaneous operations plus byte accounting and drive removal. The second GameTest encodes an oak plank pattern for a real pattern provider and molecular assembler, submits a 64-plank job, then checks the active job and completion dials against stored outputs. The suite now also checks that active crafting progress and backlog sum to total work. The third test splits a five-node powered grid into two independent halves. Only the left half can observe 27 ingots entering the left drive. After reconnection, inserting 13 ingots from the right must produce matching readings at both ends. NeoForge 1.21.1 passed all three checks. The expanded 1.20.1 suite still needs confirmation on both loaders. Graphical inspection and large factory benchmarks remain separate acceptance requirements.
+
+
+### CPU warnings
+
+Both legacy releases expose only active CPUs through the crafting service.
+Reading the private completion flag avoids calling the legacy busy check,
+which removes finished task entries. The existing cluster transformer and
+mixin expose that flag without writing to the CPU. A completed CPU with
+items in its native crafting inventory contributes one warning. The modern
+adapters read the active CPU logic's failed storage flag and, on 19.2.20,
+its explicit job suspension flag. Slow work alone cannot establish a stall.

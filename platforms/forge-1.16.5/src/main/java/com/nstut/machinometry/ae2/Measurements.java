@@ -123,25 +123,35 @@ final class Measurements {
         values.put(Meter.WIRELESS_ACCESS, Reading.of(wireless));
         ICraftingGrid crafting = grid.getCache(ICraftingGrid.class);
         LegacyStats.Work work = new LegacyStats.Work();
-        int busy = 0;
+        int busy = 0, alarms = 0;
+        boolean supportedCpus = true;
         BigInteger memory = BigInteger.ZERO;
         java.util.Set<ICraftingCPU> cpus = crafting.getCpus();
         for (ICraftingCPU cpu : cpus) {
-            if (cpu.isBusy()) {
-                busy++;
-                if (cpu instanceof CraftingCPUCluster) {
-                    CraftingCPUCluster cluster = (CraftingCPUCluster) cpu;
+            // Native isBusy() prunes the task map on these two releases.
+            // Read the lifecycle flag instead, including waits for external jobs.
+            if (cpu instanceof CraftingCPUCluster && cpu instanceof LegacyActivity.CpuState) {
+                CraftingCPUCluster cluster = (CraftingCPUCluster) cpu;
+                if (!((LegacyActivity.CpuState) cpu).machinometry$complete()) {
+                    busy++;
                     work.add(cluster.getStartItemCount(), cluster.getRemainingItemCount());
+                } else if (cluster.getInventory() instanceof appeng.crafting.MECraftingInventory) {
+                    appeng.crafting.MECraftingInventory buffer =
+                            (appeng.crafting.MECraftingInventory) cluster.getInventory();
+                    if (!buffer.getItemList().isEmpty()) alarms++;
                 } else {
-                    work.add(0, 0); // The generic CPU interface has no work counters.
+                    supportedCpus = false;
                 }
+            } else {
+                supportedCpus = false;
             }
             memory = memory.add(BigInteger.valueOf(cpu.getAvailableStorage()));
         }
-        if (!cpus.isEmpty()) values.put(Meter.CPU_USAGE, Reading.of(busy, cpus.size()));
-        values.put(Meter.CRAFTING_PROGRESS, work.progress());
-        values.put(Meter.BACKLOG, work.backlog());
-        values.put(Meter.ACTIVE_JOBS, Reading.of(busy));
+        if (!cpus.isEmpty() && supportedCpus) values.put(Meter.CPU_USAGE, Reading.of(busy, cpus.size()));
+        values.put(Meter.CRAFTING_PROGRESS, supportedCpus ? work.progress() : Reading.unavailable());
+        values.put(Meter.BACKLOG, supportedCpus ? work.backlog() : Reading.unavailable());
+        values.put(Meter.CPU_ALARM, supportedCpus ? Reading.of(alarms) : Reading.unavailable());
+        values.put(Meter.ACTIVE_JOBS, supportedCpus ? Reading.of(busy) : Reading.unavailable());
         values.put(Meter.CRAFTING_MEMORY, Reading.of(memory));
         return values;
     }

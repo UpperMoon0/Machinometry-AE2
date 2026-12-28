@@ -116,7 +116,7 @@ final class Measurements {
         }
         if (!online) return Reading.unavailable();
         switch (meter) {
-            case CPU_USAGE, CRAFTING_MEMORY, ACTIVE_JOBS, CRAFTING_PROGRESS, BACKLOG -> {
+            case CPU_USAGE, CRAFTING_MEMORY, ACTIVE_JOBS, CRAFTING_PROGRESS, BACKLOG, CPU_ALARM -> {
                 return JOBS.read(grid, now).get(meter);
             }
             case WIRELESS_ACCESS -> {
@@ -145,11 +145,17 @@ final class Measurements {
     private static EnumMap<Meter, Reading> collectJobs(IGrid grid) {
         var readings = new EnumMap<Meter, Reading>(Meter.class);
         var cpus = grid.getCraftingService().getCpus();
-        int busy = 0;
+        int busy = 0, alarms = 0;
+        boolean supportedCpus = true;
         BigInteger memory = BigInteger.ZERO, total = BigInteger.ZERO, done = BigInteger.ZERO;
         boolean known = true;
         for (var cpu : cpus) {
             memory = memory.add(BigInteger.valueOf(cpu.getAvailableStorage()));
+            if (cpu instanceof appeng.me.cluster.implementations.CraftingCPUCluster cluster) {
+                if (CpuWarning.raised(cluster)) alarms++;
+            } else {
+                supportedCpus = false;
+            }
             if (!cpu.isBusy()) continue;
             busy++;
             var job = cpu.getJobStatus();
@@ -162,6 +168,7 @@ final class Measurements {
         }
         readings.put(Meter.CPU_USAGE, ratio(busy, cpus.size()));
         readings.put(Meter.CRAFTING_MEMORY, Reading.of(memory));
+        readings.put(Meter.CPU_ALARM, supportedCpus ? Reading.of(alarms) : Reading.unavailable());
         readings.put(Meter.ACTIVE_JOBS, Reading.of(busy));
         readings.put(Meter.CRAFTING_PROGRESS, known && busy > 0 ? Reading.of(done, total) : Reading.unavailable());
         readings.put(Meter.BACKLOG, known ? Reading.of(total.subtract(done)) : Reading.unavailable());
