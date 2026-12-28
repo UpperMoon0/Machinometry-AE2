@@ -56,7 +56,7 @@ tasks.withType(PublishToMavenLocal).configureEach { dependsOn 'reobfJar' }
 tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
 
 if (project.hasProperty('smoke')) {
-    sourceSets.main.java.srcDir 'src/smoke/java'
+    sourceSets.main.java.srcDirs 'src/smoke/java', '../../shared/legacy/smoke'
     minecraft.runs {
         client {
             workingDirectory project.file('build/smoke')

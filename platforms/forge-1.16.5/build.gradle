@@ -49,7 +49,7 @@ dials.each { meter ->
 processResources { from instrumentAssets }
 
 if (providers.gradleProperty('smoke').isPresent()) {
-    sourceSets.main.java.srcDir 'src/smoke/java'
+    sourceSets.main.java.srcDirs 'src/smoke/java', '../../shared/legacy/smoke'
     minecraft.runs {
         client {
             mods { machinometry_ae2 { source sourceSets.main } }

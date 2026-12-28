@@ -6,6 +6,8 @@ import appeng.api.networking.crafting.ICraftingGrid;
 import appeng.api.networking.crafting.ICraftingJob;
 import appeng.api.networking.storage.IStorageGrid;
 import appeng.api.storage.channels.IItemStorageChannel;
+import appeng.api.storage.channels.IFluidStorageChannel;
+import net.minecraftforge.fluids.FluidStack;
 import appeng.api.storage.data.IAEItemStack;
 import appeng.api.config.Actionable;
 import appeng.api.util.AEPartLocation;
@@ -63,12 +65,21 @@ public final class MeterSmoke {
             TileDrive entity = (TileDrive) world.getTileEntity(drive);
             ItemStack cell = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("appliedenergistics2:storage_cell_1k")));
             require(!cell.isEmpty() && entity.getInternalInventory().insertItem(0, cell, false).isEmpty(), "Cell rejected");
-        } else if (age == 80 || age == 90 || age == 100 || age == 110) {
+            ItemStack fluidCell = new ItemStack(ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("appliedenergistics2:fluid_storage_cell_1k")));
+            require(!fluidCell.isEmpty() && entity.getInternalInventory().insertItem(1, fluidCell, false).isEmpty(),
+                    "Fluid cell rejected");
+        } else if (age == 80 || age == 90 || age == 100 || age == 110 || age == 130) {
             for (Meter meter : new Meter[]{Meter.INSERTION, Meter.EXTRACTION,
                     Meter.FLUID_INSERTION, Meter.FLUID_EXTRACTION, Meter.COMPLETION}) {
                 com.nstut.machinometry.api.Reading value = Measurements.read(meter, world, drive, EnumFacing.NORTH);
-                if (age == 110) {
-                    int count = meter == Meter.INSERTION ? 9 : meter == Meter.EXTRACTION ? 4 : 0;
+                if (age == 110 || age == 130) {
+                    int count = 0;
+                    if (age == 110) {
+                        if (meter == Meter.INSERTION) count = 9;
+                        if (meter == Meter.EXTRACTION) count = 4;
+                        if (meter == Meter.FLUID_INSERTION || meter == Meter.FLUID_EXTRACTION) count = MeterSmokeFluid.AMOUNT;
+                    }
                     require(value.available() && value.value().intValueExact() == count, meter + " transfer count");
                 }
             }
@@ -88,6 +99,8 @@ public final class MeterSmoke {
                 grid.getInventory(channel).extractItems(iron.copy(), appeng.api.config.Actionable.SIMULATE, source);
                 require(grid.getInventory(channel).extractItems(iron.copy(), appeng.api.config.Actionable.MODULATE, source)
                         .getStackSize() == 4, "Drive extraction");
+                MeterSmokeFluid.transfer(grid, appeng.api.AEApi.instance().storage().getStorageChannel(IFluidStorageChannel.class),
+                        new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, MeterSmokeFluid.AMOUNT), source);
             }
         } else if (age == 140) {
             ProbeBlockEntity occupancy = (ProbeBlockEntity) world.getTileEntity(drive.south());
@@ -98,8 +111,9 @@ public final class MeterSmoke {
             require(uptime.reading().available() && uptime.reading().value().signum() > 0, "No observed uptime");
             require(backlog.reading().available() && backlog.reading().value().signum() == 0, "Idle backlog");
             require(!runway.reading().available(), "No growth cannot predict exhaustion");
-            require(occupancy.reading().available() && occupancy.reading().value().intValueExact() == 1, "Occupied slots");
-            require(bytes.reading().available() && bytes.reading().capacity().intValueExact() == 1024, "1K cell capacity");
+            require(occupancy.reading().available() && occupancy.reading().value().intValueExact() == 2, "Occupied slots");
+            require(bytes.reading().available() && bytes.reading().capacity().intValueExact() == 2048, "Two 1K cells");
+            System.out.println("AE2_1122_MIXED_FLOW_PASS");
             world.setBlockState(drive.east(), ForgeRegistries.BLOCKS.getValue(
                     new ResourceLocation("appliedenergistics2:interface")).getDefaultState());
             world.setBlockState(drive.east().east(), ForgeRegistries.BLOCKS.getValue(

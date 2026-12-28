@@ -35,7 +35,11 @@ In both AE2 rv6.stable.7 and 8.4.7 the network monitor reports the outer committ
 
 ## Verification scope
 
-The Forge 1.12.2 and 1.16.5 client checks run with `-Psmoke runClient` from their platform directories. Each creates a fresh integrated world, powers a real ME Drive, inserts a 1K cell and checks readings before and after drive removal. The item monitor receives simulated operations and committed insertion of nine iron ingots followed by extraction of four. The expected readings are nine in and four out. Idle fluid and completion rates must stay zero. This fixture does not exercise actual fluid movement or a busy legacy crafting cluster.
+The Forge 1.12.2 and 1.16.5 client checks run with `-Psmoke runClient` from their platform directories. Each creates an integrated world and powers an ME Drive with a 1K item cell and a 1K fluid cell. The gauges must report two occupied bays and 2,048 bytes of capacity.
+
+In the same tick the fixture inserts nine iron ingots, extracts four, fills 1,375 mB of water and requests twice that amount back. The partial drain returns 1,375 mB. Simulations and another drain against the empty cell must leave both counters unchanged. Both fluid meters therefore read 1,375 mB/s even though the cell ends empty. The fixture checks that the rates return to zero after the rolling window expires.
+
+The same grid then assembles 64 oak planks from 16 logs. The fixture checks active CPU work, progress, backlog, completion and stored output. Removing the drive must invalidate the attached reading.
 
 The three 1.20.1 and 1.21.1 candidate JARs built and passed the six automated arithmetic, history and resource checks per target. On NeoForge 1.21.1 the client loaded the four Machinometry integrations together. An ME Drive with one 1K item cell accepted 4,000 iron ingots. The panel displayed one occupied bay out of ten, 508 of 1,024 bytes used and an idle crafting CPU. The byte count includes eight bytes of type overhead. The software-rendered panel inspection covered south-facing gauges. It did not verify every mounting direction, remote multiplayer or either 1.20.1 client.
 
