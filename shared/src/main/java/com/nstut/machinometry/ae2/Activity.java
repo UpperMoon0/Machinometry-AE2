@@ -35,7 +35,7 @@ public final class Activity {
         }
         a.lastWatch = now;
         var value = a.windows.computeIfAbsent(metric, key -> new FlowWindow(now)).watch(now);
-        return value == null ? Reading.unavailable() : Reading.of(value);
+        return value == null ? Reading.warmingUp() : Reading.of(value);
     }
 
     public static void transfer(Object inventory, AEKey key, boolean input, long accepted) {

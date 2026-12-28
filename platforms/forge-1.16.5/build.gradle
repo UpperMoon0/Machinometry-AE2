@@ -38,7 +38,8 @@ tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
 // Only package blockstate and item models for instruments present on this loader.
 def dials = fileTree('src/main/resources/data/machinometry_ae2/recipes').files.collect { it.name - '.json' }
 def instrumentAssets = fileTree('../../shared/src/main/resources')
-instrumentAssets.include 'assets/machinometry_ae2/textures/**', 'assets/machinometry_ae2/logo.png', 'assets/machinometry_ae2/lang/**'
+// The legacy drive probes observe one drive, so the generator supplies local translations.
+instrumentAssets.include 'assets/machinometry_ae2/textures/**', 'assets/machinometry_ae2/logo.png'
 dials.each { meter ->
     instrumentAssets.include "assets/machinometry_ae2/blockstates/${meter}.json"
     instrumentAssets.include "assets/machinometry_ae2/models/item/${meter}.json"
@@ -67,9 +68,9 @@ if (providers.gradleProperty('smoke').isPresent()) {
 sourceSets.main.java.srcDir '../../shared/legacy/java'
 // Share the flow and forecast calculations with current loaders, without their AE2-specific classes.
 compileJava {
-    source fileTree('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java' }
+    source fileTree('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java', '**/HousingModels.java' }
     options.compilerArgs += ['-proc:none']
 }
-sourcesJar { from('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java' } }
+sourcesJar { from('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java', '**/HousingModels.java' } }
 jar { manifest.attributes('MixinConfigs': 'machinometry_ae2.mixins.json') }
 minecraft.runs.configureEach { args '--mixin', 'machinometry_ae2.mixins.json' }

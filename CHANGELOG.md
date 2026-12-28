@@ -2,6 +2,7 @@
 
 ## 0.0.1 — Unreleased
 
+- Added housing-specific collision shapes, measurement scope for computer readings and support for rotating alarm outputs when pasting with the Gauge Configurator.
 - Added a broad ivory crown to fluid insertion meters and a matching foot to extraction meters.
 - Restarted byte runway estimates after a cell swap, including replacements of the same size.
 - Marked network-wide transfer meters, labeled fluid readings in mB or droplets and retained existing alarm scales.

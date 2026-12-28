@@ -9,7 +9,7 @@ ASSETS = ROOT / 'shared/src/main/resources/assets' / MOD
 TEX = ASSETS / 'textures/block'
 TEX.mkdir(parents=True, exist_ok=True)
 SOURCE = ROOT / 'shared/src/main/java/com/nstut/machinometry/ae2/Meter.java'
-catalog = re.findall(r'([A-Z0-9_]+)\("([^"]+)", "([^"]+)", (\d+)\)', SOURCE.read_text())
+catalog = re.findall(r'([A-Z0-9_]+)\("([^"]+)", "([^"]+)", (\d+)(?=[,)])', SOURCE.read_text())
 labels = ('LINK CH CHMAX NODE AE- AE+ AE CTRL SEC P2P AP '
           'ITEM FLUID BYTE TYPE CELL STOCK IN OUT IN-F OUT-F FULL ETA '
           'CPU RAM JOB WORK DONE PLAN LEFT WARN').split()
@@ -50,7 +50,34 @@ for idx, (enum, title, unit, scale) in enumerate(catalog):
     write(ASSETS / f'models/item/{key}.json', {'parent': f'{MOD}:block/{key}',
           'display': {'gui': {'rotation': [18, 205, 0], 'scale': [0.82]*3}}})
     recipes(key, idx)
+help_text = json.loads((ROOT / 'tools/tooltips.json').read_text())
+assert set(help_text) == {entry[0].lower() for entry in catalog}
+for name, (mount, scope) in help_text.items():
+    language[f'tooltip.{MOD}.{name}.mount'] = mount
+    language[f'tooltip.{MOD}.{name}.scope'] = scope
 write(ASSETS / 'lang/en_us.json', language)
 
+# Both legacy adapters sample the attached drive directly. Modern AE2 sums
+# across all active drives, so sharing those mounting hints would be misleading.
+legacy_language = language.copy()
+drive_scopes = {
+    'item_capacity': 'Items stored and remaining space on this drive.',
+    'fluid_capacity': 'Fluid stored and remaining space on this drive.',
+    'storage_bytes': 'Bytes used on this drive, including type overhead.',
+    'storage_types': 'Type slots used across cells in this drive.',
+    'cell_occupancy': 'Occupied bays on this drive.',
+    'saturation': 'Full cells against installed cells on this drive.',
+    'exhaustion': 'Time to full, estimated from 10 s on this drive.',
+}
+for key, scope in drive_scopes.items():
+    legacy_language[f'tooltip.{MOD}.{key}.mount'] = 'Attach directly to an active ME Drive.'
+    legacy_language[f'tooltip.{MOD}.{key}.scope'] = scope
+for key in ('stock', 'pattern'):
+    legacy_language[f'tooltip.{MOD}.{key}.mount'] = 'Face a Storage Monitor set to an item.'
+legacy_language[f'tooltip.{MOD}.stock.scope'] = 'Grid stock of the selected item.'
+legacy_language[f'tooltip.{MOD}.pattern.scope'] = 'Grid patterns for the selected item.'
+legacy_language[f'tooltip.{MOD}.cpu_alarm.scope'] = 'Idle CPUs with items left in their buffers.'
+write(ROOT / 'platforms/forge-1.16.5/src/main/resources/assets' / MOD / 'lang/en_us.json', legacy_language)
 legacy = ROOT / 'platforms/forge-1.12.2/src/main/resources/assets' / MOD / 'lang/en_us.lang'
-legacy.write_text(''.join(f"tile.{key[6:]}.name={name}\n" for key, name in language.items()))
+legacy.write_text(''.join(f"tile.{key[6:]}.name={name}\n" for key, name in legacy_language.items() if key.startswith('block.'))
+                  + ''.join(f"{key}={value}\n" for key, value in legacy_language.items() if key.startswith('tooltip.')))

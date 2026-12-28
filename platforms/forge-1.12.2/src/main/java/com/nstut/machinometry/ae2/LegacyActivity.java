@@ -63,7 +63,7 @@ public final class LegacyActivity {
         }
         watch.last = now;
         BigInteger amount = watch.windows.computeIfAbsent(meter, ignored -> new FlowWindow(now)).watch(now);
-        return amount == null ? Reading.unavailable() : Reading.of(amount);
+        return amount == null ? Reading.warmingUp() : Reading.of(amount);
     }
 
     public interface Observed {}

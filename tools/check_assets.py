@@ -85,10 +85,21 @@ for path in sorted((assets/'blockstates').glob('*.json')):
 assert len(fronts['fluid_insertion'] ^ fronts['fluid_extraction']) >= 12, 'Same fluid meter profile'
 
 titles = (root.parent/'platforms/forge-1.12.2/src/main/resources/assets'/mod/'lang/en_us.lang').read_text().splitlines()
+legacy_lang = json.loads((root.parent/'platforms/forge-1.16.5/src/main/resources/assets'/mod/'lang/en_us.json').read_text())
+drive_keys = {'item_capacity', 'fluid_capacity', 'storage_bytes', 'storage_types',
+              'saturation', 'cell_occupancy', 'exhaustion'}
 flow = (assets/'ae2guide/instruments/flow.md').read_text()
 for key in ids:
     title = lang[f'block.{mod}.{key}']
     assert f'tile.{mod}.{key}.name={title}' in titles
+    assert legacy_lang[f'block.{mod}.{key}'] == title
+    for field in ('mount', 'scope'):
+        tip = f'tooltip.{mod}.{key}.{field}'
+        assert lang[tip].strip() and legacy_lang[tip].strip()
+        assert f'{tip}={legacy_lang[tip]}' in titles, tip
+        if key in drive_keys:
+            assert 'this drive' in legacy_lang[tip].lower() or 'an active me drive' in legacy_lang[tip].lower()
+            assert 'active ME Drives' in lang[f'tooltip.{mod}.{key}.mount']
     if key.endswith(('insertion', 'extraction')):
         assert title.startswith('ME Network ') and title in flow
         assert f'<Recipe id="{mod}:{key}"' in flow

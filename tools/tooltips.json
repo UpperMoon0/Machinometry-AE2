@@ -1,0 +1,126 @@
+{
+  "network_status": [
+    "Attach to the ME node you want to test.",
+    "Local node active (1) or inactive (0)."
+  ],
+  "channel_usage": [
+    "Attach to a channel-carrying cable.",
+    "Channels used on this node against its limit."
+  ],
+  "channel_capacity": [
+    "Attach to a channel-carrying cable.",
+    "Maximum channels on this node."
+  ],
+  "grid_nodes": [
+    "Attach to an exposed ME grid connection.",
+    "All grid nodes, including cables."
+  ],
+  "energy_consumption": [
+    "Attach to an exposed ME grid connection.",
+    "Grid-wide moving average drain per tick."
+  ],
+  "energy_supply": [
+    "Attach to an exposed ME grid connection.",
+    "Grid-wide moving average input per tick."
+  ],
+  "energy_buffer": [
+    "Attach to an exposed ME grid connection.",
+    "Stored energy against grid capacity."
+  ],
+  "controller_status": [
+    "Attach to an exposed ME grid connection.",
+    "No controller (0), online (1) or conflict (2)."
+  ],
+  "network_uptime": [
+    "Attach to an exposed ME grid connection.",
+    "Observed seconds powered and booted."
+  ],
+  "p2p_channels": [
+    "Face the dial back toward an ME P2P tunnel.",
+    "Channels on the tunnel's external node."
+  ],
+  "wireless_access": [
+    "Attach to an exposed ME grid connection.",
+    "Active access points across this grid."
+  ],
+  "item_capacity": [
+    "Connect to a grid with active ME Drives.",
+    "Stored items and space at current type overhead."
+  ],
+  "fluid_capacity": [
+    "Connect to a grid with active ME Drives.",
+    "Stored fluid and space at current type overhead."
+  ],
+  "storage_bytes": [
+    "Connect to a grid with active ME Drives.",
+    "Drive bytes used, including type overhead."
+  ],
+  "storage_types": [
+    "Connect to a grid with active ME Drives.",
+    "Used type slots summed across drive cells."
+  ],
+  "cell_occupancy": [
+    "Connect to a grid with active ME Drives.",
+    "Occupied bays across all active drives."
+  ],
+  "stock": [
+    "Attach to a configured ME Storage Monitor.",
+    "Grid stock of the selected resource."
+  ],
+  "insertion": [
+    "Attach to an exposed ME grid connection.",
+    "Items accepted grid-wide in the last 20 ticks."
+  ],
+  "extraction": [
+    "Attach to an exposed ME grid connection.",
+    "Items returned grid-wide in the last 20 ticks."
+  ],
+  "fluid_insertion": [
+    "Attach to an exposed ME grid connection.",
+    "Fluid accepted grid-wide in the last 20 ticks."
+  ],
+  "fluid_extraction": [
+    "Attach to an exposed ME grid connection.",
+    "Fluid returned grid-wide in the last 20 ticks."
+  ],
+  "saturation": [
+    "Connect to a grid with active ME Drives.",
+    "Installed cells reporting full across the grid."
+  ],
+  "exhaustion": [
+    "Connect to a grid with active ME Drives.",
+    "Estimated time to full from 10 s of byte growth."
+  ],
+  "cpu_usage": [
+    "Connect to a grid with crafting CPUs.",
+    "Busy CPUs against all CPUs on this grid."
+  ],
+  "crafting_memory": [
+    "Connect to a grid with crafting CPUs.",
+    "Total installed CPU storage on this grid."
+  ],
+  "active_jobs": [
+    "Connect to a grid with crafting CPUs.",
+    "One current job per busy CPU on this grid."
+  ],
+  "crafting_progress": [
+    "Connect to a grid with active crafting jobs.",
+    "Reported progress across tracked jobs."
+  ],
+  "completion": [
+    "Connect to a grid with crafting CPUs.",
+    "Jobs completed grid-wide in the last 20 ticks."
+  ],
+  "pattern": [
+    "Attach to a configured ME Storage Monitor.",
+    "Pattern availability for the selected output."
+  ],
+  "backlog": [
+    "Connect to a grid with active crafting jobs.",
+    "Remaining tracked work across active jobs."
+  ],
+  "cpu_alarm": [
+    "Connect to a grid with crafting CPUs.",
+    "CPUs reporting problems on this grid."
+  ]
+}
