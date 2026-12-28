@@ -25,7 +25,7 @@ final class MeasurementTest {
                     var model = JsonParser.parseReader(reader).getAsJsonObject();
                     var textures = model.getAsJsonObject("textures");
                     assertTrue(textures.has("lamp"), path);
-                    if (path.endsWith("_alarm.json")) {
+                    if (path.equals("models/block/" + id + "_alarm.json")) {
                         assertEquals(Meter.MOD + ":block/" + id, model.get("parent").getAsString(), path);
                     } else {
                         assertTrue(textures.has("face"), path);
