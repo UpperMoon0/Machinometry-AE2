@@ -7,15 +7,29 @@ import java.util.Arrays;
 final class FlowWindow {
     private final BigInteger[] amounts = new BigInteger[21];
     private final long[] times = new long[21];
-    private final long start;
+    private long start, lastWatch;
 
     FlowWindow(long start) {
-        this.start = start;
+        this.start = lastWatch = start;
         Arrays.fill(times, Long.MIN_VALUE);
     }
 
+    BigInteger watch(long now) {
+        if (expired(now)) {
+            start = now;
+            Arrays.fill(times, Long.MIN_VALUE);
+            Arrays.fill(amounts, null);
+        }
+        lastWatch = now;
+        return sum(now);
+    }
+
+    boolean expired(long now) {
+        return now < lastWatch || now - lastWatch > 20;
+    }
+
     void record(long tick, long amount) {
-        if (amount <= 0 || tick <= start) return;
+        if (amount <= 0 || tick <= start || expired(tick)) return;
         int i = Math.toIntExact(Math.floorMod(tick, (long) times.length));
         BigInteger previous = times[i] == tick ? amounts[i] : BigInteger.ZERO;
         amounts[i] = previous.add(BigInteger.valueOf(amount));

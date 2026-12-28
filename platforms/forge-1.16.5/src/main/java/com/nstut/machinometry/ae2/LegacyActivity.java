@@ -48,7 +48,7 @@ public final class LegacyActivity {
             WATCHES.put(key, watch);
         }
         watch.last = now;
-        BigInteger amount = watch.windows.computeIfAbsent(meter, ignored -> new FlowWindow(now)).sum(now);
+        BigInteger amount = watch.windows.computeIfAbsent(meter, ignored -> new FlowWindow(now)).watch(now);
         return amount == null ? Reading.unavailable() : Reading.of(amount);
     }
 

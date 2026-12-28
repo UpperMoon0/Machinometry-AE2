@@ -34,7 +34,7 @@ public final class Activity {
             WATCHES.put(inventory, a);
         }
         a.lastWatch = now;
-        var value = a.windows.computeIfAbsent(metric, key -> new FlowWindow(now)).sum(now);
+        var value = a.windows.computeIfAbsent(metric, key -> new FlowWindow(now)).watch(now);
         return value == null ? Reading.unavailable() : Reading.of(value);
     }
 

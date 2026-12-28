@@ -1,9 +1,7 @@
 package com.nstut.machinometry.ae2;
 
 import com.nstut.machinometry.api.Reading;
-import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.RoundingMode;
 
 /** Server-only observations. The caller owns weak keys, never retained here. */
 final class LegacyStats {
@@ -48,28 +46,14 @@ final class LegacyStats {
 
     /** Net used-byte growth on a single drive. Never infer transfers from it. */
     static final class Runway {
-        private long since, last;
-        private BigDecimal baseline, capacity;
+        private final Forecast forecast = new Forecast();
 
         Reading sample(long tick, Reading bytes) {
-            if (bytes == null || !bytes.available() || bytes.capacity().signum() <= 0) {
-                capacity = null;
+            if (bytes == null || !bytes.available()) {
+                forecast.reset();
                 return Reading.unavailable();
             }
-            BigDecimal used = bytes.value();
-            if (!bytes.capacity().equals(capacity) || tick < last || tick - last > 30
-                    || used.compareTo(baseline) < 0) {
-                since = tick;
-                baseline = used;
-                capacity = bytes.capacity();
-            }
-            last = tick;
-            BigDecimal free = capacity.subtract(used);
-            if (free.signum() == 0) return Reading.of(0);
-            BigDecimal growth = used.subtract(baseline);
-            if (tick - since < 200 || growth.signum() <= 0) return Reading.unavailable();
-            return Reading.of(free.multiply(BigDecimal.valueOf(tick - since))
-                    .divide(growth.multiply(BigDecimal.valueOf(20)), 0, RoundingMode.DOWN));
+            return forecast.sample(tick, bytes.value(), bytes.capacity());
         }
     }
 

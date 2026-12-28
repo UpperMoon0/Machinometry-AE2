@@ -59,6 +59,7 @@ final class MeasurementTest {
         input.record(1, Long.MAX_VALUE);
         input.record(1, Long.MAX_VALUE);
         output.record(1, 17);
+        input.watch(20);
         input.record(21, 50);
         assertEquals(BigInteger.valueOf(Long.MAX_VALUE).shiftLeft(1), input.sum(21));
         assertEquals(BigInteger.valueOf(17), output.sum(21));
@@ -73,6 +74,7 @@ final class MeasurementTest {
         long[] accepted = new long[10_000];
         for (int i = 1; i < accepted.length; i++) {
             accepted[i] = random.nextInt(1000);
+            if (i % 10 == 0) w.watch(i);
             w.record(i, accepted[i]);
             if (i <= 20) continue;
             long expected = 0;
@@ -98,8 +100,33 @@ final class MeasurementTest {
         for (int i = 0; i <= 200; i += 10)
             assertFalse(f.sample(i, 1, Long.MAX_VALUE).available());
         var estimate = f.sample(220, 2, Long.MAX_VALUE);
-        assertEquals(BigInteger.valueOf(Long.MAX_VALUE - 2).multiply(BigInteger.valueOf(11)),
+        assertEquals(BigInteger.valueOf(Long.MAX_VALUE - 2).multiply(BigInteger.TEN),
                 estimate.value().toBigIntegerExact());
         assertFalse(f.sample(230, 0, Long.MAX_VALUE).available());
+    }
+
+    @Test public void resubscribingOneLaneNeedsItsOwnWarmup() {
+        FlowWindow input = new FlowWindow(0), output = new FlowWindow(0);
+        for (int tick = 10; tick <= 30; tick += 10) {
+            input.watch(tick);
+            output.watch(tick);
+        }
+        output.watch(40);
+        output.watch(50);
+        assertTrue(input.expired(51));
+        assertNull(input.watch(51));
+        assertEquals(0, output.watch(51).signum());
+        input.record(52, 4);
+        assertNull(input.watch(71));
+        assertEquals(4, input.watch(72).intValueExact());
+    }
+
+    @Test public void estimateExpiresAfterTenFlatSecondsAndRoundsUpUntilFull() {
+        Forecast f = new Forecast();
+        for (int t = 0; t < 200; t += 10) f.sample(t, 0, 100);
+        assertEquals(1, f.sample(200, 99, 100).value().intValueExact());
+        for (int t = 210; t < 400; t += 10) f.sample(t, 99, 100);
+        assertFalse(f.sample(400, 99, 100).available());
+        assertEquals(0, f.sample(410, 100, 100).value().signum());
     }
 }

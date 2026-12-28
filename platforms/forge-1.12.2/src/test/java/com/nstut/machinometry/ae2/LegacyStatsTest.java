@@ -41,4 +41,36 @@ public class LegacyStatsTest {
         assertFalse(runway.sample(230, null).available());
         assertFalse(runway.sample(500, Reading.of(60, 100)).available());
     }
+
+    @Test public void resubscribingOneLaneNeedsItsOwnWarmup() {
+        FlowWindow input = new FlowWindow(0), output = new FlowWindow(0);
+        for (int tick = 10; tick <= 30; tick += 10) {
+            input.watch(tick);
+            output.watch(tick);
+        }
+        output.watch(40);
+        output.watch(50);
+        assertTrue(input.expired(51));
+        assertNull(input.watch(51));
+        assertEquals(0, output.watch(51).signum());
+        input.record(52, 4);
+        assertNull(input.watch(71));
+        assertEquals(4, input.watch(72).intValueExact());
+    }
+
+    @Test public void estimateExpiresAfterTenFlatSecondsAndRoundsUpUntilFull() {
+        LegacyStats.Runway f = new LegacyStats.Runway();
+        for (int t = 0; t < 200; t += 10) f.sample(t, Reading.of(0, 100));
+        assertEquals(1, f.sample(200, Reading.of(99, 100)).value().intValueExact());
+        for (int t = 210; t < 400; t += 10) f.sample(t, Reading.of(99, 100));
+        assertFalse(f.sample(400, Reading.of(99, 100)).available());
+        assertEquals(0, f.sample(410, Reading.of(100, 100)).value().signum());
+    }
+
+    @Test public void attachedProviderBlocksReadsEvenWithoutActiveSecurity() {
+        Class<?> station = appeng.api.networking.security.ISecurityProvider.class;
+        java.util.List<Class<?>> types = java.util.Arrays.asList(Object.class, station);
+        assertFalse(LegacySecurity.hasProvider(types, type -> type == Object.class));
+        assertTrue(LegacySecurity.hasProvider(types, type -> type == station));
+    }
 }

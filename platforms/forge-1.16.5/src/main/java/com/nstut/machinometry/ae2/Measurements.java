@@ -61,7 +61,10 @@ final class Measurements {
         if (node == null || node.getGrid() == null) return Reading.unavailable();
         IGrid grid = node.getGrid();
         ISecurityGrid security = grid.getCache(ISecurityGrid.class);
-        if (security == null || security.isAvailable()) return Reading.unavailable();
+        if (security == null || security.isAvailable()
+                || LegacySecurity.hasProvider(grid.getMachinesClasses(), type -> !grid.getMachines(type).isEmpty())) {
+            return Reading.unavailable();
+        }
         if (meter == Meter.NETWORK_STATUS) return Reading.of(node.isActive() ? 1 : 0, 1);
         IPathingGrid pathing = grid.getCache(IPathingGrid.class);
         if (meter == Meter.CONTROLLER_STATUS) {

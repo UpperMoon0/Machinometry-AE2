@@ -99,6 +99,6 @@ tasks.withType(JavaExec).matching { it.name in ["runClient", "runServer"] }.conf
 jar { exclude '**/*Smoke*' }
 
 sourceSets.main.java.srcDir '../../shared/legacy/java'
-compileJava { source file('../../shared/src/main/java/com/nstut/machinometry/ae2/FlowWindow.java') }
+compileJava { source fileTree('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java' } }
 minecraft.runs.all { property 'fml.coreMods.load', 'com.nstut.machinometry.ae2.core.LoadingPlugin' }
 jar { manifest { attributes 'FMLCorePlugin': 'com.nstut.machinometry.ae2.core.LoadingPlugin', 'FMLCorePluginContainsFMLMod': 'true' } }
