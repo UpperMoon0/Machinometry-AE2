@@ -47,6 +47,8 @@ Runway uses net byte growth over at least ten seconds at stable capacity. This e
 
 ## Crafting
 
+Each busy CPU runs one current job. Use **Crafting CPU Gauge** to detect when the grid runs out of spare processors. Use **Crafting Job Counter** for a fixed job threshold that stays the same as you add more CPUs. For example, two jobs on four CPUs give a comparator strength of 7 on the gauge and 3 on the counter. If you add four idle CPUs, the gauge drops to 3 and the counter stays at 3.
+
 | Instrument | What the dial measures |
 | --- | --- |
 | Crafting CPU Warning | Number of CPUs reporting a problem, alarm at one |
