@@ -16,11 +16,14 @@ item_ids:
 Place **ME Network Item Insertion Meter** and **ME Network Item Extraction Meter** on two exposed connections of the same grid. Import and export cobblestone at the same time. Give both meters a full game second to collect a reading.
 
 <GameScene zoom="5" interactive={true}>
-  <Block id="ae2:drive" />
-  <Block id="ae2:drive" z="1" />
-  <Block id="machinometry_ae2:insertion" x="1" p:facing="east" />
-  <Block id="machinometry_ae2:extraction" x="1" z="1" p:facing="east" />
+  <Block id="ae2:creative_energy_cell" x="-1" />
+  <Block id="ae2:drive" p:facing="north" />
+  <Block id="ae2:drive" p:facing="north" x="1" />
+  <Block id="machinometry_ae2:insertion" z="1" p:facing="south" />
+  <Block id="machinometry_ae2:extraction" x="1" z="1" p:facing="south" />
 </GameScene>
+
+The diagram shows the mounting faces. In your world, power the drives, insert an item cell and use import and export buses on the same grid to move items.
 
 If 64 items enter while 64 leave in the same window, each meter reads 64 items per second. A stock gauge might show no change at all.
 
