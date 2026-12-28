@@ -5,6 +5,7 @@ license="MIT"
 modId="machinometry_ae2"
 version="${file.jarVersion}"
 displayName="Machinometry: Applied Energistics"
+logoFile="assets/machinometry_ae2/logo.png"
 description='''Physical instruments for ME networks, storage and crafting.'''
 [[dependencies.machinometry_ae2]]
 modId="minecraft"

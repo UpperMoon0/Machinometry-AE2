@@ -6,6 +6,7 @@ license="MIT"
 modId="machinometry_ae2"
 version="${file.jarVersion}"
 displayName="Machinometry: Applied Energistics"
+logoFile="assets/machinometry_ae2/logo.png"
 description="Read-only physical instruments for ME grids, storage cells and crafting CPUs."
 
 [[dependencies.machinometry_ae2]]

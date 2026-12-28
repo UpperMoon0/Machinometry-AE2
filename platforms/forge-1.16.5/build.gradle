@@ -38,7 +38,7 @@ tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
 // Only package blockstate and item models for instruments present on this loader.
 def dials = fileTree('src/main/resources/data/machinometry_ae2/recipes').files.collect { it.name - '.json' }
 def instrumentAssets = fileTree('../../shared/src/main/resources')
-instrumentAssets.include 'assets/machinometry_ae2/textures/**', 'assets/machinometry_ae2/lang/**'
+instrumentAssets.include 'assets/machinometry_ae2/textures/**', 'assets/machinometry_ae2/logo.png', 'assets/machinometry_ae2/lang/**'
 dials.each { meter ->
     instrumentAssets.include "assets/machinometry_ae2/blockstates/${meter}.json"
     instrumentAssets.include "assets/machinometry_ae2/models/item/${meter}.json"

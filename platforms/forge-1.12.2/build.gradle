@@ -37,7 +37,7 @@ dependencies {
 jar { from '../../LICENSE' }
 def dials = fileTree('src/main/resources/assets/machinometry_ae2/recipes').files.collect { it.name - '.json' }
 def instrumentAssets = fileTree('../../shared/src/main/resources')
-instrumentAssets.include 'assets/machinometry_ae2/textures/**'
+instrumentAssets.include 'assets/machinometry_ae2/textures/**', 'assets/machinometry_ae2/logo.png'
 dials.each { meter ->
     instrumentAssets.include "assets/machinometry_ae2/models/item/${meter}.json"
     instrumentAssets.include "assets/machinometry_ae2/models/block/${meter}.json"
