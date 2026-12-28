@@ -16,7 +16,7 @@ item_ids:
 1. Place an **ME Storage Monitor** on a powered cable with a free channel.
 2. Configure the monitor to show oak planks before adding the dial.
 3. Mount the **Stock Gauge** against the display side. It follows the monitor's selection.
-4. Store 16 planks. Inspect the gauge with an empty hand to check that the count rose by 16.
+4. Store 16 planks. Check that the gauge shows 16 more planks.
 
 A blank dial can mean the monitor has no selection or its node is inactive. The monitor uses its usual channel. The dial adds none.
 

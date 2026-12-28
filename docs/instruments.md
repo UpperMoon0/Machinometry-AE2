@@ -4,7 +4,7 @@ On Minecraft 1.20.1 and 1.21.1, open the AE2 guide and look for **Machinometry**
 
 ![The Cell Byte Gauge and ME Drive in the AE2 guide](first-reading.png)
 
-All dials sample the block immediately behind them. Inspect with an empty hand. The mean covers up to 60 consecutive samples, taken every ten game ticks. A missing reading starts a new history. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The inspection reading retains the actual value above that scale.
+All dials sample the block immediately behind them. Right-click with an empty hand to open settings and configure the alarm. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The numeric reading retains the actual value above that scale.
 
 ## Power and channels
 
@@ -68,7 +68,7 @@ AE2 tracks work across ingredients and intermediate steps. Progress can change w
 
 With Machinometry: Create and Create 6 on Minecraft 1.20.1 or 1.21.1, you can show a reading from any Machinometry instrument on a Display Board.
 
-1. Mount the gauge on its machine and check the reading with an empty hand.
+1. Mount the gauge on its machine and check that the needle is visible.
 2. Assemble a Display Board and drive it with a spinning cogwheel.
 3. Hold a Display Link and right-click the board to select the destination.
 4. Without sneaking, place the link on a free face of the gauge. Open the link, choose **Instrument Reading**, select a row and confirm.
