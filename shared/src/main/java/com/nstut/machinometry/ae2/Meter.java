@@ -93,17 +93,24 @@ enum Meter {
     }
 
     ProbeBlock create() {
-        return new ProbeBlock(instrument, (level, pos, face) -> Measurements.read(this, level, pos, face)) {
-            // Bind to the actual removable part. Rewiring a cable preserves the part,
-            // replacing a tunnel or monitor on that same host must invalidate the dial.
-            public Object sampleIdentity(ServerLevel server, BlockPos target, Direction face) {
-                Object host = server.getBlockEntity(target);
-                if (Meter.this != P2P_CHANNELS && Meter.this != STOCK && Meter.this != PATTERN) return host;
-                if (!(host instanceof IPartHost)) return null;
-                Object part = ((IPartHost) host).getPart(face);
-                if (Meter.this == P2P_CHANNELS) return part instanceof MEP2PTunnelPart ? part : null;
-                return part instanceof IStorageMonitorPart ? part : null;
-            }
-        };
+        return Blocks.create(this);
+    }
+
+    // Keep game classes out of catalog initialization on the standalone test classpath.
+    private static final class Blocks {
+        static ProbeBlock create(Meter meter) {
+            return new ProbeBlock(meter.instrument, (level, pos, face) -> Measurements.read(meter, level, pos, face)) {
+                // Bind to the actual removable part. Rewiring a cable preserves the part,
+                // replacing a tunnel or monitor on that same host must invalidate the dial.
+                public Object sampleIdentity(ServerLevel server, BlockPos target, Direction face) {
+                    Object host = server.getBlockEntity(target);
+                    if (meter != Meter.P2P_CHANNELS && meter != Meter.STOCK && meter != Meter.PATTERN) return host;
+                    if (!(host instanceof IPartHost)) return null;
+                    Object part = ((IPartHost) host).getPart(face);
+                    if (meter == Meter.P2P_CHANNELS) return part instanceof MEP2PTunnelPart ? part : null;
+                    return part instanceof IStorageMonitorPart ? part : null;
+                }
+            };
+        }
     }
 }
