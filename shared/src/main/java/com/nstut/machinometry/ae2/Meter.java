@@ -100,6 +100,12 @@ enum Meter {
     private static final class Blocks {
         static ProbeBlock create(Meter meter) {
             return new ProbeBlock(meter.instrument, (level, pos, face) -> Measurements.read(meter, level, pos, face)) {
+                public boolean acceptsTarget(ServerLevel server, BlockPos target, Direction face) {
+                    // For multipart instruments sampleIdentity checks the actual part on the selected face.
+                    if (meter == Meter.P2P_CHANNELS || meter == Meter.STOCK || meter == Meter.PATTERN) return true;
+                    return appeng.api.networking.GridHelper.getExposedNode(server, target, face) != null;
+                }
+
                 // Bind to the actual removable part. Rewiring a cable preserves the part,
                 // replacing a tunnel or monitor on that same host must invalidate the dial.
                 public Object sampleIdentity(ServerLevel server, BlockPos target, Direction face) {

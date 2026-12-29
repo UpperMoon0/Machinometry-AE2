@@ -30,7 +30,7 @@ Place a **Channel Usage Gauge** against a cable segment. Compare its reading wit
 
 ## Read a connected ME P2P tunnel
 
-With a Gauge Configurator that supports target selection, place a **P2P Channel Gauge** within eight blocks, away from the cable path.
+Place a **P2P Channel Gauge** within eight blocks, away from the cable path. Right-click air with the Gauge Configurator and choose **Link machine**.
 
 1. Crouch and use the configurator on the outer face of the ME P2P tunnel before attaching its external cable.
 2. Release crouch and use the configurator on the gauge within 30 seconds.

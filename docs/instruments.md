@@ -70,7 +70,7 @@ Each busy CPU runs one current job. Use **Crafting CPU Gauge** to detect when th
 
 ### Keep the working face open
 
-On builds with target selection, place the dial within eight blocks of the machine. Crouch and use the Gauge Configurator on the desired face. Release crouch and use it on the dial within 30 seconds. Repeat for each dial.
+Place the dial within eight blocks of the machine. Right-click air with the Gauge Configurator and choose **Link machine**. Crouch and use it on the desired face. Release crouch and use it on the dial within 30 seconds. Repeat for each dial.
 
 * Select the ME P2P tunnel's outer face before installing its cable. Leave the tunnel in place and connect the cable after selection. A neighboring cable measures its own segment.
 * On older builds with direct mounting only, a dial cannot share the tunnel's external space with a cable. For drive readings, leave the bays and network connection clear. On 1.12.2 and 1.16.5, a second drive reports its own cells.

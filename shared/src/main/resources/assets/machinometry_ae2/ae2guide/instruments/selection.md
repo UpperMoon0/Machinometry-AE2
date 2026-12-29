@@ -15,7 +15,7 @@ item_ids:
 
 1. Place an **ME Storage Monitor** on a powered cable with a free channel.
 2. Configure the monitor to show oak planks before adding the dial.
-3. Place the **Stock Gauge** within eight blocks. With target selection available, crouch and use the Gauge Configurator on the display face. Release crouch and use it on the gauge within 30 seconds. Keep the display clear.
+3. Place the **Stock Gauge** within eight blocks. Right-click air with the Gauge Configurator and choose **Link machine**. Crouch and use it on the display face. Release crouch and use it on the gauge within 30 seconds. Keep the display clear.
 4. Store 16 planks. Check that the gauge shows 16 more planks.
 
 A blank dial can mean the monitor has no selection or its node is inactive. The monitor uses its usual channel. The dial adds none.
