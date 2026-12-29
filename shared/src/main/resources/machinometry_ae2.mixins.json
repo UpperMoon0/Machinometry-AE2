@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.nstut.machinometry.ae2.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["NetworkStorageMixin", "CraftingCpuMixin"],
+  "mixins": ["PartIdentityMixin", "NetworkStorageMixin", "CraftingCpuMixin"],
   "injectors": { "defaultRequire": 1 }
 }

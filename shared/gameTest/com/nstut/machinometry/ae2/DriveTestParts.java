@@ -2,6 +2,7 @@ package com.nstut.machinometry.ae2;
 
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
+import appeng.api.parts.IPartHost;
 import appeng.api.parts.PartHelper;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.util.AEColor;
@@ -12,25 +13,40 @@ import appeng.core.definitions.AEParts;
 import appeng.me.service.P2PService;
 import appeng.parts.p2p.MEP2PTunnelPart;
 import com.nstut.machinometry.api.ProbeBlockEntity;
+import com.nstut.machinometry.core.MountSelection;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Items;
 
 final class DriveTestParts {
-    // The pinned foundation predates target binding. Run -PoffsetTests against the candidate
-    // to require both a live physical panel and the underlying native reading.
+    // -PoffsetTests exercises the physical panels in addition to native measurements.
     private static void bind(GameTestHelper test, BlockPos panel, Meter meter, BlockPos target) {
         if (!Boolean.getBoolean("machinometry.testOffsets")) return;
         DriveTestNetworks.place(test, panel, meter, Direction.UP);
         var probe = (ProbeBlockEntity) test.getBlockEntity(panel);
-        try {
-            var bind = ProbeBlockEntity.class.getMethod("bind", BlockPos.class, Direction.class);
-            test.assertTrue((boolean) bind.invoke(probe, target, Direction.NORTH), "Binding failed " + meter);
-        } catch (ReflectiveOperationException ex) {
-            throw new IllegalStateException("Expected offset-capable Machinometry", ex);
-        }
+        var host = (IPartHost) test.getLevel().getBlockEntity(target);
+        var part = (MountSelection.Part) host.getPart(Direction.NORTH);
+        var before = part.machinometryMarker(false);
+        test.assertTrue(probe.canBind(target, Direction.NORTH) && before.equals(part.machinometryMarker(false)),
+                "Target preview changed part identity " + meter);
+        test.assertTrue(probe.bind(target, Direction.NORTH), "Binding failed " + meter);
+        test.assertTrue(!part.machinometryMarker(false).isEmpty(), "Missing identity " + meter);
+    }
+
+    private static void checkReload(GameTestHelper test, BlockPos panel, BlockPos pos) {
+        if (!Boolean.getBoolean("machinometry.testOffsets")) return;
+        var original = ((IPartHost) test.getLevel().getBlockEntity(pos)).getPart(Direction.NORTH);
+        var restored = DriveTestNbt.reload(test.getLevel(), pos).getPart(Direction.NORTH);
+        var mount = ((ProbeBlockEntity) test.getBlockEntity(panel)).mount();
+        var copy = new MountSelection();
+        var block = test.getLevel().getBlockState(pos).getBlock();
+        copy.load(mount.save());
+        test.assertTrue(restored != null && original != restored
+                && copy.matches(restored, BuiltInRegistries.BLOCK.getKey(block).toString(), ""), "Lost panel target across part reload");
+        mount.unloaded();
     }
 
     private static void checkPanel(GameTestHelper test, BlockPos panel, int value) {
@@ -64,6 +80,7 @@ final class DriveTestParts {
             link.accept(input, output);
         }).thenExecuteAfter(110, () -> {
             checkPanel(test, panel, 1);
+            checkReload(test, panel, pos);
             test.assertTrue(host == level.getBlockEntity(pos), "Cable replaced the tunnel host");
             test.assertTrue(output.getInput() == input, "Tunnel did not link");
             var node = input.getExternalFacingNode();
@@ -113,6 +130,7 @@ final class DriveTestParts {
         }).thenExecuteAfter(25, () -> {
             checkPanel(test, stockPanel, 7);
             checkPanel(test, patternPanel, 0);
+            checkReload(test, stockPanel, pos);
             var stock = Measurements.read(Meter.STOCK, level, pos, Direction.NORTH);
             var patterns = Measurements.read(Meter.PATTERN, level, pos, Direction.NORTH);
             test.assertTrue(stock.available() && stock.value().intValueExact() == 7, "Wrong stock " + stock);
@@ -126,13 +144,15 @@ final class DriveTestParts {
             checkPanel(test, patternPanel, -1);
             test.assertTrue(!Measurements.read(Meter.STOCK, level, pos, Direction.NORTH).available()
                     && !Measurements.read(Meter.PATTERN, level, pos, Direction.NORTH).available(), "Stale selection");
+            if (Boolean.getBoolean("machinometry.testOffsets"))
+                ((ProbeBlockEntity) test.getBlockEntity(patternPanel)).mount().unloaded();
             var replacement = PartHelper.setPart(level, pos, Direction.NORTH, null, AEParts.STORAGE_MONITOR.asItem());
             replacement.setConfiguredItem(iron);
         }).thenExecuteAfter(90, () -> {
             var current = Measurements.read(Meter.STOCK, level, pos, Direction.NORTH);
             // setConfiguredItem on an already attached part sets its key without refreshing
             // watchers. Compare to the live part even when its reported count is zero.
-            var host = (appeng.api.parts.IPartHost) level.getBlockEntity(pos);
+            var host = (IPartHost) level.getBlockEntity(pos);
             var live = (appeng.parts.reporting.StorageMonitorPart) host.getPart(Direction.NORTH);
             test.assertTrue(live != monitor && live.getGridNode().isActive() && iron.equals(live.getDisplayed())
                     && current.available() && current.value().longValueExact() == live.getAmount(),

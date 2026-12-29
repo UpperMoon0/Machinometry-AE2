@@ -76,6 +76,8 @@ Place the dial within eight blocks of the machine. Right-click air with the Gaug
 * On older builds with direct mounting only, a dial cannot share the tunnel's external space with a cable. For drive readings, leave the bays and network connection clear. On 1.12.2 and 1.16.5, a second drive reports its own cells.
 * Leave the ME Storage Monitor display clear by selecting the same face for both Stock and Pattern. An adjacent face can belong to another part.
 
+A linked dial remembers the individual tunnel or monitor across world saves. Replacing that part, even with the same type on the same cable, leaves the dial disconnected. Use **Link machine** again to confirm the new target. Links made before this feature may also need one confirmation.
+
 For stock and patterns, configure an ME Storage Monitor using AE2's controls first. Select the monitor's display face for each instrument. It follows the monitor's selected key. The existing monitor needs its normal channel. The dial adds none. A missing key or inactive monitor gives no reading.
 
 AE2 tracks work across ingredients and intermediate steps. Progress can change when jobs start or finish. Idle CPUs have no progress percentage. The backlog excludes requests that have yet to become active jobs. On 1.12.2 and 1.16.5 the CPU warning counts completed CPUs with items still in their internal inventory. This can include a brief wait before AE2 returns those items. On 1.20.1 and 1.21.1 it counts active idle CPUs that AE2 could not empty into storage. On 1.21.1 it includes jobs explicitly suspended in AE2. Each affected CPU counts once. A slow job alone never raises the warning.
