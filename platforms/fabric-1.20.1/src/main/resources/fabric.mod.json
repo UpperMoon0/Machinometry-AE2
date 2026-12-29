@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "machinometry_ae2",
+  "version": "${version}",
+  "name": "Machinometry: Applied Energistics",
+  "icon": "assets/machinometry_ae2/logo.png",
+  "description": "Read-only physical instruments for ME grids, storage cells and crafting CPUs.",
+  "license": "MIT",
+  "authors": ["UpperMoon0"],
+  "environment": "*",
+  "entrypoints": { "main": ["com.nstut.machinometry.ae2.Ae2Meters"] },
+  "mixins": ["machinometry_ae2.mixins.json"],
+  "depends": {
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabricloader": ">=0.16.10",
+    "fabric-api": ">=0.92.6",
+    "machinometry": ">=0.1.0",
+    "ae2": ">=15.4.12"
+  }
+}

@@ -1,0 +1,4 @@
+[{
+  "modid":"machinometry_ae2", "name":"Machinometry: Applied Energistics", "logoFile":"assets/machinometry_ae2/logo.png","description":"Physical instruments for ME networks, storage and crafting.",
+  "version":"0.0.1", "mcversion":"1.12.2", "authorList":["NsTut"]
+}]

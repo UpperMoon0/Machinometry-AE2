@@ -1,0 +1,53 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+apply from: '../../shared/common.gradle'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.240'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods { machinometry_ae2 { sourceSet sourceSets.main } }
+}
+dependencies {
+    implementation "com.nstut:machinometry-neoforge-1.21.1:${foundationVersion}"
+    implementation 'maven.modrinth:ae2:7Ac6mXbf' // 19.2.20
+    runtimeOnly 'org.appliedenergistics:guideme:21.1.1'
+}
+sourceSets.main.resources.srcDir '../../shared/1.21.1'
+
+// Test-only world and classes must stay out of release JARs.
+if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDir '../../shared/gameTest'
+    sourceSets.main.java.srcDir 'src/gameTest/java'
+    sourceSets.main.resources.srcDir 'src/gameTest/resources'
+    neoForge.runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'machinometry.testOffsets', providers.gradleProperty('offsetTests').isPresent().toString()
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'machinometry_ae2'
+        }
+    }
+    tasks.matching { it.name == 'prepareGameTestServerRun' }.configureEach {
+        assetProperties.fileValue(project.file('src/gameTest/server-assets.properties'))
+    }
+    // A mod-loading crash can exit with status zero before the test runner starts.
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+        def log = project.file('run/logs/latest.log')
+        long started
+        doFirst { started = System.currentTimeMillis() }
+        doLast {
+            if (!log.exists() || log.lastModified() < started ||
+                    !log.getText('UTF-8').contains('All 6 required tests passed')) {
+                throw new GradleException('Missing successful AE2 GameTest report in run/logs/latest.log')
+            }
+        }
+    }
+    jar {
+        exclude '**/DriveTest*.class', 'data/machinometry_ae2/structure/empty.nbt'
+    }
+}

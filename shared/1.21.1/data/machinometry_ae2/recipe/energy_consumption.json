@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"redstone","pattern":["IGI","CPA","IRI"],"key":{"I":{"item":"minecraft:iron_ingot"},"G":{"item":"minecraft:glass_pane"},"C":{"item":"ae2:fluix_glass_cable"},"P":{"item":"ae2:logic_processor"},"A":{"item":"ae2:printed_silicon"},"R":{"item":"minecraft:comparator"}},"result":{"id":"machinometry_ae2:energy_consumption","count":1}}

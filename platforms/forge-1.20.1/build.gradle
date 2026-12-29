@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '6.0.43'
+}
+apply from: '../../shared/common.gradle'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            // AE2 ships a production SRG refmap, while ForgeGradle runs official names.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            arg '--mixin.config=machinometry_ae2.mixins.json'
+            mods { machinometry_ae2 { source sourceSets.main } }
+        }
+        client {}
+        server {}
+    }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.12'
+    implementation fg.deobf("com.nstut:machinometry-forge-1.20.1:${foundationVersion}") { transitive = false }
+    implementation fg.deobf('maven.modrinth:ae2:QRpVsqDI') // 15.4.12
+    runtimeOnly fg.deobf('org.appliedenergistics:guideme:20.1.7')
+}
+jar {
+    manifest.attributes('MixinConfigs': 'machinometry_ae2.mixins.json')
+    finalizedBy 'reobfJar'
+}
+sourceSets.main.resources.srcDir '../../shared/1.20.1'
+sourceSets.main.java.srcDir '../../shared/java-1.20.1'
+tasks.withType(AbstractPublishToMaven).configureEach { dependsOn 'reobfJar' }
+
+if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDir '../../shared/gameTest'
+    sourceSets.main.java.srcDirs 'src/gameTest/java', '../../shared/gameTest-1.20.1'
+    sourceSets.main.resources.srcDir 'src/gameTest/resources'
+    minecraft.runs {
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'machinometry_ae2'
+            if (project.hasProperty('offsetTests')) property 'machinometry.testOffsets', 'true'
+        }
+    }
+    jar { exclude '**/DriveTest*.class', '**/DriveSuite*.class', 'data/machinometry_ae2/structures/empty.nbt' }
+}

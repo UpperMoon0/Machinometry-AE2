@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.nstut.machinometry.ae2.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": ["PartIdentityMixin", "NetworkMonitorMixin", "ClusterMixin"],
+  "injectors": {"defaultRequire": 1}
+}

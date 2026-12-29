@@ -1,0 +1,36 @@
+<img src="shared/src/main/resources/assets/machinometry_ae2/logo.png" alt="Machinometry AE2 gauge" width="96" align="right">
+
+# Machinometry: Applied Energistics
+
+Read an ME grid from the factory floor. Watch channels on a cable, compare energy supply with demand, see how many bytes the drives use and route an alarm to redstone. Each physical dial has one job. A dial never joins the grid or requests a channel.
+
+[Instrument guide](docs/instruments.md) · [Compatibility](docs/compatibility.md) · [Changelog](CHANGELOG.md) · [NsTut Discord](https://discord.gg/4vD9WuT2As)
+
+![Six working gauges for shaft speed, ME cell occupancy, bytes, crafting CPUs, chemical volume and storage network activity](docs/workshop.png)
+
+*Create, Applied Energistics 2, Mekanism and Refined Storage instruments running together on NeoForge 1.21.1.*
+
+## Learning the dials
+
+On 1.20.1 and 1.21.1, open **Machinometry** in the AE2 guide. Rotate the ME Drive example to see where the Cell Byte Gauge attaches. On older versions, start with the [instrument guide](docs/instruments.md).
+
+## Installation
+
+This is a development preview. The [compatibility table](docs/compatibility.md) separates available upstream artifacts from tested combinations. Install matching builds of [Machinometry](https://github.com/UpperMoon0/Machinometry), [Applied Energistics 2](https://modrinth.com/mod/ae2) and this add-on on the server and every client. The legacy Forge builds include [31 instruments on both 1.12.2 and 1.16.5](docs/compatibility.md#legacy-forge-catalogue). Include GuideME on Forge 1.20.1 and NeoForge 1.21.1, or Fabric API and the dependencies of Machinometry on Fabric. Use the same Minecraft version and loader for all files.
+
+Other Machinometry integrations are optional. A second factory can use [Refined Storage instruments](https://github.com/UpperMoon0/Machinometry-Refined-Storage) without changing your ME grid.
+
+## First reading
+
+1. Find the ME Cell Byte Gauge in the Redstone tab, or craft one using the recipe viewer. Look for a processor, Fluix cable, comparator and glass pane.
+2. Place the gauge against an exposed connection on a powered ME cable or the side of an ME Drive. The dial faces you. Keep the front of the drive accessible.
+3. Right-click the dial to open settings. Choose a threshold and the faces that send alarm power. Turn the alarm off to keep only the comparator output.
+4. Read the proportional signal with a comparator or connect redstone for the alarm. For example, select 80% to light a warning lamp before your cells run out of bytes.
+
+If the needle disappears, check the connected face, grid power and the instrument's prerequisites. Flow meters need a complete second of observation. A missing reading differs from an observed zero.
+
+MIT licensed. This independent add-on is maintained by UpperMoon0.
+
+## Computers
+
+Read these instruments from Lua with the optional [Machinometry computer interface](https://github.com/UpperMoon0/Machinometry/blob/feat/integration-api/docs/computers.md). The computer reads the same server sample as the dial.
