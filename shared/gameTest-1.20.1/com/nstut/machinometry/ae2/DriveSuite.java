@@ -12,6 +12,7 @@ import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import appeng.util.SettingsFrom;
 import java.util.Arrays;
 import java.util.concurrent.Future;
 import net.minecraft.core.BlockPos;
@@ -112,5 +113,13 @@ final class DriveSuite {
 
     public static void replacementAndOverflow(GameTestHelper test) {
         DriveTestNetworks.replacementAndOverflow(test);
+    }
+
+    static void tunnelEndpoint(GameTestHelper test) {
+        DriveTestParts.tunnelEndpoint(test, (input, output) -> {
+            var data = new net.minecraft.nbt.CompoundTag();
+            input.exportSettings(SettingsFrom.MEMORY_CARD, data);
+            output.importSettings(SettingsFrom.MEMORY_CARD, data, null);
+        });
     }
 }

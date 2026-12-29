@@ -32,6 +32,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
     loom.runs {
         gameTestServer {
             server()
+            if (project.hasProperty('offsetTests')) vmArg '-Dmachinometry.testOffsets=true'
             vmArg '-Dfabric-api.gametest'
             vmArg '-Dfabric-api.gametest.report-file=reports/gametest.xml'
         }

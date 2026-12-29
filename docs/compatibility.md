@@ -35,7 +35,7 @@ In both AE2 rv6.stable.7 and 8.4.7 the network monitor reports the outer committ
 
 ## Verification scope
 
-The Forge 1.12.2 and 1.16.5 client checks run with `-Psmoke runClient` from their platform directories. Each creates an integrated world and powers an ME Drive with a 1K item cell and a 1K fluid cell. The gauges must report two occupied bays and 2,048 bytes of capacity.
+The Forge 1.12.2 and 1.16.5 client checks run with `-Psmoke runClient` from their platform directories. Each creates an integrated world and powers an ME Drive with a 1K item cell and a 1K fluid cell. The gauges must report two occupied bays and 2,048 bytes of capacity. With an offset-capable candidate, add `-PoffsetTests` to mount all seven local drive instruments on a separate row. This additionally checks the item and fluid gauges, type and saturation readings, unavailable runway on idle storage and removal of the original drive.
 
 In the same tick the fixture inserts nine iron ingots, extracts four, fills 1,375 mB of water and requests twice that amount back. The partial drain returns 1,375 mB. Simulations and another drain against the empty cell must leave both counters unchanged. Both fluid meters therefore read 1,375 mB/s even though the cell ends empty. The fixture checks that the rates return to zero after the rolling window expires.
 
@@ -59,10 +59,12 @@ Use JDK 17 for 1.20.1 and JDK 21 for 1.21.1, with the matching Machinometry bina
 python3 tools/check_assets.py
 ```
 
-Run these checks sequentially within each platform. The loader runs use a separate test world. Verify the log contains `All 4 required tests passed` and inspect `run/reports/gametest.xml` on Fabric.
+Run these checks sequentially within each platform. The loader runs use a separate test world. Verify the log contains `All 6 required tests passed` and inspect `run/reports/gametest.xml` on Fabric.
 
 The first GameTest constructs a powered grid with an ME Drive, item cell, crafting storage and two physical probes. It checks simulated, rejected, partial and simultaneous operations plus byte accounting and drive removal. The second GameTest encodes an oak plank pattern for a real pattern provider and molecular assembler, submits a 64-plank job, then checks the active job and completion dials against stored outputs. The suite now also checks that active crafting progress and backlog sum to total work. The third test splits a five-node powered grid into two independent halves. Only the left half can observe 27 ingots entering the left drive. After reconnection, inserting 13 ingots from the right must produce matching readings at both ends. The fourth test compares channels and nodes before and after observation, then swaps the entire grid at the same position. A regular 1k cell accepts 8,128 of 9,000 offered ingots. With an Overflow Destruction Card the new cell accepts all 9,000 and returns only 8,128. The replacement must complete its own warm-up. Graphical inspection and large factory benchmarks remain separate acceptance requirements.
 
+
+The fifth test powers a pair of ME P2P tunnels, uses AE2 memory card settings to link them, checks the external channel load and changes frequency. The sixth configures, clears and replaces a locked ME Storage Monitor. Add `-PoffsetTests` to the GameTest commands with a foundation candidate supporting `OffsetPanel.bind` and `ProbeBlock.sampleIdentity` to exercise the physical panels as well. These assertions cover a connected tunnel, two dials on one monitor and invalidation on replacement by another monitor on the same cable.
 
 ### CPU warnings
 

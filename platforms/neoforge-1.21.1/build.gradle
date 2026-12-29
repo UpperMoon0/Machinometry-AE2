@@ -28,6 +28,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
     neoForge.runs {
         gameTestServer {
             type = 'gameTestServer'
+            systemProperty 'machinometry.testOffsets', providers.gradleProperty('offsetTests').isPresent().toString()
             systemProperty 'neoforge.enabledGameTestNamespaces', 'machinometry_ae2'
         }
     }
@@ -41,7 +42,7 @@ if (providers.gradleProperty('gameTests').isPresent()) {
         doFirst { started = System.currentTimeMillis() }
         doLast {
             if (!log.exists() || log.lastModified() < started ||
-                    !log.getText('UTF-8').contains('All 4 required tests passed')) {
+                    !log.getText('UTF-8').contains('All 6 required tests passed')) {
                 throw new GradleException('Missing successful AE2 GameTest report in run/logs/latest.log')
             }
         }

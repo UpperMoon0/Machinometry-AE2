@@ -12,6 +12,7 @@ import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import appeng.util.SettingsFrom;
 import java.util.Arrays;
 import java.util.concurrent.Future;
 import net.minecraft.core.BlockPos;
@@ -128,5 +129,16 @@ public final class DriveTest {
     @GameTest(template = "empty", timeoutTicks = 360)
     public static void replacementAndOverflow(GameTestHelper test) {
         DriveTestNetworks.replacementAndOverflow(test);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void tunnelEndpoint(GameTestHelper test) {
+        DriveTestParts.tunnelEndpoint(test, (input, output) ->
+                output.importSettings(SettingsFrom.MEMORY_CARD, input.exportSettings(SettingsFrom.MEMORY_CARD), null));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 320)
+    public static void selectedMonitor(GameTestHelper test) {
+        DriveTestParts.selectedMonitor(test);
     }
 }

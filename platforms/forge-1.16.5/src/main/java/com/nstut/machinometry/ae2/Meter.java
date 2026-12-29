@@ -1,10 +1,16 @@
 package com.nstut.machinometry.ae2;
 
+import appeng.api.implementations.parts.IStorageMonitorPart;
+import appeng.api.parts.IPartHost;
+import appeng.parts.p2p.MEP2PTunnelPart;
 import com.nstut.machinometry.api.Instrument;
 import com.nstut.machinometry.api.MeasurementProfile;
 import com.nstut.machinometry.api.ProbeBlock;
 import java.math.BigDecimal;
 import java.util.Locale;
+import net.minecraft.util.Direction;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.server.ServerWorld;
 
 enum Meter {
     NETWORK_UPTIME("Network Uptime Meter", "s", 3600,
@@ -81,6 +87,17 @@ enum Meter {
     }
 
     ProbeBlock create() {
-        return new ProbeBlock(instrument, (level, pos, face) -> Measurements.read(this, level, pos, face));
+        return new ProbeBlock(instrument, (level, pos, face) -> Measurements.read(this, level, pos, face)) {
+            // Bind to the actual removable part. Rewiring a cable preserves the part,
+            // replacing a tunnel or monitor on that same host must invalidate the dial.
+            public Object sampleIdentity(ServerWorld server, BlockPos target, Direction face) {
+                Object host = server.getBlockEntity(target);
+                if (Meter.this != P2P_CHANNELS && Meter.this != STOCK && Meter.this != PATTERN) return host;
+                if (!(host instanceof IPartHost)) return null;
+                Object part = ((IPartHost) host).getPart(face);
+                if (Meter.this == P2P_CHANNELS) return part instanceof MEP2PTunnelPart ? part : null;
+                return part instanceof IStorageMonitorPart ? part : null;
+            }
+        };
     }
 }

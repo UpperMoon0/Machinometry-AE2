@@ -36,7 +36,7 @@
     "Observed seconds powered and booted."
   ],
   "p2p_channels": [
-    "Face the dial back toward an ME P2P tunnel.",
+    "Select the outer ME P2P face before cabling.",
     "Channels on the tunnel's external node."
   ],
   "wireless_access": [
@@ -64,7 +64,7 @@
     "Occupied bays across all active drives."
   ],
   "stock": [
-    "Attach to a configured ME Storage Monitor.",
+    "Select the configured ME Storage Monitor face.",
     "Grid stock of the selected resource."
   ],
   "insertion": [
@@ -112,7 +112,7 @@
     "Jobs completed grid-wide in the last 20 ticks."
   ],
   "pattern": [
-    "Attach to a configured ME Storage Monitor.",
+    "Select the configured ME Storage Monitor face.",
     "Pattern availability for the selected output."
   ],
   "backlog": [

@@ -24,4 +24,14 @@ public final class DriveTest implements FabricGameTest {
     public void autocrafting(GameTestHelper test) {
         DriveSuite.autocrafting(test);
     }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 500)
+    public void tunnelEndpoint(GameTestHelper test) {
+        DriveSuite.tunnelEndpoint(test);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 320)
+    public void selectedMonitor(GameTestHelper test) {
+        DriveTestParts.selectedMonitor(test);
+    }
 }

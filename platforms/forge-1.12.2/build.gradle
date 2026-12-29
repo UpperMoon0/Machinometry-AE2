@@ -61,6 +61,7 @@ if (project.hasProperty('smoke')) {
         client {
             workingDirectory project.file('build/smoke')
             property 'machinometry.smoke', 'true'
+            if (project.hasProperty('offsetTests')) property 'machinometry.testOffsets', 'true'
         }
     }
 }

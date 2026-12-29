@@ -38,7 +38,10 @@ if (providers.gradleProperty('gameTests').isPresent()) {
     sourceSets.main.java.srcDirs 'src/gameTest/java', '../../shared/gameTest-1.20.1'
     sourceSets.main.resources.srcDir 'src/gameTest/resources'
     minecraft.runs {
-        gameTestServer { property 'forge.enabledGameTestNamespaces', 'machinometry_ae2' }
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'machinometry_ae2'
+            if (project.hasProperty('offsetTests')) property 'machinometry.testOffsets', 'true'
+        }
     }
     jar { exclude '**/DriveTest*.class', '**/DriveSuite*.class', 'data/machinometry_ae2/structures/empty.nbt' }
 }

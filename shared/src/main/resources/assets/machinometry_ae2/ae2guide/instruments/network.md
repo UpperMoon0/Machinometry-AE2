@@ -28,7 +28,15 @@ Mount a **Network Status Indicator** on the affected device. A one means its nod
 
 Place a **Channel Usage Gauge** against a cable segment. Compare its reading with a **Channel Capacity Gauge** on the same segment. Move upstream past a branch to see the combined load. A reading of 8 out of 8 explains why one more device might need a second route.
 
-A **P2P Channel Gauge** must face the external side of an ME P2P tunnel. It reads the channels at that endpoint. Channel readings can disappear while the network boots, in infinite channel mode or on a node that cannot carry channels.
+## Read a connected ME P2P tunnel
+
+With a Gauge Configurator that supports target selection, place a **P2P Channel Gauge** within eight blocks, away from the cable path.
+
+1. Crouch and use the configurator on the outer face of the ME P2P tunnel before attaching its external cable.
+2. Release crouch and use the configurator on the gauge within 30 seconds.
+3. Connect the cable and power both networks. Check the reading after boot.
+
+The gauge reads channels on that endpoint's external node. Another face can hold a different part. A gauge placed directly in front would block the cable. Channel readings can disappear while the network boots, in infinite channel mode or on a node that cannot carry channels.
 
 <Recipe id="machinometry_ae2:channel_usage" />
 

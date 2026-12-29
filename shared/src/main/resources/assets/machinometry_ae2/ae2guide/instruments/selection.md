@@ -15,7 +15,7 @@ item_ids:
 
 1. Place an **ME Storage Monitor** on a powered cable with a free channel.
 2. Configure the monitor to show oak planks before adding the dial.
-3. Mount the **Stock Gauge** against the display side. It follows the monitor's selection.
+3. Place the **Stock Gauge** within eight blocks. With target selection available, crouch and use the Gauge Configurator on the display face. Release crouch and use it on the gauge within 30 seconds. Keep the display clear.
 4. Store 16 planks. Check that the gauge shows 16 more planks.
 
 A blank dial can mean the monitor has no selection or its node is inactive. The monitor uses its usual channel. The dial adds none.
@@ -24,7 +24,7 @@ A blank dial can mean the monitor has no selection or its node is inactive. The 
 
 ## Can this grid make planks?
 
-Configure a second monitor for the same output and fit a **Pattern Indicator**. It counts patterns available for that resource. One pattern means the grid knows a way to make it. The ingredients and machine may still be unavailable.
+Repeat the selection on the same display face for a **Pattern Indicator**. Both gauges follow the monitor when you change the selected resource. It counts patterns available for that resource. One pattern means the grid knows a way to make it. The ingredients and machine may still be unavailable.
 
 <Recipe id="machinometry_ae2:pattern" />
 

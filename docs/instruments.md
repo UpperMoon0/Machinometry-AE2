@@ -4,7 +4,7 @@ On Minecraft 1.20.1 and 1.21.1, open the AE2 guide and look for **Machinometry**
 
 ![The Cell Byte Gauge and ME Drive in the AE2 guide](first-reading.png)
 
-All dials sample the block immediately behind them. Right-click with an empty hand to open settings and configure the alarm. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The numeric reading retains the actual value above that scale.
+By default, dials sample the block immediately behind them. [Select a nearby face](#keep-the-working-face-open) to leave room for a cable or controls. Right-click with an empty hand to open settings and configure the alarm. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The numeric reading retains the actual value above that scale.
 
 ## Power and channels
 
@@ -19,7 +19,7 @@ All dials sample the block immediately behind them. Right-click with an empty ha
 | Energy Buffer Gauge | Stored AE over the energy service's current maximum |
 | Controller Indicator | 0 for an ad hoc grid, 1 for an online controller, 2 for a controller conflict |
 | Network Uptime Meter | Seconds observed powered and booted, scale 3,600 |
-| P2P Channel Gauge | Channels on the external node of the ME P2P tunnel facing the dial |
+| P2P Channel Gauge | Channels on the external node of the selected ME P2P tunnel |
 | Wireless Access Indicator | Active wireless access points on this grid, scale 4 |
 
 A grid may contain several nodes per device. A wireless access point count cannot guarantee that a particular terminal is in range. Local channel readings are unavailable during boot, on nodes that cannot carry channels or in infinite channel mode. Uptime starts over after a sampling gap over one second, an observed outage, a change in node count or a server restart. Brief interruptions between samples can go undetected.
@@ -68,7 +68,15 @@ Each busy CPU runs one current job. Use **Crafting CPU Gauge** to detect when th
 | Pattern Indicator | Number of available patterns for the selected output, alarm at one |
 | Crafting Backlog Gauge | Remaining tracked work in active jobs, scale 1,000 |
 
-For stock and patterns, configure an ME Storage Monitor using AE2's controls first. Mount the instrument against the monitor's display side. It follows the monitor's selected key. The existing monitor needs its normal channel. The dial adds none. A missing key or inactive monitor gives no reading.
+### Keep the working face open
+
+On builds with target selection, place the dial within eight blocks of the machine. Crouch and use the Gauge Configurator on the desired face. Release crouch and use it on the dial within 30 seconds. Repeat for each dial.
+
+* Select the ME P2P tunnel's outer face before installing its cable. Leave the tunnel in place and connect the cable after selection. A neighboring cable measures its own segment.
+* On older builds with direct mounting only, a dial cannot share the tunnel's external space with a cable. For drive readings, leave the bays and network connection clear. On 1.12.2 and 1.16.5, a second drive reports its own cells.
+* Leave the ME Storage Monitor display clear by selecting the same face for both Stock and Pattern. An adjacent face can belong to another part.
+
+For stock and patterns, configure an ME Storage Monitor using AE2's controls first. Select the monitor's display face for each instrument. It follows the monitor's selected key. The existing monitor needs its normal channel. The dial adds none. A missing key or inactive monitor gives no reading.
 
 AE2 tracks work across ingredients and intermediate steps. Progress can change when jobs start or finish. Idle CPUs have no progress percentage. The backlog excludes requests that have yet to become active jobs. On 1.12.2 and 1.16.5 the CPU warning counts completed CPUs with items still in their internal inventory. This can include a brief wait before AE2 returns those items. On 1.20.1 and 1.21.1 it counts active idle CPUs that AE2 could not empty into storage. On 1.21.1 it includes jobs explicitly suspended in AE2. Each affected CPU counts once. A slow job alone never raises the warning.
 

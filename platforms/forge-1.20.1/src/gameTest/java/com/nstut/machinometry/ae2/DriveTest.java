@@ -27,4 +27,14 @@ public final class DriveTest {
     public static void autocrafting(GameTestHelper test) {
         DriveSuite.autocrafting(test);
     }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void tunnelEndpoint(GameTestHelper test) {
+        DriveSuite.tunnelEndpoint(test);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 320)
+    public static void selectedMonitor(GameTestHelper test) {
+        DriveTestParts.selectedMonitor(test);
+    }
 }

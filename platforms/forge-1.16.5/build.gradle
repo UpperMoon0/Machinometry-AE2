@@ -55,6 +55,7 @@ if (providers.gradleProperty('smoke').isPresent()) {
             mods { machinometry_ae2 { source sourceSets.main } }
             workingDirectory project.file('build/smoke')
             property 'machinometry.smoke', 'true'
+            if (project.hasProperty('offsetTests')) property 'machinometry.testOffsets', 'true'
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
         }

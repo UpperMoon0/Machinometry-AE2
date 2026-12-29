@@ -51,15 +51,24 @@ public final class MeterSmoke {
                     new ResourceLocation("appliedenergistics2:creative_energy_cell")).defaultBlockState());
             world.setBlockAndUpdate(drive, ForgeRegistries.BLOCKS.getValue(
                     new ResourceLocation("appliedenergistics2:drive")).defaultBlockState());
-            world.setBlockAndUpdate(drive.south(), ForgeRegistries.BLOCKS.getValue(
-                    new ResourceLocation(Meter.MOD, "cell_occupancy")).defaultBlockState().setValue(ProbeBlock.FACING, Direction.SOUTH));
-            world.setBlockAndUpdate(drive.north(), ForgeRegistries.BLOCKS.getValue(
-                    new ResourceLocation(Meter.MOD, "storage_bytes")).defaultBlockState().setValue(ProbeBlock.FACING, Direction.NORTH));
+            if (MeterSmokePanel.enabled()) {
+                MeterSmokePanel.create(drive, Direction.NORTH, (meter, index) -> {
+                    BlockPos point = drive.offset(index - 3, 0, 3);
+                    world.setBlockAndUpdate(point, ForgeRegistries.BLOCKS.getValue(
+                            new ResourceLocation(Meter.MOD, meter.id)).defaultBlockState());
+                    return (ProbeBlockEntity) world.getBlockEntity(point);
+                });
+            } else {
+                world.setBlockAndUpdate(drive.south(), ForgeRegistries.BLOCKS.getValue(
+                        new ResourceLocation(Meter.MOD, "cell_occupancy")).defaultBlockState().setValue(ProbeBlock.FACING, Direction.SOUTH));
+                world.setBlockAndUpdate(drive.north(), ForgeRegistries.BLOCKS.getValue(
+                        new ResourceLocation(Meter.MOD, "storage_bytes")).defaultBlockState().setValue(ProbeBlock.FACING, Direction.NORTH));
+            }
             world.setBlockAndUpdate(drive.east(), ForgeRegistries.BLOCKS.getValue(
                     new ResourceLocation(Meter.MOD, "network_uptime")).defaultBlockState().setValue(ProbeBlock.FACING, Direction.EAST));
             world.setBlockAndUpdate(drive.above(), ForgeRegistries.BLOCKS.getValue(
                     new ResourceLocation(Meter.MOD, "backlog")).defaultBlockState().setValue(ProbeBlock.FACING, Direction.UP));
-            world.setBlockAndUpdate(drive.below(), ForgeRegistries.BLOCKS.getValue(
+            if (!MeterSmokePanel.enabled()) world.setBlockAndUpdate(drive.below(), ForgeRegistries.BLOCKS.getValue(
                     new ResourceLocation(Meter.MOD, "exhaustion")).defaultBlockState().setValue(ProbeBlock.FACING, Direction.DOWN));
         } else if (age == 30) {
             DriveTileEntity entity = (DriveTileEntity) world.getBlockEntity(drive);
@@ -103,11 +112,15 @@ public final class MeterSmoke {
                         new FluidStack(net.minecraft.fluid.Fluids.WATER, MeterSmokeFluid.AMOUNT), source);
             }
         } else if (age == 140) {
-            ProbeBlockEntity occupancy = (ProbeBlockEntity) world.getBlockEntity(drive.south());
-            ProbeBlockEntity bytes = (ProbeBlockEntity) world.getBlockEntity(drive.north());
+            ProbeBlockEntity occupancy = MeterSmokePanel.get(Meter.CELL_OCCUPANCY,
+                    (ProbeBlockEntity) world.getBlockEntity(drive.south()));
+            ProbeBlockEntity bytes = MeterSmokePanel.get(Meter.STORAGE_BYTES,
+                    (ProbeBlockEntity) world.getBlockEntity(drive.north()));
             ProbeBlockEntity uptime = (ProbeBlockEntity) world.getBlockEntity(drive.east());
             ProbeBlockEntity backlog = (ProbeBlockEntity) world.getBlockEntity(drive.above());
-            ProbeBlockEntity runway = (ProbeBlockEntity) world.getBlockEntity(drive.below());
+            ProbeBlockEntity runway = MeterSmokePanel.get(Meter.EXHAUSTION,
+                    (ProbeBlockEntity) world.getBlockEntity(drive.below()));
+            MeterSmokePanel.check(false);
             require(uptime.reading().available() && uptime.reading().value().signum() > 0, "No observed uptime");
             require(backlog.reading().available() && backlog.reading().value().signum() == 0, "Idle backlog");
             require(!runway.reading().available(), "No growth cannot predict exhaustion");
@@ -185,6 +198,7 @@ public final class MeterSmoke {
             require(!((ProbeBlockEntity) world.getBlockEntity(drive.south())).reading().available(), "Removed drive");
             System.out.println("AE2_1165_CRAFT_PASS");
             System.out.println("AE2_1165_DRIVE_PASS");
+            MeterSmokePanel.check(true);
             passed = true;
         }
     }
