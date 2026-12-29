@@ -98,6 +98,7 @@ enum Meter {
                     // For multipart instruments sampleIdentity checks the actual part on the selected face.
                     if (meter == Meter.P2P_CHANNELS || meter == Meter.STOCK || meter == Meter.PATTERN) return true;
                     Object host = server.getBlockEntity(target);
+                    if (LegacyStats.requiresDrive(meter) && !(host instanceof appeng.tile.storage.DriveTileEntity)) return false;
                     return host instanceof appeng.api.networking.IGridHost
                             && ((appeng.api.networking.IGridHost) host).getGridNode(appeng.api.util.AEPartLocation.fromFacing(face)) != null;
                 }

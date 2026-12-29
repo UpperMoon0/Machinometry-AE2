@@ -5,6 +5,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LegacyStatsTest {
+    @Test public void fullCellWarningUsesOneCellAsFullScale() {
+        assertFalse(LegacyStats.fullCells(0, 0).available());
+        assertFalse(LegacyStats.fullCells(0, 10).alarm(Meter.SATURATION.instrument, 100));
+        Reading warning = LegacyStats.fullCells(1, 10);
+        assertTrue(warning.alarm(Meter.SATURATION.instrument, 100));
+        assertEquals(15, warning.signal(Meter.SATURATION.instrument));
+        assertEquals(3, LegacyStats.fullCells(3, 10).value().intValueExact());
+    }
+
+    @Test public void onlyLocalDriveReadingsRequireADrive() {
+        java.util.Set<Meter> local = java.util.EnumSet.of(Meter.EXHAUSTION, Meter.ITEM_CAPACITY,
+                Meter.FLUID_CAPACITY, Meter.STORAGE_BYTES, Meter.STORAGE_TYPES, Meter.SATURATION,
+                Meter.CELL_OCCUPANCY);
+        for (Meter meter : Meter.values())
+            assertEquals(local.contains(meter), LegacyStats.requiresDrive(meter));
+    }
+
     @Test public void ratesUseTwentyCompleteTicksAndPreservePrecision() {
         FlowWindow window = new FlowWindow(80);
         window.record(80, 16);

@@ -179,8 +179,8 @@ final class Measurements {
             if (drive.getCellStatus(i) == CellState.FULL) full++;
         }
         result.put(Meter.CELL_OCCUPANCY, Reading.of(occupied, drive.getCellCount()));
+        result.put(Meter.SATURATION, LegacyStats.fullCells(full, occupied));
         if (occupied == 0) return result;
-        result.put(Meter.SATURATION, Reading.of(full, occupied));
         Totals bytes = new Totals(), types = new Totals(), items = new Totals(), fluids = new Totals();
         int recognized = 0;
         for (IStorageChannel<?> channel : Api.instance().storage().storageChannels()) {

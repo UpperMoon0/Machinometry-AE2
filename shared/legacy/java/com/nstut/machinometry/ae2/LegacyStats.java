@@ -5,6 +5,21 @@ import java.math.BigInteger;
 
 /** Server-only observations. The caller owns weak keys, never retained here. */
 final class LegacyStats {
+    static boolean requiresDrive(Meter meter) {
+        switch (meter) {
+            case EXHAUSTION: case ITEM_CAPACITY: case FLUID_CAPACITY: case STORAGE_BYTES:
+            case STORAGE_TYPES: case SATURATION: case CELL_OCCUPANCY:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    static Reading fullCells(int full, int occupied) {
+        // A single full cell triggers this warning, regardless of drive occupancy.
+        return occupied == 0 ? Reading.unavailable() : Reading.of(full);
+    }
+
     static final class Work {
         private BigInteger total = BigInteger.ZERO;
         private BigInteger pending = BigInteger.ZERO;
