@@ -22,7 +22,7 @@ Rotate this example to see how the dial sits against the drive. The creative ene
 1. Put a standard 1k item cell in a powered ME Drive. Leave its front accessible.
 2. Place the gauge against a side that accepts cable. The back of the gauge must touch the drive.
 3. Store a stack of cobblestone. Watch the dial rise as the drive uses more bytes. AE2 spends some bytes on the item type itself.
-4. Right-click the dial with an empty hand to open settings. Enable **Alarm**, choose **At least** and **Percent**, set the threshold to 10 and select **Apply**.
+4. Right-click the dial to open settings. Enable **Alarm**, choose **At least** and **Percent**, set the threshold to 10 and select **Apply**.
 5. Place a redstone lamp against an enabled output side of the gauge. Add cobblestone until the lamp lights. A comparator reads the fill level even with the alarm disabled.
 
 A missing needle means the source is unavailable. Check grid power, the connection face and the installed cell. A needle at the start of the scale means a valid zero.

@@ -4,7 +4,7 @@ On Minecraft 1.20.1 and 1.21.1, open the AE2 guide and look for **Machinometry**
 
 ![The Cell Byte Gauge and ME Drive in the AE2 guide](first-reading.png)
 
-By default, dials sample the block immediately behind them. [Select a nearby face](#keep-the-working-face-open) to leave room for a cable or controls. Right-click with an empty hand to open settings and configure the alarm. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The numeric reading retains the actual value above that scale.
+By default, dials sample the block immediately behind them. [Select a nearby face](#keep-the-working-face-open) to leave room for a cable or controls. Right-click to open settings and configure the alarm. The comparator uses a 0–15 scale capped at the top of the dial. Alarms use a percentage of the measured capacity when available, otherwise a fixed dial scale. The numeric reading retains the actual value above that scale.
 
 ## Power and channels
 

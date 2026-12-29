@@ -24,7 +24,7 @@ Other Machinometry integrations are optional. A second factory can use [Refined 
 
 1. Find the ME Cell Byte Gauge in the Redstone tab, or craft one using the recipe viewer. Look for a processor, Fluix cable, comparator and glass pane.
 2. Place the gauge against an exposed connection on a powered ME cable or the side of an ME Drive. The dial faces you. Keep the front of the drive accessible.
-3. Right-click the dial with an empty hand to open settings. Choose a threshold and the faces that send alarm power. Turn the alarm off to keep only the comparator output.
+3. Right-click the dial to open settings. Choose a threshold and the faces that send alarm power. Turn the alarm off to keep only the comparator output.
 4. Read the proportional signal with a comparator or connect redstone for the alarm. For example, select 80% to light a warning lamp before your cells run out of bytes.
 
 If the needle disappears, check the connected face, grid power and the instrument's prerequisites. Flow meters need a complete second of observation. A missing reading differs from an observed zero.
