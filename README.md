@@ -6,9 +6,23 @@ Read an ME grid from the factory floor. Watch channels on a cable, compare energ
 
 [Instrument guide](docs/instruments.md) · [Compatibility](docs/compatibility.md) · [Changelog](CHANGELOG.md) · [NsTut Discord](https://discord.gg/4vD9WuT2As)
 
-![Six working gauges for shaft speed, ME cell occupancy, bytes, crafting CPUs, chemical volume and storage network activity](docs/workshop.png)
+## ME storage room
 
-*Create, Applied Energistics 2, Mekanism and Refined Storage instruments running together on NeoForge 1.21.1.*
+One 1k cell holds 4,000 iron ingots. The middle gauge shows 508 bytes in use. The other two show one occupied cell slot and no busy crafting CPUs.
+
+![ME storage room](docs/gallery/room.png)
+
+![ME cell occupancy, bytes used and busy CPUs on the same powered grid](docs/gallery/detail.png)
+
+Right-click the **ME Cell Byte Gauge** to open its settings. The screen shown here uses [OpenUI MC](https://github.com/UpperMoon0/OpenUI-MC).
+
+![ME Cell Byte Gauge settings in OpenUI MC](docs/gallery/ui.png)
+
+### All 31 instrument faces
+
+*NeoForge 1.21.1. This gallery uses Ponder example readings. The workshop and settings above show live machines.*
+
+![All 31 instrument faces on NeoForge 1.21.1 with Ponder example readings](docs/gallery/faces.png)
 
 ## Learning the dials
 
@@ -29,8 +43,12 @@ Other Machinometry integrations are optional. A second factory can use [Refined 
 
 If the needle disappears, check the connected face, grid power and the instrument's prerequisites. Flow meters need a complete second of observation. A missing reading differs from an observed zero.
 
-MIT licensed. This independent add-on is maintained by UpperMoon0.
+This independent add-on is maintained by UpperMoon0.
 
 ## Computers
 
-Read these instruments from Lua with the optional [Machinometry computer interface](https://github.com/UpperMoon0/Machinometry/blob/feat/integration-api/docs/computers.md). The computer reads the same server sample as the dial.
+Read these instruments from Lua with the optional [Machinometry computer interface](https://github.com/UpperMoon0/Machinometry/blob/main/docs/computers.md). The computer reads the same server sample as the dial.
+
+## License
+
+[GNU General Public License v3.0 only](LICENSE) (GPL-3.0-only).

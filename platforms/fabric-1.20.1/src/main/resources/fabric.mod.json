@@ -5,7 +5,7 @@
   "name": "Machinometry: Applied Energistics",
   "icon": "assets/machinometry_ae2/logo.png",
   "description": "Read-only physical instruments for ME grids, storage cells and crafting CPUs.",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "authors": ["UpperMoon0"],
   "environment": "*",
   "entrypoints": { "main": ["com.nstut.machinometry.ae2.Ae2Meters"] },
@@ -15,7 +15,7 @@
     "java": ">=17",
     "fabricloader": ">=0.16.10",
     "fabric-api": ">=0.92.6",
-    "machinometry": ">=0.1.0",
+    "machinometry": ">=0.1.1",
     "ae2": ">=15.4.12"
   }
 }

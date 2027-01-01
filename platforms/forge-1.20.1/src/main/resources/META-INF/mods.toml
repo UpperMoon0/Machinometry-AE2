@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="MIT"
+license="GPL-3.0-only"
 
 [[mods]]
 modId="machinometry_ae2"
@@ -26,7 +26,7 @@ side="BOTH"
 [[dependencies.machinometry_ae2]]
 modId="machinometry"
 mandatory=true
-versionRange="[0.1.0,)"
+versionRange="[0.1.1,)"
 ordering="AFTER"
 side="BOTH"
 

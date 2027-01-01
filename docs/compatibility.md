@@ -10,7 +10,7 @@ The following pins identify upstream releases checked against [AE2's release met
 | 1.20.1 | Forge 47.3.12 | [15.4.12](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/forge/v15.4.12) | [QRpVsqDI](https://modrinth.com/mod/ae2/version/QRpVsqDI) | GuideME 20.1.7 |
 | 1.21.1 | NeoForge 21.1.240 | [19.2.20](https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/neoforge/v19.2.20) | [7Ac6mXbf](https://modrinth.com/mod/ae2/version/7Ac6mXbf) | GuideME 21.1.1 |
 
-Each target also requires its corresponding Machinometry binary. The default development dependency is 0.1.0.
+Each target also requires its corresponding Machinometry binary. The default development dependency is 0.1.1.
 
 | Other requested target | Reason for exclusion |
 | --- | --- |
