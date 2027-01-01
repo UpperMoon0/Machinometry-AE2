@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.0.2 — Unreleased
+## 0.0.3 — Unreleased
+
+Added reversible crafting conversions. Placed instruments keep their existing IDs and alarm settings.
+
+- ME Crafting CPU Gauge → Crafting Job Counter → CPU Gauge
+- ME Channel Usage Gauge → Channel Capacity → P2P Channels → Channel Usage
+- ME Crafting Progress Gauge → Crafting Backlog → Crafting Progress
+
+Use the job counter for a raw count of busy CPUs and the CPU gauge for utilization. Mount the P2P variant against the external tunnel face.
+
+## 0.0.2
 
 - Require Machinometry 0.1.1 for the matching Minecraft version and loader.
 - Distribute this version under GPL-3.0-only.

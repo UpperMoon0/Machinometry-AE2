@@ -98,4 +98,4 @@ The link refreshes once per second. Two dashes mean the reading is unavailable. 
 - **No reading on a drive.** Attach to a side or back face that accepts an ME cable. Allow the grid to reboot. Check whether the requested cell family is installed.
 - **Unexpectedly high channel use.** Inspect the same cable segment, especially close to controllers or a P2P endpoint. A subnet reports its own grid only.
 - **Redstone stays on.** Check the configured threshold and the dial's full scale. On status dials a high output can mean healthy operation.
-- **Missing recipes.** Check the loader and Minecraft version of every dependency. Recipes use vanilla shaped crafting and are visible to standard recipe viewers.
+- **Missing recipes.** Check the loader and Minecraft version of every dependency. Recipes include shaped crafting and one-item conversions and are visible to standard recipe viewers.

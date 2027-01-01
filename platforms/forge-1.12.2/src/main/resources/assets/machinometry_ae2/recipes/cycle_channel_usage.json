@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_ae2:p2p_channels"
+    }
+  ],
+  "result": {
+    "item": "machinometry_ae2:channel_usage"
+  }
+}

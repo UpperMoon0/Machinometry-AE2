@@ -13,7 +13,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid = Meter.MOD, name = "Machinometry: Applied Energistics", version = "0.0.2",
+@Mod(modid = Meter.MOD, name = "Machinometry: Applied Energistics", version = "0.0.3",
         acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:machinometry@[0.1.1,);required-after:appliedenergistics2@[rv6-stable-7,)")
 @Mod.EventBusSubscriber(modid = Meter.MOD)

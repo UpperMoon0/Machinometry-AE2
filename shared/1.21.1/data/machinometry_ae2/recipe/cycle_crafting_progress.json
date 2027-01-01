@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_ae2:backlog"
+    }
+  ],
+  "result": {
+    "id": "machinometry_ae2:crafting_progress"
+  }
+}

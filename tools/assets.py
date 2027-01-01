@@ -1,5 +1,6 @@
 """Generate recipes and language data. Use the foundation workshop for models."""
 from pathlib import Path
+from mode_recipes import apply_cycles
 import json
 import re
 
@@ -81,3 +82,5 @@ write(ROOT / 'platforms/forge-1.16.5/src/main/resources/assets' / MOD / 'lang/en
 legacy = ROOT / 'platforms/forge-1.12.2/src/main/resources/assets' / MOD / 'lang/en_us.lang'
 legacy.write_text(''.join(f"tile.{key[6:]}.name={name}\n" for key, name in legacy_language.items() if key.startswith('block.'))
                   + ''.join(f"{key}={value}\n" for key, value in legacy_language.items() if key.startswith('tooltip.')))
+
+apply_cycles(write=True)

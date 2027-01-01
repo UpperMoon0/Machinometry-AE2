@@ -1,6 +1,6 @@
 plugins { id 'java'; id 'maven-publish'; id 'net.minecraftforge.gradle' version '6.0.43' }
 group = 'com.nstut'
-version = '0.0.2'
+version = '0.0.3'
 java { toolchain.languageVersion = JavaLanguageVersion.of(17); withSourcesJar() }
 compileJava { options.release = 8 }
 minecraft { mappings channel: 'official', version: '1.16.5' }
@@ -36,7 +36,7 @@ tasks.withType(PublishToMavenLocal).configureEach { dependsOn 'reobfJar' }
 tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
 
 // Only package blockstate and item models for instruments present on this loader.
-def dials = fileTree('src/main/resources/data/machinometry_ae2/recipes').files.collect { it.name - '.json' }
+def dials = fileTree('src/main/resources/data/machinometry_ae2/recipes').files.findAll { !it.name.startsWith('cycle_') }.collect { it.name - '.json' }
 def instrumentAssets = fileTree('../../shared/src/main/resources')
 // The legacy drive probes observe one drive, so the generator supplies local translations.
 instrumentAssets.include 'assets/machinometry_ae2/textures/**', 'assets/machinometry_ae2/logo.png'

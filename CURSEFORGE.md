@@ -20,6 +20,18 @@ Right-click the **ME Cell Byte Gauge** to open its settings. The screen shown he
 
 ![All 31 instrument faces on NeoForge 1.21.1 with Ponder example readings](https://raw.githubusercontent.com/UpperMoon0/Machinometry-AE2/main/docs/gallery/faces.png)
 
+## Switching readings at the crafting grid
+
+Craft the first instrument in a row. Place it alone in any crafting grid to get the next one. Repeat to cycle back.
+
+- ME Crafting CPU Gauge → Crafting Job Counter → CPU Gauge
+- ME Channel Usage Gauge → Channel Capacity → P2P Channels → Channel Usage
+- ME Crafting Progress Gauge → Crafting Backlog → Crafting Progress
+
+Use the job counter for a raw count of busy CPUs and the CPU gauge for utilization. Mount the P2P variant against the external tunnel face.
+
+Existing installations keep their readings and alarms. Conversions create a fresh item. Use an unconfigured spare if you want to preserve a setup.
+
 ## Using the instruments
 
 The instruments are passive observers and use no ME channels. Inspect a dial for its exact reading, set an alarm threshold, or send a proportional signal to a comparator.
