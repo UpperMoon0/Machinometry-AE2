@@ -30,7 +30,7 @@ repositories {
     maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
 }
 dependencies {
-    implementation fg.deobf("com.nstut:machinometry-forge-1.12.2:${findProperty('machinometryVersion') ?: '0.1.0'}")
+    implementation fg.deobf("com.nstut:machinometry-forge-1.12.2:${findProperty('machinometryVersion') ?: '0.1.1'}")
     implementation fg.deobf('curse.maven:applied-energistics-2-223794:2747063')
     testImplementation 'junit:junit:4.13.2'
 }

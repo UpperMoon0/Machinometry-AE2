@@ -14,7 +14,7 @@ repositories {
     maven { url = 'https://modmaven.dev'; content { includeGroup 'appeng' } }
     mavenCentral()
 }
-def foundation = providers.gradleProperty('machinometryVersion').getOrElse('0.1.0')
+def foundation = providers.gradleProperty('machinometryVersion').getOrElse('0.1.1')
 dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
     implementation fg.deobf("com.nstut:machinometry-forge-1.16.5:${foundation}")
