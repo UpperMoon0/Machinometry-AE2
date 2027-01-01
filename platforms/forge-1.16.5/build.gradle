@@ -1,6 +1,6 @@
 plugins { id 'java'; id 'maven-publish'; id 'net.minecraftforge.gradle' version '6.0.43' }
 group = 'com.nstut'
-version = '0.0.1'
+version = '0.0.2'
 java { toolchain.languageVersion = JavaLanguageVersion.of(17); withSourcesJar() }
 compileJava { options.release = 8 }
 minecraft { mappings channel: 'official', version: '1.16.5' }
@@ -75,3 +75,7 @@ compileJava {
 sourcesJar { from('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java', '**/HousingModels.java' } }
 jar { manifest.attributes('MixinConfigs': 'machinometry_ae2.mixins.json') }
 minecraft.runs.configureEach { args '--mixin', 'machinometry_ae2.mixins.json' }
+
+tasks.withType(Jar) {
+    from('../../NOTICE')
+}

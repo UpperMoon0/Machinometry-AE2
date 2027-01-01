@@ -1,5 +1,5 @@
 group = 'com.nstut'
-version = '0.0.1'
+version = '0.0.2'
 base { archivesName = rootProject.name }
 java { withSourcesJar() }
 sourceSets {
@@ -48,3 +48,5 @@ publishing {
         }
     }
 }
+
+tasks.withType(Jar).configureEach { from('../../NOTICE') }
