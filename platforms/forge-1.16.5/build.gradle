@@ -72,6 +72,7 @@ compileJava {
     source fileTree('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java', '**/HousingModels.java' }
     options.compilerArgs += ['-proc:none']
 }
+sourcesJar { from('../../LICENSE') }
 sourcesJar { from('../../shared/src/main/java') { include '**/FlowWindow.java', '**/Forecast.java', '**/HousingModels.java' } }
 jar { manifest.attributes('MixinConfigs': 'machinometry_ae2.mixins.json') }
 minecraft.runs.configureEach { args '--mixin', 'machinometry_ae2.mixins.json' }

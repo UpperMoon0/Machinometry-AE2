@@ -49,4 +49,5 @@ publishing {
     }
 }
 
+sourcesJar { from('../../LICENSE') }
 tasks.withType(Jar).configureEach { from('../../NOTICE') }
