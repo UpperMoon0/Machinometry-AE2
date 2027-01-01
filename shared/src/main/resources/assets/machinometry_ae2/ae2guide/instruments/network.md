@@ -20,6 +20,10 @@ item_ids:
 
 # Why is this branch offline?
 
+Use a compass on the **ME Channel Usage Gauge** to select **ME P2P Channel Gauge**.
+
+Use a compass on the **ME Channel Usage Gauge** to select **ME Channel Capacity Gauge**.
+
 <ItemImage id="machinometry_ae2:channel_usage" scale="2" />
 
 Mount a **Network Status Indicator** on the affected device. A one means its node is active. If you see zero, wait for the grid to finish booting, then work back toward the controller.

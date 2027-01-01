@@ -17,7 +17,7 @@ public final class AppliedInstruments {
         for (Meter meter : Meter.values()) {
             java.util.function.Supplier<Block> block = () -> meter.create();
             java.util.function.Supplier<Block> registered = blocks.register(meter.id, block);
-            items.register(meter.id, () -> new BlockItem(registered.get(), new Item.Properties().tab(ItemGroup.TAB_REDSTONE)));
+            items.register(meter.id, () -> new BlockItem(registered.get(), ((com.nstut.machinometry.api.ProbeBlock) registered.get()).primaryMode() ? new Item.Properties().tab(ItemGroup.TAB_REDSTONE) : new Item.Properties()));
         }
         blocks.register(FMLJavaModLoadingContext.get().getModEventBus());
         items.register(FMLJavaModLoadingContext.get().getModEventBus());

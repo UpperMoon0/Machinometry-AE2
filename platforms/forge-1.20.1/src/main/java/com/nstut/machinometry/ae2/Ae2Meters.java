@@ -29,7 +29,9 @@ public final class Ae2Meters {
         items.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS)
-                entries.forEach(entry -> event.accept(entry.get()));
+                entries.forEach(entry -> {
+                    if (((com.nstut.machinometry.api.ProbeBlock) ((net.minecraft.world.item.BlockItem) entry.get()).getBlock()).primaryMode()) event.accept(entry.get());
+                });
         });
     }
 }

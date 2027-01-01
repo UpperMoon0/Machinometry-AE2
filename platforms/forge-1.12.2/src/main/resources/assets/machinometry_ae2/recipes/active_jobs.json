@@ -2,10 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "item": "machinometry_ae2:cpu_usage"
+      "item": "machinometry_ae2:active_jobs"
     }
   ],
   "result": {
-    "item": "machinometry_ae2:active_jobs"
+    "item": "machinometry_ae2:cpu_usage"
   }
 }

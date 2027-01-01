@@ -1,5 +1,8 @@
 # ME instrument guide
 
+Right-click a placed gauge with a compass to switch readings. The CPU Gauge also counts active jobs. The Channel Usage Gauge cycles through capacity and P2P channels. The Progress Gauge also shows backlog. Select a mode before linking an offset panel. Each mode saves its own alarm.
+
+
 On Minecraft 1.20.1 and 1.21.1, open the AE2 guide and look for **Machinometry**. Start with a Cell Byte Gauge and a powered ME Drive. You can also hover over an instrument in your inventory and use the guide shortcut shown in its tooltip. On 1.12.2 and 1.16.5, use this page as your reference.
 
 ![The Cell Byte Gauge and ME Drive in the AE2 guide](first-reading.png)
@@ -98,4 +101,4 @@ The link refreshes once per second. Two dashes mean the reading is unavailable. 
 - **No reading on a drive.** Attach to a side or back face that accepts an ME cable. Allow the grid to reboot. Check whether the requested cell family is installed.
 - **Unexpectedly high channel use.** Inspect the same cable segment, especially close to controllers or a P2P endpoint. A subnet reports its own grid only.
 - **Redstone stays on.** Check the configured threshold and the dial's full scale. On status dials a high output can mean healthy operation.
-- **Missing recipes.** Check the loader and Minecraft version of every dependency. Recipes include shaped crafting and one-item conversions and are visible to standard recipe viewers.
+- **Missing recipes.** Check the loader and Minecraft version of every dependency. Recipes include shaped crafting and one-item recovery for legacy variants and are visible to standard recipe viewers.

@@ -14,7 +14,7 @@ repositories {
     maven { url = 'https://modmaven.dev'; content { includeGroup 'appeng' } }
     mavenCentral()
 }
-def foundation = providers.gradleProperty('machinometryVersion').getOrElse('0.1.1')
+def foundation = providers.gradleProperty('machinometryVersion').getOrElse('0.1.2')
 dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
     implementation fg.deobf("com.nstut:machinometry-forge-1.16.5:${foundation}")
@@ -36,7 +36,7 @@ tasks.withType(PublishToMavenLocal).configureEach { dependsOn 'reobfJar' }
 tasks.withType(PublishToMavenRepository).configureEach { dependsOn 'reobfJar' }
 
 // Only package blockstate and item models for instruments present on this loader.
-def dials = fileTree('src/main/resources/data/machinometry_ae2/recipes').files.findAll { !it.name.startsWith('cycle_') }.collect { it.name - '.json' }
+def dials = fileTree('src/main/resources/data/machinometry_ae2/recipes').files.collect { it.name - '.json' }
 def instrumentAssets = fileTree('../../shared/src/main/resources')
 // The legacy drive probes observe one drive, so the generator supplies local translations.
 instrumentAssets.include 'assets/machinometry_ae2/textures/**', 'assets/machinometry_ae2/logo.png'

@@ -2,13 +2,7 @@
 
 ## 0.0.3 — Unreleased
 
-Added reversible crafting conversions. Placed instruments keep their existing IDs and alarm settings.
-
-- ME Crafting CPU Gauge → Crafting Job Counter → CPU Gauge
-- ME Channel Usage Gauge → Channel Capacity → P2P Channels → Channel Usage
-- ME Crafting Progress Gauge → Crafting Backlog → Crafting Progress
-
-Use the job counter for a raw count of busy CPUs and the CPU gauge for utilization. Mount the P2P variant against the external tunnel face.
+Switch related readings in place with a compass. Each mode retains its own alarm. Old variants remain loadable and can be recovered into the primary item. Requires Machinometry 0.1.2. Added clock diagnostics and optional diagnostic labels.
 
 ## 0.0.2
 

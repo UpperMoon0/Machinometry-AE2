@@ -116,4 +116,36 @@ enum Meter {
             };
         }
     }
+
+    static {
+        com.nstut.machinometry.api.ProbeModes.define("machinometry_ae2",
+                "cpu_usage", "active_jobs");
+        com.nstut.machinometry.api.ProbeModes.define("machinometry_ae2",
+                "channel_usage", "channel_capacity", "p2p_channels");
+        com.nstut.machinometry.api.ProbeModes.define("machinometry_ae2",
+                "crafting_progress", "backlog");
+    }
+
+    static {
+        com.nstut.machinometry.api.History.Metric.IDLE.register("machinometry_ae2",
+                "network_status");
+        com.nstut.machinometry.api.History.Metric.RESERVE.register("machinometry_ae2",
+                "channel_usage", "item_capacity", "fluid_capacity", "storage_bytes", "storage_types", "cell_occupancy");
+        com.nstut.machinometry.api.History.Metric.LOSS.register("machinometry_ae2",
+                "grid_nodes", "wireless_access", "crafting_memory", "pattern");
+        com.nstut.machinometry.api.History.Metric.RISE.register("machinometry_ae2",
+                "energy_consumption");
+        com.nstut.machinometry.api.History.Metric.LOW.register("machinometry_ae2",
+                "energy_supply");
+        com.nstut.machinometry.api.History.Metric.DRAIN.register("machinometry_ae2",
+                "energy_buffer", "stock");
+        com.nstut.machinometry.api.History.Metric.CHANGES.register("machinometry_ae2",
+                "controller_status");
+        com.nstut.machinometry.api.History.Metric.ACTIVE.register("machinometry_ae2",
+                "saturation", "cpu_alarm");
+        com.nstut.machinometry.api.History.Metric.FULL.register("machinometry_ae2",
+                "cpu_usage");
+        com.nstut.machinometry.api.History.Metric.STABLE.register("machinometry_ae2",
+                "crafting_progress");
+    }
 }

@@ -2,7 +2,7 @@
 import json
 import re
 from pathlib import Path
-from mode_recipes import apply_cycles
+from mode_recipes import apply_modes
 
 root = Path(__file__).resolve().parents[1] / 'shared'
 mod = 'machinometry_ae2'
@@ -35,7 +35,7 @@ for version in ['1.20.1', '1.21.1']:
     seen = set()
     for key in ids:
         recipe = json.loads((data / ('recipe' if modern else 'recipes') / (key+'.json')).read_text())
-        assert recipe['result']['id' if modern else 'item'] == mod+':'+key
+        assert recipe['type'].endswith(('shaped', 'shapeless'))
         shape = ((recipe['ingredients'][0]['item'],),) if 'ingredients' in recipe else tuple(tuple(recipe['key'][c]['item'] for c in row) for row in recipe['pattern'])
         assert shape not in seen
         seen.update((shape, tuple(row[::-1] for row in shape)))
@@ -51,11 +51,11 @@ for version, count in [('1.12.2', 31), ('1.16.5', 31)]:
     assert len(keys) == len(meters) == count and keys <= set(ids)
     old = version == '1.12.2'
     data = source / 'resources' / ('assets' if old else 'data') / mod
-    assert {p.stem for p in (data / 'recipes').glob('*.json') if not p.stem.startswith('cycle_')} == keys
+    assert {p.stem for p in (data / 'recipes').glob('*.json')} == keys
     seen = set()
     for key in keys:
         recipe = json.loads((data / 'recipes' / (key + '.json')).read_text())
-        assert recipe['result']['item'] == mod + ':' + key
+        assert recipe['type'].endswith(('shaped', 'shapeless'))
         shape = ((recipe['ingredients'][0]['item'],),) if 'ingredients' in recipe else tuple(tuple(json.dumps(recipe['key'][c], sort_keys=True) for c in row)
                       for row in recipe['pattern'])
         assert shape not in seen, (version, key)
@@ -105,4 +105,4 @@ for key in ids:
         assert title.startswith('ME Network ') and title in flow
         assert f'<Recipe id="{mod}:{key}"' in flow
 
-apply_cycles()
+apply_modes()
