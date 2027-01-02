@@ -1,6 +1,6 @@
-<img src="shared/src/main/resources/assets/machinometry_ae2/logo.png" alt="Machinometry AE2 gauge" width="96" align="right">
-
 # Machinometry: Applied Energistics
+
+<img src="shared/src/main/resources/assets/machinometry_ae2/logo.png" alt="Machinometry AE2 gauge" width="96" align="right">
 
 Read an ME grid from the factory floor. Watch channels on a cable, compare energy supply with demand, see how many bytes the drives use and route an alarm to redstone. Each physical dial has one job. A dial never joins the grid or requests a channel.
 
