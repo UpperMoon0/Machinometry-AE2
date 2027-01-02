@@ -16,6 +16,10 @@ item_ids:
 
 # Follow a crafting job
 
+Open **Readings** on the **ME Crafting Progress Gauge** to select **ME Crafting Backlog Gauge**.
+
+Open **Readings** on the **ME Crafting CPU Gauge** to select **ME Crafting Job Counter**.
+
 <ItemImage id="machinometry_ae2:cpu_usage" scale="2" />
 
 Teach the grid to craft oak planks. Supply 16 oak logs and request 64 planks in a terminal. Mount the dials on exposed connections of that grid. Fast jobs can finish before a dial samples them.

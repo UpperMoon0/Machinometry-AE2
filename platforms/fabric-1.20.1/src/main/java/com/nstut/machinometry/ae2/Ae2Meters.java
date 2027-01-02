@@ -21,6 +21,8 @@ public final class Ae2Meters implements ModInitializer {
             entries.add(Registry.register(BuiltInRegistries.ITEM, key, new BlockItem(block, new Item.Properties())));
         }
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS)
-                .register(tab -> entries.forEach(item -> tab.accept(item)));
+                .register(tab -> entries.forEach(item -> {
+                    if (((com.nstut.machinometry.api.ProbeBlock) ((BlockItem) item).getBlock()).primaryMode()) tab.accept(item);
+                }));
     }
 }

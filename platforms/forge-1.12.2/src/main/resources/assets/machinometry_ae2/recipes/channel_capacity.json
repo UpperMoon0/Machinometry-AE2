@@ -1,1 +1,11 @@
-{"type":"forge:ore_shaped","pattern":["IGI","CPA","IRI"],"key":{"I":{"item":"minecraft:iron_ingot"},"G":{"item":"minecraft:glass_pane"},"C":{"type":"appliedenergistics2:part","part":"cable_glass.fluix"},"P":{"type":"appliedenergistics2:part","part":"material.logic_processor"},"A":{"type":"appliedenergistics2:part","part":"material.formation_core"},"R":{"item":"minecraft:comparator"}},"result":{"item":"machinometry_ae2:channel_capacity","count":1}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_ae2:channel_capacity"
+    }
+  ],
+  "result": {
+    "item": "machinometry_ae2:channel_usage"
+  }
+}

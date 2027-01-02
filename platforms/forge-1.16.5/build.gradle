@@ -1,6 +1,6 @@
 plugins { id 'java'; id 'maven-publish'; id 'net.minecraftforge.gradle' version '6.0.43' }
 group = 'com.nstut'
-version = '0.0.2'
+version = '0.0.3'
 java { toolchain.languageVersion = JavaLanguageVersion.of(17); withSourcesJar() }
 compileJava { options.release = 8 }
 minecraft { mappings channel: 'official', version: '1.16.5' }
@@ -14,7 +14,7 @@ repositories {
     maven { url = 'https://modmaven.dev'; content { includeGroup 'appeng' } }
     mavenCentral()
 }
-def foundation = providers.gradleProperty('machinometryVersion').getOrElse('0.1.1')
+def foundation = providers.gradleProperty('machinometryVersion').getOrElse('0.1.2')
 dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
     implementation fg.deobf("com.nstut:machinometry-forge-1.16.5:${foundation}")

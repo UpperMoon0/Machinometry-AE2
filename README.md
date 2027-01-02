@@ -24,6 +24,35 @@ Right-click the **ME Cell Byte Gauge** to open its settings. The screen shown he
 
 ![All 31 instrument faces on NeoForge 1.21.1 with Ponder example readings](docs/gallery/faces.png)
 
+## Selecting a reading
+
+Craft the first gauge in each row. Right-click it with an empty hand, open **Readings**, choose a **Measurement** and press **Apply reading**. Choose a mode before linking an offset panel. Alarm settings are saved separately. A new alternate mode starts with its alarm off.
+
+- Crafting CPU Gauge → Job Counter
+- Channel Usage → Channel Capacity → P2P Channels
+- Crafting Progress → Crafting Backlog
+
+For P2P, use the external tunnel face. Choose the reading before linking a remote panel.
+
+Old installations keep their reading and alarm. Craft a spare legacy variant alone to recover the primary gauge. This produces a fresh item.
+
+Requires **Machinometry 0.1.2** or newer. Open **Readings** in the gauge settings to inspect recent samples. Under **Display**, choose **Diagnostic** or **Live value**, then press **Apply reading**. The Gauge Configurator copies the measurement, display and active alarm to compatible gauges. The needle and alarm keep using the live reading.
+
+| Recent measurement | Instrument |
+| --- | --- |
+| Consecutive ticks at zero | ME Network Status Indicator |
+| Smallest spare capacity, negative on overload | ME Channel Usage Gauge, ME Item Cell Gauge, ME Fluid Cell Gauge, ME Cell Byte Gauge, ME Cell Type Gauge, ME Drive Occupancy Gauge |
+| Drop from the sampled peak | ME Grid Node Counter, ME Wireless Access Indicator, ME Crafting Storage Meter, ME Pattern Indicator |
+| Current value minus the sampled minimum | ME Energy Consumption Meter |
+| Lowest sampled value | ME Energy Supply Meter |
+| Estimated seconds to zero at net drain | ME Energy Buffer Gauge, ME Stock Gauge |
+| Changes between consecutive readings | ME Controller Indicator |
+| Consecutive ticks above or below zero | ME Full Cell Warning, ME Crafting CPU Warning |
+| Consecutive ticks at or above capacity | ME Crafting CPU Gauge |
+| Ticks unchanged | ME Crafting Progress Gauge |
+
+Only supported instruments appear on each version. Durations cover the current sample window. Forecasts assume the observed net rate continues.
+
 ## Learning the dials
 
 On 1.20.1 and 1.21.1, open **Machinometry** in the AE2 guide. Rotate the ME Drive example to see where the Cell Byte Gauge attaches. On older versions, start with the [instrument guide](docs/instruments.md).

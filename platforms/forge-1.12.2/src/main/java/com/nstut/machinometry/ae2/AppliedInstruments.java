@@ -13,9 +13,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid = Meter.MOD, name = "Machinometry: Applied Energistics", version = "0.0.2",
+@Mod(modid = Meter.MOD, name = "Machinometry: Applied Energistics", version = "0.0.3",
         acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "required-after:machinometry@[0.1.1,);required-after:appliedenergistics2@[rv6-stable-7,)")
+        dependencies = "required-after:machinometry@[0.1.2,);required-after:appliedenergistics2@[rv6-stable-7,)")
 @Mod.EventBusSubscriber(modid = Meter.MOD)
 public final class AppliedInstruments {
     private static final EnumMap<Meter, Block> DIALS = new EnumMap<>(Meter.class);
@@ -23,7 +23,8 @@ public final class AppliedInstruments {
     @SubscribeEvent public static void blocks(RegistryEvent.Register<Block> event) {
         for (Meter meter : Meter.values()) {
             Block block = meter.create().setRegistryName(Meter.MOD, meter.id)
-                    .setTranslationKey(Meter.MOD + "." + meter.id).setCreativeTab(CreativeTabs.REDSTONE);
+                    .setTranslationKey(Meter.MOD + "." + meter.id);
+            if (((com.nstut.machinometry.api.ProbeBlock) block).primaryMode()) block.setCreativeTab(CreativeTabs.REDSTONE);
             event.getRegistry().register(block);
             DIALS.put(meter, block);
         }

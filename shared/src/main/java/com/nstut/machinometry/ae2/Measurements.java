@@ -52,6 +52,10 @@ final class Measurements {
     private int nodes;
 
     static Reading read(Meter meter, ServerLevel level, BlockPos pos, Direction side) {
+        return read(meter, level, pos, side, null);
+    }
+
+    static Reading read(Meter meter, ServerLevel level, BlockPos pos, Direction side, com.nstut.machinometry.api.History history) {
         if (!level.hasChunkAt(pos)) return Reading.unavailable();
         if (meter == Meter.STOCK || meter == Meter.PATTERN || meter == Meter.P2P_CHANNELS) {
             if (!(level.getBlockEntity(pos) instanceof IPartHost host)) return Reading.unavailable();
@@ -64,6 +68,10 @@ final class Measurements {
             var key = monitor.getDisplayed();
             var node = monitor.getGridNode();
             if (key == null || node == null || !node.isActive()) return Reading.unavailable();
+            if (history != null) {
+                history.trackNetwork(node.getGrid());
+                history.track(part, key);
+            }
             return meter == Meter.STOCK ? Reading.of(monitor.getAmount())
                     : Reading.of(node.getGrid().getCraftingService().getCraftingFor(key).size());
         }
@@ -71,6 +79,8 @@ final class Measurements {
         var node = GridHelper.getExposedNode(level, pos, side);
         if (node == null) return Reading.unavailable();
         var grid = node.getGrid();
+        if (history != null && "network".equals(com.nstut.machinometry.api.MeasurementProfile.forId(meter.instrument.id()).scope()))
+            history.trackNetwork(grid);
         var path = grid.getPathingService();
         var power = grid.getEnergyService();
         return switch (meter) {

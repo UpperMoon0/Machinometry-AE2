@@ -1,1 +1,11 @@
-{"type":"minecraft:crafting_shaped","category":"redstone","pattern":["IGI","CPA","IRI"],"key":{"I":{"item":"minecraft:iron_ingot"},"G":{"item":"minecraft:glass_pane"},"C":{"item":"ae2:fluix_glass_cable"},"P":{"item":"ae2:logic_processor"},"A":{"item":"ae2:formation_core"},"R":{"item":"minecraft:comparator"}},"result":{"id":"machinometry_ae2:channel_capacity","count":1}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "machinometry_ae2:channel_capacity"
+    }
+  ],
+  "result": {
+    "id": "machinometry_ae2:channel_usage"
+  }
+}
