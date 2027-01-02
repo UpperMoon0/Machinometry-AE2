@@ -41,6 +41,10 @@ final class Measurements {
             new NetworkSamples<>(10, Measurements::drive);
 
     static Reading read(Meter meter, WorldServer level, BlockPos pos, EnumFacing side) {
+        return read(meter, level, pos, side, null);
+    }
+
+    static Reading read(Meter meter, WorldServer level, BlockPos pos, EnumFacing side, com.nstut.machinometry.api.History history) {
         if (!level.isBlockLoaded(pos)) return Reading.unavailable();
         Object target = level.getTileEntity(pos);
         if (!(target instanceof IGridHost)) return Reading.unavailable();
@@ -74,6 +78,8 @@ final class Measurements {
             }
             return Reading.unavailable();
         }
+        if (history != null && "network".equals(com.nstut.machinometry.api.MeasurementProfile.forId(meter.instrument.id()).scope()))
+            history.trackNetwork(grid);
         if (meter == Meter.NETWORK_STATUS) return Reading.of(node.isActive() ? 1 : 0, 1);
         IPathingGrid pathing = grid.getCache(IPathingGrid.class);
         if (meter == Meter.CONTROLLER_STATUS) {
@@ -96,6 +102,7 @@ final class Measurements {
             Object displayed = monitor.getDisplayed();
             if (!(displayed instanceof IAEItemStack)) return Reading.unavailable();
             IAEItemStack key = (IAEItemStack) displayed;
+            if (history != null) history.track(monitor, key.copy().setStackSize(1));
             if (meter == Meter.STOCK) return Reading.of(key.getStackSize());
             ICraftingGrid crafting = grid.getCache(ICraftingGrid.class);
             return Reading.of(crafting.getCraftingFor(key, null, 0, level).size());

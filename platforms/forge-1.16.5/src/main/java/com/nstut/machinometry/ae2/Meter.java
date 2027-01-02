@@ -94,6 +94,11 @@ enum Meter {
     private static final class Blocks {
         static ProbeBlock create(Meter meter) {
             return new ProbeBlock(meter.instrument, (level, pos, face) -> Measurements.read(meter, level, pos, face)) {
+                @Override public com.nstut.machinometry.api.Reading sampleTracked(ServerWorld server, BlockPos target, Direction face,
+                        com.nstut.machinometry.api.History history) {
+                    return Measurements.read(meter, server, target, face, history);
+                }
+
                 public boolean acceptsTarget(ServerWorld server, BlockPos target, Direction face) {
                     // For multipart instruments sampleIdentity checks the actual part on the selected face.
                     if (meter == Meter.P2P_CHANNELS || meter == Meter.STOCK || meter == Meter.PATTERN) return true;
