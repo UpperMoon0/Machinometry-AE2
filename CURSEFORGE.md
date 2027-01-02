@@ -2,6 +2,10 @@
 
 Turn your ME network into a readable control panel. Mount physical gauges beside ME cables and drives to see local channel use, controller status, energy demand, cell occupancy, storage pressure and crafting activity. Separate dials track accepted item and fluid transfers in each direction. Observe a configured ME Storage Monitor to follow one resource or check its crafting patterns.
 
+[![Watch the Machinometry trailer on YouTube](https://i.ytimg.com/vi/eMo6mSLYGQw/maxresdefault.jpg)](https://www.youtube.com/watch?v=eMo6mSLYGQw)
+
+[Watch the Machinometry trailer on YouTube](https://www.youtube.com/watch?v=eMo6mSLYGQw)
+
 ## ME storage room
 
 One 1k cell holds 4,000 iron ingots. The middle gauge shows 508 bytes in use. The other two show one occupied cell slot and no busy crafting CPUs.
@@ -57,6 +61,10 @@ Install the matching versions of **Machinometry**, **Applied Energistics 2** and
 
 The Forge editions for Minecraft 1.12.2 and 1.16.5 include all 31 instruments, including committed item and fluid transfers and crafting completion rates.
 
-[Instrument guide](https://github.com/UpperMoon0/Machinometry-AE2/blob/main/docs/instruments.md) · [NsTut Discord](https://discord.gg/4vD9WuT2As)
+## Documentation and support
+
+- [Instrument guide](https://github.com/UpperMoon0/Machinometry-AE2/blob/main/docs/instruments.md)
+- [Join the Discord community](https://discord.gg/4vD9WuT2As)
+- [Report bugs on GitHub](https://github.com/UpperMoon0/Machinometry-AE2/issues)
 
 [GNU General Public License v3.0 only](https://github.com/UpperMoon0/Machinometry-AE2/blob/main/LICENSE)
