@@ -16,9 +16,9 @@ item_ids:
 
 # Follow a crafting job
 
-Use a compass on the **ME Crafting Progress Gauge** to select **ME Crafting Backlog Gauge**.
+Open **Readings** on the **ME Crafting Progress Gauge** to select **ME Crafting Backlog Gauge**.
 
-Use a compass on the **ME Crafting CPU Gauge** to select **ME Crafting Job Counter**.
+Open **Readings** on the **ME Crafting CPU Gauge** to select **ME Crafting Job Counter**.
 
 <ItemImage id="machinometry_ae2:cpu_usage" scale="2" />
 

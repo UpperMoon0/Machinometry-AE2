@@ -20,9 +20,9 @@ item_ids:
 
 # Why is this branch offline?
 
-Use a compass on the **ME Channel Usage Gauge** to select **ME P2P Channel Gauge**.
+Open **Readings** on the **ME Channel Usage Gauge** to select **ME P2P Channel Gauge**.
 
-Use a compass on the **ME Channel Usage Gauge** to select **ME Channel Capacity Gauge**.
+Open **Readings** on the **ME Channel Usage Gauge** to select **ME Channel Capacity Gauge**.
 
 <ItemImage id="machinometry_ae2:channel_usage" scale="2" />
 

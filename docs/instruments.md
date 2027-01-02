@@ -1,6 +1,6 @@
 # ME instrument guide
 
-Right-click a placed gauge with a compass to switch readings. The CPU Gauge also counts active jobs. The Channel Usage Gauge cycles through capacity and P2P channels. The Progress Gauge also shows backlog. Select a mode before linking an offset panel. Each mode saves its own alarm.
+Open **Readings** in the gauge settings to select a measurement. The CPU Gauge also counts active jobs. The Channel Usage Gauge cycles through capacity and P2P channels. The Progress Gauge also shows backlog. Select a mode before linking an offset panel. Each mode saves its own alarm.
 
 
 On Minecraft 1.20.1 and 1.21.1, open the AE2 guide and look for **Machinometry**. Start with a Cell Byte Gauge and a powered ME Drive. You can also hover over an instrument in your inventory and use the guide shortcut shown in its tooltip. On 1.12.2 and 1.16.5, use this page as your reference.
