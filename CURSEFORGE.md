@@ -2,6 +2,8 @@
 
 Turn your ME network into a readable control panel. Mount physical gauges beside ME cables and drives to see local channel use, controller status, energy demand, cell occupancy, storage pressure and crafting activity. Separate dials track accepted item and fluid transfers in each direction. Observe a configured ME Storage Monitor to follow one resource or check its crafting patterns.
 
+**Mod compatibility** — Install [Machinometry 0.1.2](https://github.com/UpperMoon0/Machinometry/releases/tag/v0.1.2), Applied Energistics 2 and this add-on for the same Minecraft version and loader. Open the Machinometry chapter in the AE2 guide on supported versions. [Check versions](https://github.com/UpperMoon0/Machinometry-AE2/blob/main/docs/compatibility.md) · [HUD, computer and display options](https://github.com/UpperMoon0/Machinometry/blob/main/docs/compatibility.md)
+
 [![Watch the Machinometry trailer on YouTube](https://i.ytimg.com/vi/eMo6mSLYGQw/maxresdefault.jpg)](https://www.youtube.com/watch?v=eMo6mSLYGQw)
 
 [Watch the Machinometry trailer on YouTube](https://www.youtube.com/watch?v=eMo6mSLYGQw)

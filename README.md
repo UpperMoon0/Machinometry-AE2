@@ -4,7 +4,9 @@
 
 Read an ME grid from the factory floor. Watch channels on a cable, compare energy supply with demand, see how many bytes the drives use and route an alarm to redstone. Each physical dial has one job. A dial never joins the grid or requests a channel.
 
-[Instrument guide](docs/instruments.md) · [Compatibility](docs/compatibility.md) · [Changelog](CHANGELOG.md) · [NsTut Discord](https://discord.gg/4vD9WuT2As)
+**Mod compatibility** — Install [Machinometry 0.1.2](https://github.com/UpperMoon0/Machinometry/releases/tag/v0.1.2), Applied Energistics 2 and this add-on for the same Minecraft version and loader. Open the Machinometry chapter in the AE2 guide on supported versions. [Check versions](docs/compatibility.md) · [HUD, computer and display options](https://github.com/UpperMoon0/Machinometry/blob/main/docs/compatibility.md)
+
+[Instrument guide](docs/instruments.md) · [Changelog](CHANGELOG.md) · [NsTut Discord](https://discord.gg/4vD9WuT2As)
 
 ## ME storage room
 
